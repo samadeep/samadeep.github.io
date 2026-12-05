@@ -7,6 +7,7 @@ import { remarkPlantuml } from './src/lib/remark-plantuml.mjs';
 import { remarkD2 } from './src/lib/remark-d2.mjs';
 import { remarkFig } from './src/lib/remark-fig.mjs';
 import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
+import { remarkXpost } from './src/lib/remark-xpost.mjs';
 import { rehypeHeadingAnchors } from './src/lib/rehype-heading-anchors.mjs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -25,7 +26,7 @@ export default defineConfig({
     // math: $$...$$ inline or as a block (single $ stays plain text, so prices and shell vars are safe);
     // KaTeX renders at build time (HTML for looks, MathML for screen readers), no client JS; posts with
     // math load public/vendor/katex/katex.min.css (copied from node_modules/katex/dist, version in VERSION)
-    remarkPlugins: [[remarkMath, { singleDollarTextMath: false }], remarkFig, remarkD2, remarkPlantuml, remarkReadingTime],
+    remarkPlugins: [[remarkMath, { singleDollarTextMath: false }], remarkXpost, remarkFig, remarkD2, remarkPlantuml, remarkReadingTime],
     rehypePlugins: [rehypeKatex, rehypeHeadingAnchors],
     // GFM footnotes are the post's numbered references: [^1] in the text renders as [1] (global.css),
     // and the notes become a visible "References" list at the end

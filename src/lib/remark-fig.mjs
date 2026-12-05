@@ -29,8 +29,8 @@ const OUT = join(process.cwd(), 'public', 'diagrams');
 const LUCIDE = join(process.cwd(), 'node_modules', 'lucide-static', 'icons');
 
 // sizes (SVG units; figures render at most at their natural width)
-const F = { label: 14, edge: 11, title: 22, body: 12, cardTitle: 14 };
-const LINE = { label: 19, edge: 14, body: 17 };
+const F = { label: 14, edge: 12, title: 22, body: 13, cardTitle: 14 };
+const LINE = { label: 19, edge: 15, body: 18 };
 const PAD = 26, GX = 34, GY = 34, TITLE_H = 44, BOX_PX = 22, BOX_PY = 11, PANEL_GAP = 24;
 const KINDS = ['main', 'worker', 'peer', 'shared', 'result', 'allow', 'deny', 'ask', 'box'];
 
@@ -378,7 +378,7 @@ export function remarkFig() {
       first = false;
       parent.children[index] = {
         type: 'html',
-        value: `<figure class="diagram fig" id="fig-${n}"><div class="fig-scroll" style="max-width:${w}px;--fig-min:${Math.min(w, 620)}px">${svg}</div><figcaption><b>Fig. ${n}.</b> ${esc(title)}</figcaption></figure>`,
+        value: `<figure class="diagram fig" id="fig-${n}"><div class="fig-scroll" style="max-width:${w}px;--fig-min:${Math.min(w, Math.max(620, Math.round(w * 0.68)))}px">${svg}</div><figcaption><b>Fig. ${n}.</b> ${esc(title)}</figcaption></figure>`,
       };
     });
   };

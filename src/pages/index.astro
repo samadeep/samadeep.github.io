@@ -16,7 +16,7 @@ const count = (re: RegExp) => posts.reduce((n, p) => n + (p.body?.match(re)?.len
 const stats = [
   [posts.length, 'posts'],
   [count(/^```(bash|python)\b/gm), 'runnable commands'],
-  [count(/^```(d2|plantuml)\b/gm), 'diagrams'],
+  [count(/^```(fig|d2|plantuml)\b/gm), 'diagrams'],
 ] as const;
 const lastUpdate = posts[0]?.data.updated ?? posts[0]?.data.date;
 ---

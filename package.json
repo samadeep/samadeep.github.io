@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/search-index.mjs",
+    "build": "node scripts/fetch-x.mjs && astro build && node scripts/search-index.mjs",
+    "fetch-x": "node scripts/fetch-x.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

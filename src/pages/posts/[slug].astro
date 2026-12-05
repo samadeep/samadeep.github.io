@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 
 const { post, newer, older, issues } = Astro.props;
 const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => ({ ...h, text: h.text.replace(/\s*#$/, '') }));
 const { title, description, date, updated, tags, problems } = post.data;
 const hasMath = post.body?.includes('$$') ?? false; // KaTeX's stylesheet only where there is math
 const topic = topicOf(post.data.topic);
