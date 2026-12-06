@@ -15,5 +15,6 @@ jobs:
       - run: npm ci
       - run: npx astro check
       - run: npm run build
+      - run: npm run rhythm
       - name: Fail if a diagram was rendered in CI but not committed
         run: git status --porcelain public/diagrams | tee /dev/stderr | (! grep .)

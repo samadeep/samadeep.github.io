@@ -378,7 +378,7 @@ export function remarkFig() {
       first = false;
       parent.children[index] = {
         type: 'html',
-        value: `<figure class="diagram fig" id="fig-${n}"><div class="fig-scroll" style="max-width:${w}px;--fig-min:${Math.min(w, Math.max(620, Math.round(w * 0.68)))}px">${svg}</div><figcaption><b>Fig. ${n}.</b> ${esc(title)}</figcaption></figure>`,
+        value: `<figure class="diagram fig" id="fig-${n}"><div class="fig-scroll" style="max-width:${w}px;--fig-min:${Math.min(w, Math.max(320, Math.round(w * 0.68)))}px">${svg}</div><figcaption><b>Fig. ${n}.</b> ${esc(title)}</figcaption></figure>`,
       };
     });
   };

@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "node scripts/fetch-x.mjs && astro build && node scripts/search-index.mjs",
     "fetch-x": "node scripts/fetch-x.mjs",
+    "rhythm": "node scripts/rhythm.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

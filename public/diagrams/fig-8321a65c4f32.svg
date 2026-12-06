@@ -1,0 +1,38 @@
+<svg style="font-family:'Aptos Mono','JetBrains Mono',ui-monospace,monospace" class="fig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 526" width="472" height="526" role="img" aria-label="Two panels. Left panel, what the overlay suggests: one shared axis, OpenAI index 81 and Anthropic index 83, an arrow labelled OpenAI ahead. Right panel, what was measured: OpenAI loss about 0.70 to 1.00 on OpenAI's held-out code; Anthropic loss about 0.22 to 0.32 on Anthropic's held-out code; each has its own unknown floor E; an arrow between them labelled no common unit."><style>/* ```fig diagrams (src/lib/remark-fig.mjs). Palette from the Claude Code docs Subagents / Agent Teams figure. */
+.fig-svg {
+  --f-panel: #e9ecef; --f-panel-edge: #ffffff; --f-ink: #1e1e1e; --f-body: #495057; --f-life: #ced4da;
+  --f-main: #ffc9c9; --f-worker: #ffd8a8; --f-peer: #d0bfff; --f-shared: #a5d8ff; --f-box: #ffffff;
+  --f-allow: #b2f2bb; --f-deny: #ffa8a8; --f-ask: #ffec99;
+  --f-muted: #868e96; --f-lost: #e03131; --f-good: #2f9e44;
+  font-family: 'Aptos Mono', 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+}
+[data-theme='dark'] .fig-svg {
+  --f-panel: #202225; --f-panel-edge: #2b2e33; --f-ink: #d3d3d3; --f-body: #adb5bd; --f-life: #45494f;
+  --f-main: #5b2c2c; --f-worker: #4c2a01; --f-peer: #483a71; --f-shared: #154163; --f-box: #2c2f33;
+  --f-allow: #1f4a2a; --f-deny: #6b2121; --f-ask: #4d4111;
+  --f-muted: #6f757c; --f-lost: #ff6b6b; --f-good: #51cf66;
+}
+.fig-svg .fpanel { fill: var(--f-panel); stroke: var(--f-panel-edge); stroke-width: 2; }
+.fig-svg .ftitle { fill: var(--f-ink); font-weight: 500; }
+.fig-svg .ftitle-in { fill: var(--f-body); font-weight: 700; letter-spacing: .02em; }
+.fig-svg .fn { stroke: var(--f-ink); stroke-width: 1.6; }
+.fig-svg .fn-main { fill: var(--f-main); } .fig-svg .fn-worker { fill: var(--f-worker); } .fig-svg .fn-peer { fill: var(--f-peer); }
+.fig-svg .fn-shared { fill: var(--f-shared); stroke-dasharray: 2 3; stroke-linecap: round; }
+.fig-svg .fn-box { fill: var(--f-box); } .fig-svg .fn-allow { fill: var(--f-allow); } .fig-svg .fn-deny { fill: var(--f-deny); } .fig-svg .fn-ask { fill: var(--f-ask); }
+.fig-svg .fn-result { fill: none; stroke-width: 2; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.fig-svg .ft { fill: var(--f-ink); font-weight: 500; }
+.fig-svg .ft-card { font-weight: 700; }
+.fig-svg .fb { fill: var(--f-body); font-weight: 400; }
+.fig-svg .fi { color: var(--f-body); }
+.fig-svg .fe { fill: none; stroke: var(--f-ink); stroke-width: 1.8; }
+.fig-svg .fa { fill: var(--f-ink); stroke: none; }
+.fig-svg .fl { fill: var(--f-ink); font-weight: 400; }
+.fig-svg .fp { fill: var(--f-panel); }
+.fig-svg .fe-muted { stroke: var(--f-muted); stroke-width: 1.6; } .fig-svg .tone-muted { fill: var(--f-muted); }
+.fig-svg .fe-lost { stroke: var(--f-lost); stroke-dasharray: 6 4; } .fig-svg .tone-lost { fill: var(--f-lost); }
+.fig-svg .fe-good { stroke: var(--f-good); } .fig-svg .tone-good { fill: var(--f-good); }
+.fig-svg .fe-dashed { stroke-dasharray: 5 4; }
+.fig-svg .flife { stroke: var(--f-life); stroke-width: 1.5; fill: none; }
+.fig-svg .fnote { fill: var(--f-panel); stroke-width: 1.2; }
+.fig-svg .fnote { stroke: var(--f-ink); } .fig-svg .fnote.tone-lost { stroke: var(--f-lost); fill: var(--f-panel); }
+</style><rect class="fpanel" x="1" y="1" width="469" height="230" rx="16"/><text class="ftitle ftitle-in" x="26" y="32" dominant-baseline="central" font-size="15">what the overlay suggests</text><rect class="fpanel" x="1" y="257" width="469" height="268" rx="16"/><text class="ftitle ftitle-in" x="26" y="288" dominant-baseline="central" font-size="15">what was measured</text><path class="fe" d="M122.3 116V157"/><path class="fa " d="M122.3 165L117.9 157L126.6 157Z"/><rect class="fp" x="84.6" y="132" width="75.4" height="17"/><text class="fl " x="122.3" y="140.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="122.3" y="140.5">same axis</tspan></text><path class="fe" d="M348.8 116V157"/><path class="fa " d="M348.8 165L344.4 157L353.1 157Z"/><rect class="fp" x="311.1" y="132" width="75.4" height="17"/><text class="fl " x="348.8" y="140.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="348.8" y="140.5">same axis</tspan></text><path class="fe" d="M122.3 391V432"/><path class="fa " d="M122.3 440L117.9 432L126.6 432Z"/><rect class="fp" x="73.3" y="407" width="97.9" height="17"/><text class="fl " x="122.3" y="415.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="122.3" y="415.5">falls toward</tspan></text><path class="fe" d="M348.8 391V432"/><path class="fa " d="M348.8 440L344.4 432L353.1 432Z"/><rect class="fp" x="299.8" y="407" width="97.9" height="17"/><text class="fl " x="348.8" y="415.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="348.8" y="415.5">falls toward</tspan></text><rect class="fn fn-peer" x="26" y="56" width="192.5" height="60" rx="8"/><text class="ft" x="122.3" y="76.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="122.3" y="76.5">OpenAI</tspan><tspan x="122.3" y="95.5">index 81</tspan></text><rect class="fn fn-peer" x="252.5" y="56" width="192.5" height="60" rx="8"/><text class="ft" x="348.8" y="76.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="348.8" y="76.5">Anthropic</tspan><tspan x="348.8" y="95.5">index 83</tspan></text><rect class="fn fn-deny" x="26" y="165" width="419" height="41" rx="8"/><text class="ft" x="235.5" y="185.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="235.5" y="185.5">OpenAI ahead?</tspan></text><rect class="fn fn-worker" x="26" y="312" width="192.5" height="79" rx="8"/><text class="ft" x="122.3" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="122.3" y="332.5">OpenAI</tspan><tspan x="122.3" y="351.5">loss 0.70 to 1.00</tspan><tspan x="122.3" y="370.5">own code set</tspan></text><rect class="fn fn-worker" x="252.5" y="312" width="192.5" height="79" rx="8"/><text class="ft" x="348.8" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="348.8" y="332.5">Anthropic</tspan><tspan x="348.8" y="351.5">loss 0.22 to 0.32</tspan><tspan x="348.8" y="370.5">own code set</tspan></text><rect class="fn fn-shared" x="26" y="440" width="192.5" height="60" rx="8"/><text class="ft" x="122.3" y="460.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="122.3" y="460.5">floor E</tspan><tspan x="122.3" y="479.5">unknown</tspan></text><rect class="fn fn-shared" x="252.5" y="440" width="192.5" height="60" rx="8"/><text class="ft" x="348.8" y="460.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="348.8" y="460.5">floor E</tspan><tspan x="348.8" y="479.5">unknown</tspan></text></svg>
