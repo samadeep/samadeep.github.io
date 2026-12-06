@@ -1,0 +1,25 @@
+{
+  "id": "2128885908955160845",
+  "created_at": "2026-12-04T16:15:28.000Z",
+  "text": "People tend to overestimate how much compute goes into training Anthropic’s models.\n\nMost of the Claude models we released this year, including ones that have pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs (the number of calculations in a",
+  "range": [
+    0,
+    275
+  ],
+  "entities": {
+    "urls": [],
+    "mentions": [],
+    "hashtags": [],
+    "media": []
+  },
+  "user": {
+    "name": "Sam McCandlish",
+    "handle": "Sam_McCandlish",
+    "verified": true,
+    "avatar": "Sam_McCandlish.jpg"
+  },
+  "media": [],
+  "truncated": true,
+  "likes": 5469,
+  "replies": 428
+}

@@ -51,6 +51,18 @@
   color-scheme: dark;
 }
 
+/* OLED: pure black page, so the display switches its pixels off; panels lift by a hair */
+:root[data-oled] {
+  --paper: #000000;
+  --paper-2: #0b0b0b;
+  --rule: #1c1c1c;
+  --chip: #062a2c;
+}
+:root[data-oled] figure.diagram.fig, :root[data-oled] figure.diagram.d2 { background: #0b0b0b; border-color: #1c1c1c; }
+:root[data-oled] .lab { --lab-bg: #050505; --lab-rule: #1c1c1c; }
+:root[data-oled] .lab-args, :root[data-oled] .lab-code { background: #0b0b0b; }
+:root[data-oled] .start-here img { background: #0b0b0b; }
+
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
@@ -160,7 +172,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 .prose > * + * { margin-top: 1.15em; }
 .prose p, .prose ul, .prose ol { margin-block: 0; }
 .prose > * + p, .prose > * + ul, .prose > * + ol { margin-top: 1.15em; }
-.prose h2 { font-size: var(--t-lg); margin: 2.6em 0 0.6em; padding-top: 0.2em; }
+.prose h2 { font-size: var(--t-lg); margin: 3.4em 0 0.9em; padding-top: 0.2em; } /* a real pause before each section, as in his reference essay */
 .prose h3 { font-size: var(--t-md); margin: 2em 0 0.4em; }
 .prose h4 { font-size: 1.05rem; margin: 1.8em 0 0.3em; }
 .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0; }
@@ -850,3 +862,17 @@ a[data-footnote-backref] { text-decoration: none; margin-left: .25rem; }
 .xp-foot a:hover { color: var(--trace); text-decoration: underline; }
 .xp-foot .xp-open { margin-left: auto; color: var(--trace); }
 .prose .xp-more { white-space: nowrap; }
+
+/* ---------- pacer lab (src/scripts/pacer.ts): a loss cap vs RL ---------- */
+.lab-pacer .pc-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: .6rem auto 0; }
+.lab-pacer .pc-svg text { font-family: var(--mono); }
+.lab-pacer .pc-val { min-width: 5.5rem; text-align: center; font-size: .75rem; }
+.lab-pacer button[data-capped] { border-color: #ff6b6b; color: #ff6b6b; }
+.lab-pacer .pc-axis { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.2rem; margin: .3rem auto .4rem; padding: 0 .9rem; font-size: .75rem; color: var(--lab-dim); }
+.lab-pacer .pc-cap { color: #ff6b6b; }
+.lab-pacer .cl-meters { display: grid; gap: .45rem; max-width: 760px; margin: .4rem auto 0; padding: 0 .9rem; }
+.lab-pacer .cl-row { display: grid; grid-template-columns: 6.5rem 1fr 4rem; gap: .6rem; align-items: center; color: var(--lab-dim); font-size: .75rem; }
+.lab-pacer .cl-track { height: .55rem; border-radius: 3px; background: var(--lab-rule); overflow: hidden; }
+.lab-pacer .cl-fill { display: block; height: 100%; transition: width .2s; }
+.lab-pacer .cl-num { text-align: right; color: var(--lab-ink); }
+@media (prefers-reduced-motion: reduce) { .lab-pacer .cl-fill { transition: none; } }
