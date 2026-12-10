@@ -149,6 +149,19 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 .post-head { padding: 4rem 0 2rem; }
 .post-head h1 { font-size: clamp(2rem, 4.2vw, 2.6rem); font-weight: 700; margin: 0 0 1rem;  line-height: 1.12; }
 .post-head .lede { font-size: var(--t-md); line-height: 1.55; color: var(--ink-2); margin: 0 0 1.5rem; }
+.post-tags { display: none; }
+/* phones: the first sentence of the story should land on the first screen */
+@media (max-width: 560px) {
+  .post-head { padding: 1.1rem 0 .9rem; }
+  .post-head h1 { font-size: 1.6rem; line-height: 1.15; margin-bottom: .6rem; }
+  .byline { gap: .3rem .5rem; font-size: .8rem; }
+  .byline .by-mark { width: 24px; height: 24px; }
+  .post-head .lede { font-size: 1rem; line-height: 1.5; margin-bottom: .9rem; }
+  .post-head .kicker { margin-bottom: .55rem; }
+  .post-head .kick-tag { display: none; }   /* tags move to the foot of the post (.post-tags) */
+  .post-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: .78rem; }
+  .post-tags a { padding: .22rem .6rem; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-2); text-decoration: none; }
+}
 .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font: 400 0.85rem var(--sans); color: var(--ink-3); align-items: center; }
 .meta time, .meta .mins { font-family: var(--mono); font-size: 0.85rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
@@ -160,7 +173,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 .prose > * + * { margin-top: 1.15em; }
 .prose p, .prose ul, .prose ol { margin-block: 0; }
 .prose > * + p, .prose > * + ul, .prose > * + ol { margin-top: 1.15em; }
-.prose h2 { font-size: var(--t-lg); margin: 2.6em 0 0.6em; padding-top: 0.2em; }
+/* section headings read as small uppercase labels above a rule; the words still carry the section's claim */
+.prose h2 { font-size: .84rem; font-weight: 700; line-height: 1.45; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-2); margin: 3em 0 1em; padding-top: 1.1em; border-top: 1px solid var(--rule); }
 .prose h3 { font-size: var(--t-md); margin: 2em 0 0.4em; }
 .prose h4 { font-size: 1.05rem; margin: 1.8em 0 0.3em; }
 .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0; }
@@ -602,7 +616,19 @@ figure.fig[id] { scroll-margin-top: 5rem; }
 /* the old .diagram svg rules (PlantUML era) must not reach into fig figures */
 .diagram .fig-svg text { font-family: inherit; }
 .diagram .fig-svg svg.fi { display: inline; margin: 0; max-width: none; width: 22px; height: 22px; }
-@media (max-width: 720px) { figure.fig .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; } figure.fig .fig-svg { min-width: var(--fig-min); } figure.diagram.fig { padding: 1rem .75rem .75rem; } }
+figure.fig .fig-narrow { display: none; }
+figure.fig figcaption .fig-sub { display: block; margin-top: .15rem; font-size: .78rem; color: var(--ink-3); }
+figure.fig figcaption .fig-note { display: block; margin-top: .5rem; font-size: .76rem; line-height: 1.5; color: var(--ink-3); }
+figure.fig.chart .fig-scroll { margin: 0 auto; }
+@media (max-width: 720px) {
+  figure.fig .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  figure.fig .fig-svg { min-width: var(--fig-min); }
+  figure.diagram.fig { padding: 1rem .75rem .75rem; }
+  /* side-by-side panels and charts have a stacked twin: show it, so nothing sits off screen */
+  figure.fig.has-narrow .fig-svg:not(.fig-narrow) { display: none; }
+  figure.fig.has-narrow .fig-narrow { display: block; min-width: var(--fig-min-n); max-width: var(--fig-max-n); margin: 0 auto; }
+  figure.fig.has-narrow .fig-scroll { max-width: none !important; }
+}
 
 /* ---------- post header: labels above the title, byline below (Cloudflare-style) ---------- */
 .post-head .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: 0 0 1.1rem; font-size: .78rem; }
@@ -850,3 +876,11 @@ a[data-footnote-backref] { text-decoration: none; margin-left: .25rem; }
 .xp-foot a:hover { color: var(--trace); text-decoration: underline; }
 .xp-foot .xp-open { margin-left: auto; color: var(--trace); }
 .prose .xp-more { white-space: nowrap; }
+
+/* phones, continued: series strip on one line ("Series name, part 3 of 6"), a tighter TL;DR */
+@media (max-width: 560px) {
+  .series-strip { padding: .45rem .75rem; margin-bottom: 1rem; gap: .25rem .75rem; }
+  .series-strip .ss-issues { display: none; }
+  .prose aside.tldr { margin-bottom: 1.5rem; padding: .85rem .9rem .75rem; font-size: .9rem; line-height: 1.55; }
+}
+.prose .toc-inline { margin: 1.25em 0 1.5em; }

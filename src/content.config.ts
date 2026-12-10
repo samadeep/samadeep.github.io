@@ -14,6 +14,8 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // one sentence under the title: what happened, with one measured number. description stays for search and cards
+    standfirst: z.string().optional(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     topic: z.enum(topicSlugs),

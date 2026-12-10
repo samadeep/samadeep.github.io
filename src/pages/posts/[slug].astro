@@ -55,7 +55,7 @@ const jsonLd = {
             {tags.slice(0, 3).map((t) => <a class="kick-tag" href={`/tags/${t}/`} data-pagefind-ignore>{t}</a>)}
           </p>
           <h1 style={`view-transition-name:post-${post.id}`}>{title}</h1>
-          <p class="lede">{description}</p>
+          <p class="lede">{post.data.standfirst ?? description}</p>
           <div class="byline">
             <span class="by-mark" aria-hidden="true">S</span>
             <span class="by-name"><a href="/about/">{SITE.name}</a></span>
@@ -97,6 +97,14 @@ const jsonLd = {
         )}
 
         <div class="prose"><Content /></div>
+        {/* Contents moves below the opening paragraph, so the story starts on the first phone screen (the rail covers wide screens) */}
+        <script is:inline>(()=>{const t=document.querySelector('.toc-inline');const p=[...document.querySelectorAll('.prose > p')].find((x)=>x.textContent.trim().length>40);if(t&&p)p.after(t);})();</script>
+
+        {tags.length > 0 && (
+          <ul class="post-tags" aria-label="Tags" data-pagefind-ignore>
+            {tags.map((t) => <li><a href={`/tags/${t}/`}>{t}</a></li>)}
+          </ul>
+        )}
 
         <AuthorCard title={title} topic={topic.slug} />
 

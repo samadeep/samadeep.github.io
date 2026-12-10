@@ -20,6 +20,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { visit } from 'unist-util-visit';
+import { renderChart } from './chart.mjs';
 
 const require = createRequire(import.meta.url);
 const fontkit = require('fontkit');
@@ -362,24 +363,56 @@ export function firstFig(body = '') {
   return m ? figCover(m[1]) : undefined;
 }
 
+// a caption title is the figure's conclusion; authors sometimes type their own "Fig 1." in front of it
+const stripNumber = (t) => t.replace(/^\s*fig(?:ure)?\.?\s*\d+\s*[.:)\-]\s*/i, '');
+// desktop: past this natural width the column scales 14px labels under ~13px, so side-by-side panels stack
+const DESKTOP_MAX = 1100;
+// phones keep a single-panel figure at no less than this share of its natural size, scrolling sideways
+const PHONE_MIN = 0.8;
+
+export function figureHtml(n, { w, svg, narrow }, meta) {
+  const title = stripNumber(meta.title || 'Diagram');
+  const minW = Math.min(w, Math.max(620, Math.round(w * PHONE_MIN)));
+  // the phone twin keeps the same floor, so its text never drops under ~80% of natural size (it scrolls instead)
+  const minN = narrow ? `;--fig-min-n:${Math.round(narrow.w * PHONE_MIN)}px;--fig-max-n:${narrow.w}px` : '';
+  const both = narrow ? svg + narrow.svg.replace(/class="fig-svg/, 'class="fig-svg fig-narrow') : svg;
+  const sub = meta.sub ? `<span class="fig-sub">${esc(meta.sub)}</span>` : '';
+  const note = meta.note ? `<small class="fig-note">${esc(meta.note)}</small>` : '';
+  return `<figure class="diagram fig${narrow ? ' has-narrow' : ''}" id="fig-${n}"><div class="fig-scroll" style="max-width:${w}px;--fig-min:${minW}px${minN}">${both}</div><figcaption><b>Fig. ${n}.</b> ${esc(title)}${sub}${note}</figcaption></figure>`;
+}
+
+// side-by-side panels get a stacked twin: used everywhere when the wide one is too wide to read on desktop,
+// and on phones (CSS swaps them under 720px) so the second panel is never off screen
+export function renderVariants(src, title, alt) {
+  const wide = renderFig(src, title, alt);
+  const panels = (src.match(/^\s*panel\b/gm) || []).length;
+  if (panels < 2 || /^\s*layout\s+stack/m.test(src) || /^\s*seq\b/m.test(src)) return { ...wide, narrow: null };
+  const stacked = renderFig('layout stack\n' + src, title, alt);
+  if (stacked.w >= wide.w) return { ...wide, narrow: null };
+  if (wide.w > DESKTOP_MAX) return { ...stacked, narrow: null };
+  return { ...wide, narrow: stacked };
+}
+
 export function remarkFig() {
   return (tree) => {
     let first = true; // only a post's first figure becomes its cover file
-    let n = 0;        // figures are numbered per post: "Fig. 2." in the caption, #fig-2 to link from prose
+    let n = 0;        // figures and charts are numbered per post: "Fig. 2." in the caption, #fig-2 to link from prose
     visit(tree, 'code', (node, index, parent) => {
-      if (node.lang !== 'fig' || !parent) return;
+      if ((node.lang !== 'fig' && node.lang !== 'chart') || !parent) return;
       const meta = Object.fromEntries([...(node.meta ?? '').matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
-      const title = meta.title || 'Diagram';
+      const title = stripNumber(meta.title || 'Diagram');
       // alt="..." describes the whole picture for screen readers and search; the caption states the conclusion
-      const { w, svg } = renderFig(node.value, title, meta.alt || title);
+      const alt = meta.alt || title;
       n += 1;
+      if (node.lang === 'chart') {
+        parent.children[index] = { type: 'html', value: figureHtml(n, renderChart(node.value, alt), meta).replace('class="diagram fig', 'class="diagram fig chart') };
+        return;
+      }
+      const out = renderVariants(node.value, title, alt);
       mkdirSync(OUT, { recursive: true });
-      if (first) writeFileSync(join(process.cwd(), 'public', figCover(node.value)), svg.replace('<svg ', `<svg style="font-family:'Aptos Mono','JetBrains Mono',ui-monospace,monospace" `).replace(/(<svg[^>]*>)/, `$1<style>${COVER_CSS}</style>`));
+      if (first) writeFileSync(join(process.cwd(), 'public', figCover(node.value)), out.svg.replace('<svg ', `<svg style="font-family:'Aptos Mono','JetBrains Mono',ui-monospace,monospace" `).replace(/(<svg[^>]*>)/, `$1<style>${COVER_CSS}</style>`));
       first = false;
-      parent.children[index] = {
-        type: 'html',
-        value: `<figure class="diagram fig" id="fig-${n}"><div class="fig-scroll" style="max-width:${w}px;--fig-min:${Math.min(w, Math.max(620, Math.round(w * 0.68)))}px">${svg}</div><figcaption><b>Fig. ${n}.</b> ${esc(title)}</figcaption></figure>`,
-      };
+      parent.children[index] = { type: 'html', value: figureHtml(n, out, meta) };
     });
   };
 }
