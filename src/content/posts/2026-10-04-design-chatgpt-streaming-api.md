@@ -92,7 +92,7 @@ panel Control plane
 row
 router: main "5. KV-aware router" icon route body "cost = uncached work + queue\nsays busy when full"
 chat: main "4. Chat service" icon messages-square body "auth · quotas · history (10)\nstable prefix first"
-gw: main "3. Stream gateway" icon radio-tower body "holds SSE · ~15 KB/stream\n50 ms write batches"
+gw: main "3. Stream gateway" icon radio-tower body "holds SSE · ~15 KB/stream\n50 ms write batches" accent
 panel GPU fleet
 row
 prefill: worker "6. Prefill" icon cpu body "compute-bound\nchunked prefill"
@@ -198,7 +198,7 @@ m -> s "tokens 0..19"
 s -> c "id 0..19"
 c -> s "connection drops" lost
 m -> s "20..85 (keeps going)"
-c -> s "Last-Event-ID: 19"
+c -> s "Last-Event-ID: 19" accent
 s -> c "20..199" good
 ```
 
@@ -234,7 +234,7 @@ q: peer "Turn 7 of chat c42" span 3
 row
 r: main "Router: new work + queue" span 3
 row
-g3: allow "GPU 3\nhas turns 1-6\n0.205 s"
+g3: allow "GPU 3\nhas turns 1-6\n0.205 s" accent
 g5: ask "GPU 5\nidle, no history\n0.215 s"
 g1: deny "GPU 1\nempty cache\n0.365 s"
 q -> r

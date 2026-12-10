@@ -73,7 +73,7 @@ Either way the number of parts changes by one, so the sign flips, and doing it t
 row
 p1: allow "(6, 2)  +1" body "●●●●●●\n●●\nm = 2, s = 1"
 p2: deny "(5, 2, 1)  −1" body "●●●●●\n●●\n●"
-f1: main "(4, 3)  fixed" body "●●●●\n●●●\nm = 3, s = 2"
+f1: main "(4, 3)  fixed" body "●●●●\n●●●\nm = 3, s = 2" accent
 p1 <-> p2 "Franklin"
 ```
 
@@ -150,7 +150,7 @@ row
 c1: peer "A1"
 c2: peer "A2"
 row
-w: shared "v: first meeting" span 2
+w: shared "v: first meeting" span 2 accent
 row
 d1: box "B1"
 d2: box "B2"
@@ -205,7 +205,7 @@ Now the step that turns a picture into an algorithm: **the fixed points look lik
 
 ```fig title="Both kinds of survivor shrink to a smaller instance, which gives a two-term recurrence for X = even − odd"
 row
-q: main "Survivors at the last two positions" span 2
+q: main "Survivors at the last two positions" span 2 accent
 row
 s1: allow "B[n] > A[n-1]" body "bigger than every earlier value:\nadds 0 inversions, drop it\n(A[n] - A[n-1]) · X[n-1]"
 s2: allow "B[n-1] = B[n] ≤ A[n-1]" body "any other element sees both copies:\nadds 0 or 2, drop the pair\nA[n-1] · X[n-2]"
@@ -284,7 +284,7 @@ Look back: Euler's identity, inclusion-exclusion, this week's counting problem a
 row
 s1: box "1. Tiny case" body "list everything:\nA = (2, 2, 3) → 12"
 s2: box "2. Sign it" body "count even − odd,\nnot odd"
-s3: main "3. Find the move" body "flips the sign,\nundoes itself"
+s3: main "3. Find the move" body "flips the sign,\nundoes itself" accent
 s4: box "4. Fixed points" body "what the move\ncan't touch"
 s5: allow "5. Smaller copy" body "recurrence,\nformula or strategy"
 s1 -> s2

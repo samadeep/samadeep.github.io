@@ -51,7 +51,7 @@ _
 above: box "dp[i-1][w]\nrow above, same capacity"
 row
 _
-cell: main "dp[i][w]" span 2
+cell: main "dp[i][w]" span 2 accent
 up -> cell "take: + value"
 above -> cell "leave"
 ```

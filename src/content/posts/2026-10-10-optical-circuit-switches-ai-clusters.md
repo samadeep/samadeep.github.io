@@ -46,7 +46,7 @@ row
 nv: worker "NVLink, same server\n450 GB/s each way" span 3
 row
 nic: peer "network port\n50 GB/s each way"
-sw: ask "switch\npacket or optical"
+sw: ask "switch\npacket or optical" accent
 far: peer "any other server"
 hbm -> nv "7x narrower"
 nv -> nic "9x narrower"
@@ -77,7 +77,7 @@ panel circuit switch
 row
 cin: peer "light in"
 row
-mir: allow "mirror steers the beam\nnothing is decoded"
+mir: allow "mirror steers the beam\nnothing is decoded" accent
 row
 cout: peer "light out"
 cin -> mir
@@ -140,9 +140,9 @@ Look at the 1 MB column. A 10 ms mirror keeps the light on **0.2%** of the time.
 ```fig title="The faster the switch, the smaller the message that keeps a circuit busy" alt="A row of three boxes ordered from slower to faster switching. MEMS today, 10 ms, needs 500 MB per circuit to stay lit half the time. An all-optical module, 300 microseconds, needs 15 MB. Dipole's target, 1 microsecond, needs 50 KB. Below, a full-width box: a ring all-reduce switches once per job, so a long job hides even a 10 ms switch."
 panel slower  →  faster switching
 row
-mems: deny "MEMS today\n10 ms\nbreak-even 500 MB"
-mod: ask "all-optical module\n300 µs\nbreak-even 15 MB"
-dip: allow "Dipole's target\n1 µs\nbreak-even 50 KB"
+mems: box "MEMS today\n10 ms\nbreak-even 500 MB"
+mod: box "all-optical module\n300 µs\nbreak-even 15 MB"
+dip: allow "Dipole's target\n1 µs\nbreak-even 50 KB" accent
 row
 ring: box "a ring all-reduce switches once per job: a long job hides even 10 ms" span 3
 mems -> mod

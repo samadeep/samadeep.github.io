@@ -31,7 +31,7 @@ p2: deny "gamma ray"
 e2: peer "Earth"
 row
 s3: main "Cosmic accelerator"
-p3: allow "neutrino\n(no charge)"
+p3: allow "neutrino\n(no charge)" accent
 e3: peer "Earth"
 s1 -> p1
 p1 -> e1 "bent by magnetic fields" lost
@@ -110,7 +110,7 @@ a: deny "Everything that makes light in the ice\n~3,000 atmospheric muons a seco
 row
 b: worker "Neutrinos: ~100,000 a year\nmostly made in our own atmosphere" span 3
 row
-c: allow "~100 a year from the distant universe" span 3
+c: allow "~100 a year from the distant universe" span 3 accent
 a -> b "look up through the Earth, or veto the outer shell"
 b -> c "keep energies above a few tens of TeV"
 ```

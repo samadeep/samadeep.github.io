@@ -1,42 +1,72 @@
 <svg style="font-family:'Aptos Mono','JetBrains Mono',ui-monospace,monospace" class="fig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 277" width="750" height="277" role="img" aria-label="Under SJF a steady stream of short jobs can starve a long one forever"><style>/* ```fig diagrams (src/lib/remark-fig.mjs). Palette from the Claude Code docs Subagents / Agent Teams figure. */
+/* ```fig diagrams (src/lib/remark-fig.mjs).
+   Default look [his, 11 Dec 2026]: outlined boxes on the page colour, quiet grey lines, and one teal accent on the
+   figure's point (`accent` on a node or edge). Red and green stay only where they carry meaning (lost, deny, good, allow).
+   `style pastel` as a fence line switches a figure back to the older pastel role palette. */
 .fig-svg {
-  --f-panel: #e9ecef; --f-panel-edge: #ffffff; --f-ink: #1e1e1e; --f-body: #495057; --f-life: #ced4da;
-  --f-main: #ffc9c9; --f-worker: #ffd8a8; --f-peer: #d0bfff; --f-shared: #a5d8ff; --f-box: #ffffff;
-  --f-allow: #b2f2bb; --f-deny: #ffa8a8; --f-ask: #ffec99;
-  --f-muted: #868e96; --f-lost: #e03131; --f-good: #2f9e44;
-  --f-bar: #ced4da; --f-accent: #00aebb;
+  --f-panel: #e8e4d3; --f-panel-edge: #cdc8b2; --f-panel-w: 1.2; --f-ink: #031211; --f-body: #55615e; --f-life: #cdc8b2;
+  --f-node: #8e978f; --f-line: #6b7571; --f-node-w: 1.2; --f-line-w: 1.4;
+  --f-main: #f1eee3; --f-worker: #f1eee3; --f-peer: #f1eee3; --f-shared: #f1eee3; --f-box: #f1eee3;
+  --f-allow: #f1eee3; --f-deny: #f1eee3; --f-ask: #f1eee3;
+  --f-muted: #9aa19c; --f-lost: #c92a2a; --f-good: #2b8a3e;
+  --f-bar: #cdc8b2; --f-accent: #00aebb; --f-accent-ink: #00636c; --f-accent-soft: #00aebb1f;
   font-family: 'Aptos Mono', 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 [data-theme='dark'] .fig-svg {
+  --f-panel: #031211; --f-panel-edge: #24403d; --f-ink: #e8e4d3; --f-body: #a9a697; --f-life: #24403d;
+  --f-node: #4d625f; --f-line: #8e8c80;
+  --f-main: #0a1e1d; --f-worker: #0a1e1d; --f-peer: #0a1e1d; --f-shared: #0a1e1d; --f-box: #0a1e1d;
+  --f-allow: #0a1e1d; --f-deny: #0a1e1d; --f-ask: #0a1e1d;
+  --f-muted: #5f6f6c; --f-lost: #ff6b6b; --f-good: #51cf66;
+  --f-bar: #24403d; --f-accent: #00aebb; --f-accent-ink: #3fd3de; --f-accent-soft: #00aebb26;
+}
+/* the older pastel palette, now opt-in per figure (Claude Code docs Subagents / Agent Teams figure) */
+.fig-svg.fig-pastel {
+  --f-panel: #e9ecef; --f-panel-edge: #ffffff; --f-panel-w: 2; --f-ink: #1e1e1e; --f-body: #495057; --f-life: #ced4da;
+  --f-node: #1e1e1e; --f-line: #1e1e1e; --f-node-w: 1.6; --f-line-w: 1.8;
+  --f-main: #ffc9c9; --f-worker: #ffd8a8; --f-peer: #d0bfff; --f-shared: #a5d8ff; --f-box: #ffffff;
+  --f-allow: #b2f2bb; --f-deny: #ffa8a8; --f-ask: #ffec99;
+  --f-muted: #868e96; --f-lost: #e03131; --f-good: #2f9e44;
+  --f-accent-ink: #00636c;
+}
+[data-theme='dark'] .fig-svg.fig-pastel {
   --f-panel: #202225; --f-panel-edge: #2b2e33; --f-ink: #d3d3d3; --f-body: #adb5bd; --f-life: #45494f;
+  --f-node: #d3d3d3; --f-line: #d3d3d3;
   --f-main: #5b2c2c; --f-worker: #4c2a01; --f-peer: #483a71; --f-shared: #154163; --f-box: #2c2f33;
   --f-allow: #1f4a2a; --f-deny: #6b2121; --f-ask: #4d4111;
-  --f-muted: #6f757c; --f-lost: #ff6b6b; --f-good: #51cf66;
-  --f-bar: #45494f; --f-accent: #00aebb;
+  --f-muted: #6f757c; --f-lost: #ff6b6b; --f-good: #51cf66; --f-accent-ink: #3fd3de;
 }
-.fig-svg .fpanel { fill: var(--f-panel); stroke: var(--f-panel-edge); stroke-width: 2; }
+.fig-svg .fpanel { fill: var(--f-panel); stroke: var(--f-panel-edge); stroke-width: var(--f-panel-w); }
 .fig-svg .ftitle { fill: var(--f-ink); font-weight: 500; }
 .fig-svg .ftitle-in { fill: var(--f-body); font-weight: 700; letter-spacing: .02em; }
-.fig-svg .fn { stroke: var(--f-ink); stroke-width: 1.6; }
+.fig-svg:not(.fig-pastel) .ftitle-in { text-transform: uppercase; font-weight: 600; letter-spacing: 0; }
+.fig-svg .fn { stroke: var(--f-node); stroke-width: var(--f-node-w); }
 .fig-svg .fn-main { fill: var(--f-main); } .fig-svg .fn-worker { fill: var(--f-worker); } .fig-svg .fn-peer { fill: var(--f-peer); }
 .fig-svg .fn-shared { fill: var(--f-shared); stroke-dasharray: 2 3; stroke-linecap: round; }
 .fig-svg .fn-box { fill: var(--f-box); } .fig-svg .fn-allow { fill: var(--f-allow); } .fig-svg .fn-deny { fill: var(--f-deny); } .fig-svg .fn-ask { fill: var(--f-ask); }
+.fig-svg:not(.fig-pastel) .fn-deny { stroke: var(--f-lost); } .fig-svg:not(.fig-pastel) .fn-allow { stroke: var(--f-good); }
+.fig-svg:not(.fig-pastel) .fn-ask { stroke-dasharray: 4 3; }
 .fig-svg .fn-result { fill: none; stroke-width: 2; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.fig-svg .fn.fn-accent { stroke: var(--f-accent); stroke-width: 2; fill: var(--f-accent-soft); }
 .fig-svg .ft { fill: var(--f-ink); font-weight: 500; }
 .fig-svg .ft-card { font-weight: 700; }
 .fig-svg .fb { fill: var(--f-body); font-weight: 400; }
 .fig-svg .fi { color: var(--f-body); }
-.fig-svg .fe { fill: none; stroke: var(--f-ink); stroke-width: 1.8; }
-.fig-svg .fa { fill: var(--f-ink); stroke: none; }
+.fig-svg .fe { fill: none; stroke: var(--f-line); stroke-width: var(--f-line-w); }
+.fig-svg .fa { fill: var(--f-line); stroke: none; }
 .fig-svg .fl { fill: var(--f-ink); font-weight: 400; }
+.fig-svg:not(.fig-pastel) .fl { fill: var(--f-body); }
 .fig-svg .fp { fill: var(--f-panel); }
 .fig-svg .fe-muted { stroke: var(--f-muted); stroke-width: 1.6; } .fig-svg .tone-muted { fill: var(--f-muted); }
 .fig-svg .fe-lost { stroke: var(--f-lost); stroke-dasharray: 6 4; } .fig-svg .tone-lost { fill: var(--f-lost); }
 .fig-svg .fe-good { stroke: var(--f-good); } .fig-svg .tone-good { fill: var(--f-good); }
 .fig-svg .fe-dashed { stroke-dasharray: 5 4; }
+.fig-svg .fe.fe-accent { stroke: var(--f-accent); stroke-width: 2.2; } .fig-svg .fa.tone-accent { fill: var(--f-accent); }
+.fig-svg .fl.tone-accent { fill: var(--f-accent-ink); font-weight: 600; }
 .fig-svg .flife { stroke: var(--f-life); stroke-width: 1.5; fill: none; }
 .fig-svg .fnote { fill: var(--f-panel); stroke-width: 1.2; }
-.fig-svg .fnote { stroke: var(--f-ink); } .fig-svg .fnote.tone-lost { stroke: var(--f-lost); fill: var(--f-panel); }
+.fig-svg .fnote { stroke: var(--f-node); } .fig-svg .fnote.tone-lost { stroke: var(--f-lost); fill: var(--f-panel); }
+.fig-svg .fnote.tone-accent { stroke: var(--f-accent); fill: var(--f-accent-soft); }
 
 /* ```chart fences (src/lib/chart.mjs): grey marks, one teal accent on the point */
 .chart-svg .cl, .chart-svg .cv, .chart-svg .ct { fill: var(--f-body); font-weight: 400; }

@@ -55,7 +55,7 @@ The fix for "check once a minute" is to stop checking at all. Market data arrive
 row
 src: peer "exchanges + chains\nWebSocket · REST · RPC"
 agg: worker "data aggregator"
-q: shared "lock-free queues"
+q: shared "lock-free queues" accent
 row
 bus: main "event bus" span 3
 row
@@ -197,7 +197,7 @@ Exchanges fail, rate-limit and time out. Without protection, one dead API means 
 ```fig title="A circuit breaker turns a dead dependency into a fast failure instead of a pile-up"
 row
 closed: allow "CLOSED\ncalls go through"
-open: deny "OPEN\nfail fast, no call"
+open: deny "OPEN\nfail fast, no call" accent
 half: ask "HALF-OPEN\none trial call"
 closed -> open "failures ≥ threshold"
 open -> half "recovery timeout"

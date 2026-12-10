@@ -606,8 +606,11 @@ body.vm-open .to-top { bottom: calc(1.25rem + min(46vh, 420px)); }
 body.vm-open:has(.vm-dock.min) .to-top { bottom: 4rem; }
 
 /* ---------- fig diagrams: inline SVG on a light card, scroll sideways on phones if wide ---------- */
-figure.diagram.fig { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 16px; padding: 1.5rem 1.25rem .9rem; }
-[data-theme='dark'] figure.diagram.fig { background: #17191c; border-color: #202225; }
+figure.diagram.fig { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 1.5rem 1.25rem .9rem; }
+[data-theme='dark'] figure.diagram.fig { background: var(--paper); border-color: var(--rule); }
+/* `style pastel` figures keep their grey card */
+figure.diagram.fig:has(.fig-pastel) { background: #f8f9fa; border-color: #e9ecef; }
+[data-theme='dark'] figure.diagram.fig:has(.fig-pastel) { background: #17191c; border-color: #202225; }
 figure.fig .fig-scroll { margin: 0 auto; } /* desktop: always fit, so side-by-side panels stay comparable; phones scroll (below) */
 figure.fig .fig-svg { display: block; width: 100%; height: auto; }
 figure.fig figcaption { margin-top: 1rem; color: var(--ink-3); font-size: .86rem; line-height: 1.5; text-align: center; }

@@ -72,7 +72,7 @@ o -> x "kept"
 panel Fixed
 row
 e2: worker "e^-m\n= 3.05e-8"
-l: main "softplus(-m)\nno 1 + tiny"
+l: main "softplus(-m)\nno 1 + tiny" accent
 g2: allow "g_t = -e^-m/(1+e^-m)\n= -3.05e-8"
 row
 o2: worker "q_j\n= 1.5e-8"
@@ -182,7 +182,7 @@ panel logit margin m:  0  →  40
 row
 bf: deny "bf16 cliff\n5.55"
 f32: deny "fp32 cliff\n16.64"
-eq: main "Adam rest point\nlog(1/1e-8) = 18.42"
+eq: main "Adam rest point\nlog(1/1e-8) = 18.42" accent
 f64: box "fp64 cliff\n36.74"
 f32 -> eq "must cross"
 ```
