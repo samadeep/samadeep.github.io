@@ -1,6 +1,7 @@
 ---
 title: 'The Bug in the Last Line of Every Neural Network'
 description: 'Standard softmax cross-entropy rounds the target gradient to exactly 0 once a model is confident. Why fp32 gives up at margin 16.64, and the fix.'
+standfirst: 'Past a logit margin of 16.64, float32 cross-entropy rounds the right class''s gradient to exactly 0 while the wrong classes keep pushing. Here is why, and the fix.'
 hook:
   stat: 'm > 16.64 → g = 0'
   caption: 'past this logit margin, fp32 cross-entropy throws away its own gradient'

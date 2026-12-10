@@ -4,6 +4,7 @@
   --f-main: #ffc9c9; --f-worker: #ffd8a8; --f-peer: #d0bfff; --f-shared: #a5d8ff; --f-box: #ffffff;
   --f-allow: #b2f2bb; --f-deny: #ffa8a8; --f-ask: #ffec99;
   --f-muted: #868e96; --f-lost: #e03131; --f-good: #2f9e44;
+  --f-bar: #ced4da; --f-accent: #00aebb;
   font-family: 'Aptos Mono', 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 [data-theme='dark'] .fig-svg {
@@ -11,6 +12,7 @@
   --f-main: #5b2c2c; --f-worker: #4c2a01; --f-peer: #483a71; --f-shared: #154163; --f-box: #2c2f33;
   --f-allow: #1f4a2a; --f-deny: #6b2121; --f-ask: #4d4111;
   --f-muted: #6f757c; --f-lost: #ff6b6b; --f-good: #51cf66;
+  --f-bar: #45494f; --f-accent: #00aebb;
 }
 .fig-svg .fpanel { fill: var(--f-panel); stroke: var(--f-panel-edge); stroke-width: 2; }
 .fig-svg .ftitle { fill: var(--f-ink); font-weight: 500; }
@@ -35,6 +37,14 @@
 .fig-svg .flife { stroke: var(--f-life); stroke-width: 1.5; fill: none; }
 .fig-svg .fnote { fill: var(--f-panel); stroke-width: 1.2; }
 .fig-svg .fnote { stroke: var(--f-ink); } .fig-svg .fnote.tone-lost { stroke: var(--f-lost); fill: var(--f-panel); }
+
+/* ```chart fences (src/lib/chart.mjs): grey marks, one teal accent on the point */
+.chart-svg .cl, .chart-svg .cv, .chart-svg .ct { fill: var(--f-body); font-weight: 400; }
+.chart-svg .cl.hot, .chart-svg .cv.hot { fill: var(--f-ink); font-weight: 700; }
+.chart-svg .cb { fill: var(--f-bar); } .chart-svg .cb.hot { fill: var(--f-accent); }
+.chart-svg .caxis, .chart-svg .cgrid { stroke: var(--f-life); stroke-width: 1; fill: none; }
+.chart-svg .cline { fill: none; stroke: var(--f-muted); stroke-width: 2; stroke-linejoin: round; }
+.chart-svg .cpt { fill: var(--f-muted); } .chart-svg .cpt.hot { fill: var(--f-accent); }
 </style><rect class="fpanel" x="1" y="1" width="947.4" height="176" rx="16"/><text class="ftitle ftitle-in" x="26" y="32" dominant-baseline="central" font-size="15">Edge</text><rect class="fpanel" x="1" y="203" width="947.4" height="176" rx="16"/><text class="ftitle ftitle-in" x="26" y="234" dominant-baseline="central" font-size="15">Control plane</text><rect class="fpanel" x="1" y="405" width="947.4" height="176" rx="16"/><text class="ftitle ftitle-in" x="26" y="436" dominant-baseline="central" font-size="15">GPU fleet</text><rect class="fpanel" x="1" y="607" width="947.4" height="198" rx="16"/><text class="ftitle ftitle-in" x="26" y="638" dominant-baseline="central" font-size="15">State</text><path class="fe" d="M604.2 104H645.2"/><path class="fa " d="M653.2 104L645.2 108.3L645.2 99.7Z"/><path class="fe" d="M782.8 152V250"/><path class="fa " d="M782.8 258L778.5 250L787.1 250Z"/><path class="fe" d="M653.2 306H612.2"/><path class="fa " d="M604.2 306L612.3 301.7L612.3 310.3Z"/><path class="fe" d="M345.1 306H304.1"/><path class="fa " d="M296.1 306L304.2 301.7L304.2 310.3Z"/><path class="fe" d="M166.6 354V452"/><path class="fa " d="M166.6 460L162.2 452L170.9 452Z"/><rect class="fp" x="125.1" y="398.5" width="82.9" height="17"/><text class="fl " x="166.6" y="407" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="166.6" y="407">new tokens</tspan></text><path class="fe" d="M296.1 508H337.1"/><path class="fa " d="M345.1 508L337.1 512.3L337.1 503.7Z"/><rect class="fp" x="309.1" y="499.5" width="23" height="17"/><text class="fl " x="320.6" y="508" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="320.6" y="508">KV</tspan></text><path class="fe" d="M166.6 564V654"/><path class="fa " d="M166.6 662L162.2 654L170.9 654Z"/><path class="fa " d="M166.6 556L170.9 564.1L162.2 564.1Z"/><path class="fe" d="M474.7 556V654"/><path class="fa " d="M474.7 662L470.3 654L479 654Z"/><path class="fe" d="M474.7 758V774"/><path class="fe" d="M474.7 774H935.4V306H913.4"/><path class="fa " d="M912.4 306L920.4 301.7L920.4 310.3Z"/><rect class="fp" x="870.9" y="765.5" width="60.4" height="17"/><text class="fl " x="927.4" y="774" text-anchor="end" dominant-baseline="central" font-size="12"><tspan x="927.4" y="774">fan out</tspan></text><rect class="fn fn-peer" x="345.1" y="56" width="259.1" height="96" rx="8"/><text class="ft ft-card" x="361.1" y="83" dominant-baseline="central" font-size="14">1. Clients</text><svg class="fi" x="566.2" y="70" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
   <path d="M12 18h.01" />

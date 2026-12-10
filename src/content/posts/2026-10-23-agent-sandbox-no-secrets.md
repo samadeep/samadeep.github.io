@@ -1,6 +1,7 @@
 ---
 title: 'Why Agent Sandboxes Are Built to Be Robbed'
 description: 'Agent runtime isolation, taken apart: microVMs vs gVisor vs isolates, credential brokers, and checkpoint-to-idle, compared across Google, E2B, Modal, Cloudflare and Fly.'
+standfirst: 'A prompt-injected agent sandbox should hold 0 secrets worth stealing. The big agent platforms all get there the same way: the credentials live outside the box.'
 hook:
   stat: '0'
   caption: 'secrets a prompt-injected agent sandbox has to steal'
@@ -42,7 +43,7 @@ Nothing. That is the whole idea, and it is the opinion this post will defend: **
 
 The obvious design gives the agent a scoped token and lets it call Drive directly. It works until the model gets talked into misusing the token it is holding. The design that scales assumes that will happen and puts the token somewhere the agent can never reach.
 
-```fig title="Fig 1. Move the key out of the box, and a compromise has nothing to spend" alt="Two panels. Left, 'What you'd build': an agent box containing an OAuth token, with an arrow straight to the Drive API, labelled 'one prompt injection away'. Right, 'What they build': an agent box holding no token, an arrow to a broker that sits outside the box and holds the real token, and the broker's arrow to the Drive API labelled 'token injected here'."
+```fig title="Move the key out of the box, and a compromise has nothing to spend" alt="Two panels. Left, 'What you'd build': an agent box containing an OAuth token, with an arrow straight to the Drive API, labelled 'one prompt injection away'. Right, 'What they build': an agent box holding no token, an arrow to a broker that sits outside the box and holds the real token, and the broker's arrow to the Drive API labelled 'token injected here'."
 panel What you'd build
 row
 a1: worker "agent box" body "holds OAuth token"
@@ -108,7 +109,7 @@ Three attacks, three dead ends. There is no key on disk or in the environment. T
 
 The general rule the lab draws out: **a sandbox is a confused-deputy risk, so stop giving the deputy anything to be confused with.** Authentication happens at a broker the agent cannot see, after the request has left the box. Google splits this into four identities (the user, the harness's on-behalf-of grant, the sandbox's attested workload identity, and the agent's own workforce identity), and only the public workload identity is ever allowed on the box. The real credential is swapped in at the gateway, on the wire, after the sandbox, user and node are all verified.[^ace]
 
-```fig title="Fig 2. The box proves who it is; the gateway, not the box, gets the key"
+```fig title="The box proves who it is; the gateway, not the box, gets the key" alt="Sequence of four actors left to right: agent box, local proxy, egress gateway, Drive API. The agent box sends OPEN drive/doc/42 to the local proxy. The proxy forwards it to the egress gateway, adding the node and a sandbox attestation. The gateway checks user, agent and node against its egress policy, then calls the Drive API, swapping in the real token there. The Drive API returns the document to the gateway, which passes the document back to the agent box with no token."
 seq
 box: worker "agent box"
 proxy: peer "local proxy"
@@ -130,7 +131,7 @@ This is why the isolation-technology choice is oversold. A perfect hypervisor ar
 
 Strip away credentials and you still have to run untrusted, model-generated code somewhere. There are four walls on the market, and they trade the same three things against each other: how much of an escape surface they expose, how fast they start, and how much ordinary Linux they can actually run.
 
-```fig title="Fig 3. Stronger wall, slower start: the four ways to box an agent" alt="A spectrum from weaker to stronger isolation. Row one, left to right: shared-kernel container, then V8 isolate, then gVisor userspace kernel, then Firecracker microVM. Labels note shared container shares the host kernel and is fastest; isolate is JavaScript and WebAssembly only; gVisor intercepts syscalls in userspace; microVM has its own guest kernel on hardware virtualization. A second row flags the microVM as the one agent platforms converge on for arbitrary code."
+```fig title="Stronger wall, slower start: the four ways to box an agent" alt="A spectrum from weaker to stronger isolation. Row one, left to right: shared-kernel container, then V8 isolate, then gVisor userspace kernel, then Firecracker microVM. Labels note shared container shares the host kernel and is fastest; isolate is JavaScript and WebAssembly only; gVisor intercepts syscalls in userspace; microVM has its own guest kernel on hardware virtualization. A second row flags the microVM as the one agent platforms converge on for arbitrary code."
 panel weaker wall, faster start  →  stronger wall, slower start
 row
 c: deny "shared container\nhost kernel\nany kernel bug escapes"

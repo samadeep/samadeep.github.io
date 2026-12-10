@@ -4,6 +4,7 @@
   --f-main: #ffc9c9; --f-worker: #ffd8a8; --f-peer: #d0bfff; --f-shared: #a5d8ff; --f-box: #ffffff;
   --f-allow: #b2f2bb; --f-deny: #ffa8a8; --f-ask: #ffec99;
   --f-muted: #868e96; --f-lost: #e03131; --f-good: #2f9e44;
+  --f-bar: #ced4da; --f-accent: #00aebb;
   font-family: 'Aptos Mono', 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 [data-theme='dark'] .fig-svg {
@@ -11,6 +12,7 @@
   --f-main: #5b2c2c; --f-worker: #4c2a01; --f-peer: #483a71; --f-shared: #154163; --f-box: #2c2f33;
   --f-allow: #1f4a2a; --f-deny: #6b2121; --f-ask: #4d4111;
   --f-muted: #6f757c; --f-lost: #ff6b6b; --f-good: #51cf66;
+  --f-bar: #45494f; --f-accent: #00aebb;
 }
 .fig-svg .fpanel { fill: var(--f-panel); stroke: var(--f-panel-edge); stroke-width: 2; }
 .fig-svg .ftitle { fill: var(--f-ink); font-weight: 500; }
@@ -35,4 +37,12 @@
 .fig-svg .flife { stroke: var(--f-life); stroke-width: 1.5; fill: none; }
 .fig-svg .fnote { fill: var(--f-panel); stroke-width: 1.2; }
 .fig-svg .fnote { stroke: var(--f-ink); } .fig-svg .fnote.tone-lost { stroke: var(--f-lost); fill: var(--f-panel); }
+
+/* ```chart fences (src/lib/chart.mjs): grey marks, one teal accent on the point */
+.chart-svg .cl, .chart-svg .cv, .chart-svg .ct { fill: var(--f-body); font-weight: 400; }
+.chart-svg .cl.hot, .chart-svg .cv.hot { fill: var(--f-ink); font-weight: 700; }
+.chart-svg .cb { fill: var(--f-bar); } .chart-svg .cb.hot { fill: var(--f-accent); }
+.chart-svg .caxis, .chart-svg .cgrid { stroke: var(--f-life); stroke-width: 1; fill: none; }
+.chart-svg .cline { fill: none; stroke: var(--f-muted); stroke-width: 2; stroke-linejoin: round; }
+.chart-svg .cpt { fill: var(--f-muted); } .chart-svg .cpt.hot { fill: var(--f-accent); }
 </style><rect class="fpanel" x="1" y="1" width="879" height="200" rx="16"/><path class="fe" d="M152.8 86V110.5H584.3V127"/><path class="fa " d="M584.3 135L580 127L588.7 127Z"/><rect class="fp" x="315.9" y="102" width="105.3" height="17"/><text class="fl " x="368.6" y="110.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="368.6" y="110.5">take: + value</tspan></text><path class="fe" d="M728.2 86V127"/><path class="fa " d="M728.2 135L723.8 127L732.5 127Z"/><rect class="fp" x="705.4" y="102" width="45.4" height="17"/><text class="fl " x="728.2" y="110.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="728.2" y="110.5">leave</tspan></text><rect class="fn fn-box" x="26" y="26" width="253.7" height="60" rx="8"/><text class="ft" x="152.8" y="46.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="152.8" y="46.5">dp[i-1][w - wt]</tspan><tspan x="152.8" y="65.5">row above, less capacity</tspan></text><rect class="fn fn-box" x="601.3" y="26" width="253.7" height="60" rx="8"/><text class="ft" x="728.2" y="46.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="728.2" y="46.5">dp[i-1][w]</tspan><tspan x="728.2" y="65.5">row above, same capacity</tspan></text><rect class="fn fn-main" x="313.7" y="135" width="541.3" height="41" rx="8"/><text class="ft" x="584.3" y="155.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="584.3" y="155.5">dp[i][w]</tspan></text></svg>

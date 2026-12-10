@@ -29,7 +29,7 @@ Start with something you probably believe without proof: among the n! orderings 
 
 Take any permutation and swap its first two entries. Only that one pair changes order, so the inversion count moves by exactly 1 and the parity flips. Swap again and you're back where you started. So the swap pairs every permutation with a partner of opposite parity:
 
-```fig title="Figure 1: Swapping the first two entries pairs all 6 permutations of 3 into even/odd couples, so exactly 3 are odd"
+```fig title="Swapping the first two entries pairs all 6 permutations of 3 into even/odd couples, so exactly 3 are odd"
 row
 a1: allow "(1,2,3)\n0 inv"
 a2: deny "(2,1,3)\n1 inv"
@@ -69,7 +69,7 @@ Franklin's 1881 note in the *Comptes Rendus* gave the involution. Draw a partiti
 
 Either way the number of parts changes by one, so the sign flips, and doing it twice gets you back.
 
-```fig title="Figure 2: Franklin's move pairs (6, 2) with (5, 2, 1) by sliding the 1-dot staircase down; (4, 3) has no partner because its staircase reaches the bottom row"
+```fig title="Franklin's move pairs (6, 2) with (5, 2, 1) by sliding the 1-dot staircase down; (4, 3) has no partner because its staircase reaches the bottom row"
 row
 p1: allow "(6, 2)  +1" body "●●●●●●\n●●\nm = 2, s = 1"
 p2: deny "(5, 2, 1)  −1" body "●●●●●\n●●\n●"
@@ -103,7 +103,7 @@ You've used inclusion-exclusion a hundred times. Ever wondered why it works? Its
 
 The proof is an involution: **toggle the smallest element of T**. It changes |S| by one, and toggling again restores S.
 
-```fig title="Figure 3: Toggling element 1 pairs the 8 subsets of {1, 2, 3} into 4 pairs of opposite sign; only the empty T has a fixed point"
+```fig title="Toggling element 1 pairs the 8 subsets of {1, 2, 3} into 4 pairs of opposite sign; only the empty T has a fixed point"
 row
 a: allow "{ }"
 b: deny "{1}"
@@ -131,7 +131,7 @@ The same move runs through modern combinatorics. Two well-known results:
 
 - **The Lindström-Gessel-Viennot lemma** (Lindström 1973, Gessel and Viennot 1985). A determinant of path counts equals the number of families of **non-crossing** paths. The proof expands the determinant into a signed sum over all path families, then swaps the tails of two paths at their first meeting point. That swap flips the sign of the permutation, so every crossing family cancels with another.
 
-```fig title="Figure 4: Swapping tails at the first meeting point turns A1→B1, A2→B2 into A1→B2, A2→B1, flipping the determinant sign"
+```fig title="Swapping tails at the first meeting point turns A1→B1, A2→B2 into A1→B2, A2→B1, flipping the determinant sign"
 panel "Crossing family (sign +)"
 row
 a1: peer "A1"
@@ -177,7 +177,7 @@ Your instinct from the first section says "half". Try A = (2, 2, 3): there are 1
 
 Choose the move that disturbs as little as possible: look only at the **last two positions**. If B<sub>n−1</sub> ≠ B<sub>n</sub> and both are at most A<sub>n−1</sub>, swap them. The inversion count changes by exactly one. The result stays valid because A is non-decreasing (both values ≤ A<sub>n−1</sub> ≤ A<sub>n</sub>), and swapping twice undoes it.
 
-```fig title="Figure 5: For A = (2, 2, 3), 4 sequences cancel in pairs; the 8 left over give even − odd = 6, so odd = (12 − 6) / 2 = 3"
+```fig title="For A = (2, 2, 3), 4 sequences cancel in pairs; the 8 left over give even − odd = 6, so odd = (12 − 6) / 2 = 3"
 layout stack
 panel "Cancel: last two differ and both ≤ A[2], so swap them"
 row
@@ -203,7 +203,7 @@ d4: allow "(2,2,3)\neven"
 
 Now the step that turns a picture into an algorithm: **the fixed points look like the same problem, only smaller.** There are only two kinds:
 
-```fig title="Figure 6: Both kinds of survivor shrink to a smaller instance, which gives a two-term recurrence for X = even − odd"
+```fig title="Both kinds of survivor shrink to a smaller instance, which gives a two-term recurrence for X = even − odd"
 row
 q: main "Survivors at the last two positions" span 2
 row
@@ -255,7 +255,7 @@ The other ARC231 problem worth your time looks nothing like counting. There are 
 
 Second wins, by pairing again, this time pairing *moves*. Colour the stones so pile i holds one stone of every colour except i. Then "pile i has colour c" exactly when "pile c has colour i": the position is a symmetric matrix. When First takes colours c<sub>1</sub>…c<sub>j</sub> from pile i, Second takes colour i from piles c<sub>1</sub>…c<sub>j</sub>, the mirror image. Symmetry guarantees those stones exist, and the position is symmetric again.
 
-```fig title="Figure 7: With N = 3, each move by First has a mirror move by Second that restores the symmetry, so First runs out of moves first"
+```fig title="With N = 3, each move by First has a mirror move by Second that restores the symmetry, so First runs out of moves first"
 layout stack
 panel "Start: pile i has every colour except i (symmetric)"
 row
@@ -280,7 +280,7 @@ Exhaustive search over every small game agrees: `also_this_week.py --game` repor
 
 Look back: Euler's identity, inclusion-exclusion, this week's counting problem and the game all fell to the same move. Here it is as a loop you can run on the next problem:
 
-```fig title="Figure 8: The cancellation method: list a tiny case, sign it, find a move that flips the sign and undoes itself, then study what the move can't touch"
+```fig title="The cancellation method: list a tiny case, sign it, find a move that flips the sign and undoes itself, then study what the move can't touch"
 row
 s1: box "1. Tiny case" body "list everything:\nA = (2, 2, 3) → 12"
 s2: box "2. Sign it" body "count even − odd,\nnot odd"
