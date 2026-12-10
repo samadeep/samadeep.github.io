@@ -68,7 +68,7 @@ row
 c: box "[-1, 3]" body "sum 2  pre 2\nsuf 3  best 3"
 d: box "[2, -1]" body "sum 1  pre 2\nsuf 1  best 2"
 row
-s: allow "glued best: max(3, 2, 3 + 2) = 5" span 2
+s: allow "glued best: max(3, 2, 3 + 2) = 5" span 2 accent
 c -> s
 d -> s
 ```
@@ -111,7 +111,7 @@ t2: box "0"
 t3: allow "1"
 row
 b1: allow "1"
-b2: allow "1"
+b2: allow "1" accent
 b3: allow "1"
 t1 -> b1 "same digit"
 t3 -> b3 "same digit"
@@ -138,7 +138,7 @@ d: box "lower block" body "1 0 1 | A B A\n1 1 1 | A A A"
 row
 m: main "DSU over 4W = 12 cells" span 2
 row
-g: allow "glued: top 1 0 1 | A B A, bottom 1 1 1 | A A A" span 2
+g: allow "glued: top 1 0 1 | A B A, bottom 1 1 1 | A A A" span 2 accent
 u -> m "labels + seam"
 d -> m "labels"
 m -> g "relabel"
@@ -186,7 +186,7 @@ panel "the opening grid, cells (2,1) and (2,3)"
 row
 w: deny "rows 2..2 only: No"
 row
-r: allow "above + band + below: Yes"
+r: allow "above + band + below: Yes" accent
 row
 t: allow "BFS on the whole grid: Yes"
 ```
@@ -257,7 +257,7 @@ f1: box "A=3" body "bit 1: not x\n(1, 0)"
 f2: box "A=12" body "bit 0: always 1\n(1, 1)"
 f3: box "A=10" body "bit 1: not x\n(1, 0)"
 row
-c: allow "composed (0, 0): 0 → 0, so bit 1 of 1073741821 is 0" span 4
+c: allow "composed (0, 0): 0 → 0, so bit 1 of 1073741821 is 0" span 4 accent
 s -> f1 "0"
 f1 -> f2 "1"
 f2 -> f3 "1"
@@ -283,7 +283,7 @@ row
 p: box "j = 0..1: max 4"
 q: box "j = 2: max 2"
 row
-r: allow "j = 0..3: max 8" span 2
+r: allow "j = 0..3: max 8" span 2 accent
 p -> r "range add +4"
 q -> r "range add +6"
 ```
@@ -316,7 +316,7 @@ Every problem above fell to the same loop:
 ```fig title="Designing a node: picture two neighbouring blocks, list what crosses the seam, store only that, then check associativity on random splits" alt="Five boxes in a row joined by arrows: 1, two blocks side by side; 2, what can the neighbour see across the seam; 3, store that and nothing else; 4, write glue and an empty identity; 5, test glue against brute force on random splits."
 row
 a: box "1. Two blocks" body "side by side"
-b: main "2. What crosses?" body "edges, boundary,\nthe function applied"
+b: main "2. What crosses?" body "edges, boundary,\nthe function applied" accent
 c: box "3. Store that" body "forget the middle"
 d: box "4. glue + e" body "associative,\nleft ≠ right"
 f: allow "5. Brute force" body "random splits"

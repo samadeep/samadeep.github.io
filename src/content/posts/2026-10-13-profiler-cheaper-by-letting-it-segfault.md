@@ -46,7 +46,7 @@ row
 b3: deny "bad address\nSIGSEGV"
 row
 b4: allow "handler: siglongjmp\n-1, drop snapshot"
-b1 -> b2 "memcpy, 10 ns"
+b1 -> b2 "memcpy, 10 ns" accent
 b2 -> b3 "rare" muted
 b3 -> b4 "~1,040 ns, only then"
 ```
@@ -72,7 +72,7 @@ q3: box "send_metrics"
 row
 q2: worker "cassandra.query\nunder checkout"
 _
-q1 -> q2 "awaits"
+q1 -> q2 "awaits" accent
 ```
 
 So Datadog taught the profiler to follow which task is waiting on which, and stitch the pieces back into one stack[^dd]. To do that, it has to read every task's memory on every snapshot. A busy server holds a task for every request in flight, so a snapshot is now thousands of reads instead of a handful.
@@ -150,7 +150,7 @@ s -> g "copy task at 0x7f3a..."
 g -> g "arm, sigsetjmp saves this spot"
 g -> k "memcpy hits unmapped page" lost
 k -> hd "SIGSEGV, on the alt stack"
-hd -> g "armed: siglongjmp"
+hd -> g "armed: siglongjmp" accent
 g -> s "-1, EFAULT"
 s -> s "drop this snapshot"
 ```
@@ -193,7 +193,7 @@ panel With SA_NODEFER
 row
 y1: allow "fault 1\ncaught, -1"
 row
-y2: box "siglongjmp out\nnothing blocked"
+y2: box "siglongjmp out\nnothing blocked" accent
 row
 y3: allow "fault 2\ncaught, -1"
 y1 -> y2

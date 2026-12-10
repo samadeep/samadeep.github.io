@@ -54,7 +54,7 @@ panel What they build
 row
 a2: worker "agent box" body "holds no token"
 row
-b2: main "broker (outside box)" body "holds the real token"
+b2: main "broker (outside box)" body "holds the real token" accent
 row
 d2: allow "Drive API"
 a2 -> b2 "OPEN drive/doc/42"
@@ -118,7 +118,7 @@ api: allow "Drive API"
 box -> proxy "OPEN drive/doc/42"
 proxy -> gw "+ node + sandbox attestation"
 gw -> gw "check user + agent + node, egress policy"
-gw -> api "swap in real token here"
+gw -> api "swap in real token here" accent
 api -> gw "document"
 gw -> box "document (no token)"
 ```
@@ -137,7 +137,7 @@ row
 c: deny "shared container\nhost kernel\nany kernel bug escapes"
 i: ask "V8 isolate\nin-process\nJS / Wasm only"
 gv: ask "gVisor\nuserspace kernel\nsyscalls intercepted"
-fc: allow "Firecracker microVM\nown guest kernel\nhardware boundary"
+fc: allow "Firecracker microVM\nown guest kernel\nhardware boundary" accent
 row
 pick: main "arbitrary agent code lands here" span 4
 c -> i

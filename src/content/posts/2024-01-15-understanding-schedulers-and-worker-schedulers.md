@@ -116,7 +116,7 @@ A real job system also has to survive failure, and the pieces fit around the sam
 ```fig title="A production job system: the queue in the middle, retries and a dead-letter queue around it"
 row
 prod: peer "producers"
-queue: shared "job queue\n(durable)"
+queue: shared "job queue\n(durable)" accent
 sched: main "scheduler"
 row
 dlq: deny "dead-letter queue"

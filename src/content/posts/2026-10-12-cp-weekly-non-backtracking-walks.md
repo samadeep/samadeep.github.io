@@ -121,7 +121,7 @@ panel Non-backtracking
 row
 b2: peer "2"
 b1: worker "1"
-bx: result "dead end\nanswer -1"
+bx: result "dead end\nanswer -1" accent
 b2 -> b1 "card 1"
 b1 -> bx "no other card" muted
 ```
@@ -173,7 +173,7 @@ The fix: the **first** arrival into v (by card i) relaxes every card at v except
 row
 f1: worker "1st arrival via card 3\nscan all but card 3"
 f2: worker "2nd arrival via card 4\nrelax card 3 only"
-f3: box "3rd+ arrival\nscan nothing"
+f3: box "3rd+ arrival\nscan nothing" accent
 row
 hub: main "value 1: 249,999 cards" span 3
 f1 -> hub
@@ -255,7 +255,7 @@ On 5 October, Josh Alman and Virginia Vassilevska Williams posted a paper claimi
 
 ```fig title="One new subroutine, sparse entries of a thin integer matrix product, is claimed to push five classic exponents below their textbook bounds" alt="Top: main box, compute only chosen entries of a thin integer matrix product. Arrows down to five boxes: 3SUM n^2 to n^1.9992; APSP and min-plus product n^3 to n^2.9995; min-plus convolution, truly subquadratic; 0/1 knapsack t^2 to t^(2-delta); negative triangle, truly subcubic."
 row
-core: main "chosen entries of a thin\ninteger matrix product" span 5
+core: main "chosen entries of a thin\ninteger matrix product" span 5 accent
 row
 s1: worker "3SUM\nn^2 → n^1.9992"
 s2: worker "APSP, (min,+) product\nn^3 → n^2.9995"
@@ -278,7 +278,7 @@ Two operations: add 1 to every element, or negate one element. Make A equal B as
 ```fig title="Turning -3 into 4: odd s are possible (parity), s = 1 already works with one negation, and s = 7 needs none" alt="One row of boxes for s from 0 to 7 with a = -3, b = 4. s=0 impossible, s=1 cost 1, s=2 impossible, s=3 cost 1, s=4 impossible, s=5 cost 1, s=6 impossible, s=7 cost 0."
 row
 c0: deny "s=0\n-"
-c1: ask "s=1\n1 neg"
+c1: ask "s=1\n1 neg" accent
 c2: deny "s=2\n-"
 c3: ask "s=3\n1 neg"
 c4: deny "s=4\n-"
@@ -297,7 +297,7 @@ Shift each point (A<sub>i</sub>, B<sub>i</sub>) by (c<sub>i</sub>, d<sub>i</sub>
 row
 m1: box "0\nw 1, run 1"
 m2: box "1\nw 2, run 3"
-m3: allow "7/3\nw 3, run 6 ≥ 4.5"
+m3: allow "7/3\nw 3, run 6 ≥ 4.5" accent
 m4: box "3\nw 1, run 7"
 m5: box "9/2\nw 2, run 9"
 ```

@@ -67,7 +67,7 @@ panel Dust
 row
 d1: main "forward pass\ncache inputs x"
 row
-d2: worker "K noisy forwards\nreward per token"
+d2: worker "K noisy forwards\nreward per token" accent
 row
 d3: shared "error g at\nlayer output"
 row
@@ -205,7 +205,7 @@ t3: worker "token 3 + a₃"
 row
 q1: box "one pass, all tokens" span 3
 row
-s2: allow "1 pass → 2048 losses → 2048 members" span 3
+s2: allow "1 pass → 2048 losses → 2048 members" span 3 accent
 t1 -> q1
 t2 -> q1
 t3 -> q1
@@ -276,7 +276,7 @@ _
 _
 row
 kl0: allow "loss at t\n× 1"
-kl1: allow "loss at t+1\n× γ"
+kl1: allow "loss at t+1\n× γ" accent
 kl2: allow "loss at t+2\n× γ²"
 k1 -> kl0
 k1 -> kl1

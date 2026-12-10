@@ -1,15 +1,15 @@
 // ```fig fences -> one inline SVG, laid out on an explicit grid (no auto-layout).
 //
-// The look copies the Claude Code docs "Subagents vs Agent Teams" figure: titled grey panels,
-// rows of equal-width pastel boxes, full-width bars, short straight arrows with small labels,
-// grey loop-back lines, the site's mono font. Colours are CSS variables (global.css, .fig), so the same SVG
+// Default look: outlined boxes on the page colour, quiet grey lines, one teal accent on the point (`accent` on a node or
+// edge), the site's mono font. `style pastel` brings back the older pastel role palette (Claude Code docs figure). Colours are CSS variables (global.css, .fig), so the same SVG
 // follows the site's light/dark toggle. Grammar: see CLAUDE.md ("Diagrams").
 //
+//   style pastel               optional: the older pastel role palette instead of the outlined default
 //   panel Subagents            new panel (titled); panels sit side by side, or stacked with `layout stack`
 //   row                        new row in the current panel
-//   m: main "Main Agent" span 3            node: id, class, label, options (span N, icon NAME, body "...")
+//   m: main "Main Agent" span 3            node: id, class, label, options (span N, icon NAME, body "...", accent)
 //   _                          empty cell
-//   m -> s1 "Spawn Subagent"   edge (also <->); options: lost good muted dashed, via left|right
+//   m -> s1 "Spawn Subagent"   edge (also <->); options: lost good muted dashed accent, via left|right
 //   r1 r2 r3 -> m "Report" muted via left  several sources merge into one loop-back line
 //
 //   seq                        first line: sequence diagram instead
@@ -51,7 +51,7 @@ function tokens(line) {
 
 function parse(src) {
   const lines = src.split('\n').map((l) => l.replace(/\s+#.*$/, '').trim()).filter((l) => l && !l.startsWith('#'));
-  const fig = { seq: false, stack: false, panels: [], nodes: new Map(), edges: [] };
+  const fig = { seq: false, stack: false, pastel: false, panels: [], nodes: new Map(), edges: [] };
   let panel = null, row = null;
   const ensurePanel = () => { if (!panel) { panel = { title: '', rows: [] }; fig.panels.push(panel); } };
   const ensureRow = () => { ensurePanel(); if (!row) { row = []; panel.rows.push(row); } };
@@ -59,16 +59,18 @@ function parse(src) {
     const t = tokens(line);
     if (t[0] === 'seq') { fig.seq = true; continue; }
     if (t[0] === 'layout') { fig.stack = t[1] === 'stack'; continue; }
+    if (t[0] === 'style') { fig.pastel = t[1] === 'pastel'; continue; }
     if (t[0] === 'panel') { panel = { title: line.slice(5).trim().replace(/^"|"$/g, ''), rows: [] }; fig.panels.push(panel); row = null; continue; }
     if (t[0] === 'row') { ensurePanel(); row = []; panel.rows.push(row); continue; }
     if (t[0] === '_') { ensureRow(); row.push({ empty: true, span: +(t[1] ?? 1) }); continue; }
     const arrow = t.findIndex((x) => x === '->' || x === '<->');
     if (arrow > 0) {
-      const e = { from: t.slice(0, arrow), to: t[arrow + 1], both: t[arrow] === '<->', label: '', style: 'plain', via: null };
+      const e = { from: t.slice(0, arrow), to: t[arrow + 1], both: t[arrow] === '<->', label: '', style: 'plain', via: null, accent: false };
       for (let i = arrow + 2; i < t.length; i++) {
         const x = t[i];
         if (typeof x === 'object') e.label = x.q;
         else if (['lost', 'good', 'muted', 'dashed'].includes(x)) e.style = x;
+        else if (x === 'accent') e.accent = true;
         else if (x === 'via') e.via = t[++i];
         else throw new Error(`fig: unknown edge option "${x}" in: ${line}`);
       }
@@ -78,12 +80,13 @@ function parse(src) {
     if (!m) throw new Error(`fig: can't read line: ${line}`);
     const [, id, kind, rest] = m;
     if (!KINDS.includes(kind)) throw new Error(`fig: unknown class "${kind}" (use ${KINDS.join(', ')})`);
-    const node = { id, kind, label: '', span: 1, icon: null, body: null };
+    const node = { id, kind, label: '', span: 1, icon: null, body: null, accent: false };
     const rt = tokens(rest);
     for (let i = 0; i < rt.length; i++) {
       const x = rt[i];
       if (typeof x === 'object' && !node.label) node.label = x.q;
       else if (x === 'span') node.span = +rt[++i];
+      else if (x === 'accent') node.accent = true;
       else if (x === 'icon') node.icon = rt[++i];
       else if (x === 'body') node.body = rt[++i].q;
       else throw new Error(`fig: unknown node option "${typeof x === 'object' ? x.q : x}" in: ${line}`);
@@ -116,7 +119,7 @@ function edgeLabel(x, y, label, cls, anchor = 'middle') {
   const left = anchor === 'middle' ? x - w / 2 : anchor === 'start' ? x - 4 : x - w + 4;
   return `<rect class="fp" x="${r1(left)}" y="${r1(y - h / 2)}" width="${r1(w)}" height="${r1(h)}"/>` + text(x, y, ls, `fl ${tone(cls)}`, F.edge, LINE.edge, anchor);
 }
-const edgeCls = (s) => (s === 'plain' ? 'fe' : `fe fe-${s}`);
+const edgeCls = (s, accent) => (s === 'plain' ? 'fe' : `fe fe-${s}`) + (accent ? ' fe-accent' : '');
 const tone = (cls) => cls.replace(/\bfe\b ?/, '').replace(/fe-/g, 'tone-').trim(); // colour only, for labels and heads
 
 function icon(name, x, y, size) {
@@ -144,9 +147,9 @@ function measureNode(n) {
 function drawNode(n) {
   const { x, y, w, h } = n;
   if (n.kind === 'result') {
-    return `<circle class="fn fn-result" cx="${r1(x + w / 2)}" cy="${r1(y + h / 2)}" r="${r1(w / 2)}"/>` + text(x + w / 2, y + h / 2, linesOf(n.label), 'ft', F.label, LINE.label);
+    return `<circle class="fn fn-result${n.accent ? ' fn-accent' : ''}" cx="${r1(x + w / 2)}" cy="${r1(y + h / 2)}" r="${r1(w / 2)}"/>` + text(x + w / 2, y + h / 2, linesOf(n.label), 'ft', F.label, LINE.label);
   }
-  let s = `<rect class="fn fn-${n.kind}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="8"/>`;
+  let s = `<rect class="fn fn-${n.kind}${n.accent ? ' fn-accent' : ''}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="8"/>`;
   if (n.card) {
     s += `<text class="ft ft-card" x="${r1(x + 16)}" y="${r1(y + 16 + 11)}" dominant-baseline="central" font-size="${F.cardTitle}">${esc(n.label)}</text>`;
     if (n.icon) s += icon(n.icon, x + w - 16 - 22, y + 14, 22);
@@ -216,7 +219,7 @@ function placePanel(p, ox, oy, w) {
 }
 
 function drawEdge(e, fig) {
-  const cls = edgeCls(e.style);
+  const cls = edgeCls(e.style, e.accent);
   const to = fig.nodes.get(e.to);
   const froms = e.from.map((id) => fig.nodes.get(id));
   let s = '';
@@ -327,7 +330,7 @@ function renderSeq(fig) {
   let y = PAD + ah + 34;
   let msgs = '';
   for (const e of fig.edges) {
-    const a = fig.nodes.get(e.from[0]), b = fig.nodes.get(e.to), cls = edgeCls(e.style);
+    const a = fig.nodes.get(e.from[0]), b = fig.nodes.get(e.to), cls = edgeCls(e.style, e.accent);
     const ax = a.x + a.w / 2, bx = b.x + b.w / 2;
     if (a === b) {
       const ls = linesOf(e.label), w = maxW(ls, F.edge) + 16;
@@ -352,7 +355,7 @@ export function renderFig(src, title, alt = title) {
   const fig = parse(src);
   const { W, H, body } = fig.seq ? renderSeq(fig) : renderGrid(fig);
   const w = Math.ceil(W), h = Math.ceil(H);
-  return { w, h, svg: `<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(alt)}">${body}</svg>` };
+  return { w, h, svg: `<svg class="fig-svg${fig.pastel ? ' fig-pastel' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(alt)}">${body}</svg>` };
 }
 
 // standalone copy for post covers (light colours baked in)

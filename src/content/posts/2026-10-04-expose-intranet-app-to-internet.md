@@ -48,7 +48,7 @@ row
 r2: main "rules"
 _
 row
-t: shared "conntrack entry"
+t: shared "conntrack entry" accent
 rest: peer "every later packet"
 p1 -> r2 "judged once"
 r2 -> t "remembered"
@@ -89,7 +89,7 @@ The entry holds what the client sent (`dst=203.0.113.10:80`) and what the reply 
 ```fig title="Translation happens before filtering. A rule for the public IP can never match."
 row
 pkt: peer "to\n203.0.113.10:80"
-dnat: main "DNAT\nto 10.0.1.5:8080"
+dnat: main "DNAT\nto 10.0.1.5:8080" accent
 bad: deny "FORWARD\n-d 203.0.113.10"
 row
 _ 2
@@ -140,7 +140,7 @@ app2: allow "App"
 drop: result "dropped"
 x2 -> front2
 x2 -> direct2 "skips proxy"
-front2 -> app2 "allowed" good
+front2 -> app2 "allowed" good accent
 direct2 -> drop "no DNAT"
 ```
 
