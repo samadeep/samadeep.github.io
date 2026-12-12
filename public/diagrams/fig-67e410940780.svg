@@ -75,4 +75,28 @@
 .chart-svg .caxis, .chart-svg .cgrid { stroke: var(--f-life); stroke-width: 1; fill: none; }
 .chart-svg .cline { fill: none; stroke: var(--f-muted); stroke-width: 2; stroke-linejoin: round; }
 .chart-svg .cpt { fill: var(--f-muted); } .chart-svg .cpt.hot { fill: var(--f-accent); }
+
+/* ```sketch fences (remark-fig.mjs): hand-drawn SVG in the pastel role palette, with a slight wobble from #fig-rough */
+.fig-svg.sketch { --sk-grey: #dee2e6; color: var(--f-ink); }
+[data-theme='dark'] .fig-svg.sketch { --sk-grey: #3a3d42; }
+.sketch .c, .sketch .a, .sketch .pch, .sketch .lav, .sketch .blu, .sketch .grn, .sketch .box, .sketch .e { stroke: var(--f-node); stroke-width: 1.8; filter: url(#fig-rough); }
+.sketch .c { fill: var(--sk-grey); } .sketch .a { fill: var(--f-main); } .sketch .pch { fill: var(--f-worker); }
+.sketch .lav { fill: var(--f-peer); } .sketch .blu { fill: var(--f-shared); } .sketch .grn { fill: var(--f-allow); }
+.sketch .box, .sketch .wht2 { fill: var(--f-box); } .sketch .wht2 { stroke: var(--f-node); stroke-width: 1.2; }
+.sketch .e { fill: var(--f-box); stroke-dasharray: 2 4; stroke-linecap: round; }
+.sketch .t { font-size: 13px; fill: var(--f-ink); } .sketch .tb { font-size: 15px; font-weight: 700; fill: var(--f-ink); }
+.sketch .ts { font-size: 11.5px; fill: var(--f-body); } .sketch .tm { font-size: 13px; font-weight: 500; fill: var(--f-ink); }
+.sketch .ta { fill: var(--f-lost); }
+.diagram .fig-svg.sketch .hand { font: 500 20px 'Caveat', cursive; fill: var(--f-lost); } /* beats .diagram .fig-svg text */
+.sketch .ln { stroke: var(--f-line); stroke-width: 1.8; fill: none; filter: url(#fig-rough); }
+.sketch .lm { stroke: var(--f-muted); stroke-width: 1.4; fill: none; }
+.sketch .la { stroke: var(--f-lost); stroke-width: 1.8; fill: none; filter: url(#fig-rough); }
+.sketch [data-step] { transition: opacity .25s; } .sketch [data-step].off { opacity: .1; }
+.steps-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 4px; }
+.steps-ctl button { font: inherit; font-size: .9rem; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border, #cdc8b2); background: transparent; color: inherit; cursor: pointer; }
+.steps-ctl button:focus-visible { outline: 2px solid var(--f-accent, #00aebb); outline-offset: 2px; }
+.steps-ctl button:disabled { opacity: .4; cursor: default; }
+.steps-ctl .n { opacity: .7; font-variant-numeric: tabular-nums; }
+.steps-ctl output { flex: 1 1 100%; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .sketch [data-step] { transition: none; } }
 </style><rect class="fpanel" x="1" y="1" width="748" height="275" rx="16"/><path class="fe" d="M375 67V93"/><path class="fa " d="M375 101L370.6 93L379.3 93Z"/><path class="fe" d="M131 142V183"/><path class="fa " d="M131 191L126.7 183L135.3 183Z"/><path class="fe" d="M236 221H262"/><path class="fa " d="M270 221L261.9 225.3L261.9 216.7Z"/><path class="fe fe-lost" d="M619 142V183"/><path class="fa tone-lost" d="M619 191L614.6 183L623.3 183Z"/><rect class="fp" x="570" y="158" width="97.9" height="17"/><text class="fl tone-lost" x="619" y="166.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="619" y="166.5">never picked</tspan></text><rect class="fn fn-shared" x="26" y="26" width="698" height="41" rx="8"/><text class="ft" x="375" y="46.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="375" y="46.5">queue: report (30 s) + 1 email</tspan></text><rect class="fn fn-main" x="26" y="101" width="698" height="41" rx="8"/><text class="ft" x="375" y="121.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="375" y="121.5">worker: always picks the shortest</tspan></text><rect class="fn fn-allow" x="26" y="191" width="210" height="60" rx="8"/><text class="ft" x="131" y="211.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="131" y="211.5">email runs</tspan><tspan x="131" y="230.5">(1 s)</tspan></text><rect class="fn fn-peer" x="270" y="191" width="210" height="60" rx="8"/><text class="ft" x="375" y="211.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="375" y="211.5">a new email arrives</tspan><tspan x="375" y="230.5">(1 s later)</tspan></text><rect class="fn fn-deny" x="514" y="191" width="210" height="60" rx="8"/><text class="ft" x="619" y="211.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="619" y="211.5">report waits</tspan><tspan x="619" y="230.5">...forever</tspan></text></svg>

@@ -75,6 +75,30 @@
 .chart-svg .caxis, .chart-svg .cgrid { stroke: var(--f-life); stroke-width: 1; fill: none; }
 .chart-svg .cline { fill: none; stroke: var(--f-muted); stroke-width: 2; stroke-linejoin: round; }
 .chart-svg .cpt { fill: var(--f-muted); } .chart-svg .cpt.hot { fill: var(--f-accent); }
+
+/* ```sketch fences (remark-fig.mjs): hand-drawn SVG in the pastel role palette, with a slight wobble from #fig-rough */
+.fig-svg.sketch { --sk-grey: #dee2e6; color: var(--f-ink); }
+[data-theme='dark'] .fig-svg.sketch { --sk-grey: #3a3d42; }
+.sketch .c, .sketch .a, .sketch .pch, .sketch .lav, .sketch .blu, .sketch .grn, .sketch .box, .sketch .e { stroke: var(--f-node); stroke-width: 1.8; filter: url(#fig-rough); }
+.sketch .c { fill: var(--sk-grey); } .sketch .a { fill: var(--f-main); } .sketch .pch { fill: var(--f-worker); }
+.sketch .lav { fill: var(--f-peer); } .sketch .blu { fill: var(--f-shared); } .sketch .grn { fill: var(--f-allow); }
+.sketch .box, .sketch .wht2 { fill: var(--f-box); } .sketch .wht2 { stroke: var(--f-node); stroke-width: 1.2; }
+.sketch .e { fill: var(--f-box); stroke-dasharray: 2 4; stroke-linecap: round; }
+.sketch .t { font-size: 13px; fill: var(--f-ink); } .sketch .tb { font-size: 15px; font-weight: 700; fill: var(--f-ink); }
+.sketch .ts { font-size: 11.5px; fill: var(--f-body); } .sketch .tm { font-size: 13px; font-weight: 500; fill: var(--f-ink); }
+.sketch .ta { fill: var(--f-lost); }
+.diagram .fig-svg.sketch .hand { font: 500 20px 'Caveat', cursive; fill: var(--f-lost); } /* beats .diagram .fig-svg text */
+.sketch .ln { stroke: var(--f-line); stroke-width: 1.8; fill: none; filter: url(#fig-rough); }
+.sketch .lm { stroke: var(--f-muted); stroke-width: 1.4; fill: none; }
+.sketch .la { stroke: var(--f-lost); stroke-width: 1.8; fill: none; filter: url(#fig-rough); }
+.sketch [data-step] { transition: opacity .25s; } .sketch [data-step].off { opacity: .1; }
+.steps-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 4px; }
+.steps-ctl button { font: inherit; font-size: .9rem; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border, #cdc8b2); background: transparent; color: inherit; cursor: pointer; }
+.steps-ctl button:focus-visible { outline: 2px solid var(--f-accent, #00aebb); outline-offset: 2px; }
+.steps-ctl button:disabled { opacity: .4; cursor: default; }
+.steps-ctl .n { opacity: .7; font-variant-numeric: tabular-nums; }
+.steps-ctl output { flex: 1 1 100%; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .sketch [data-step] { transition: none; } }
 </style><rect class="fpanel" x="1" y="1" width="947.4" height="176" rx="16"/><text class="ftitle ftitle-in" x="26" y="32" dominant-baseline="central" font-size="15">Edge</text><rect class="fpanel" x="1" y="203" width="947.4" height="176" rx="16"/><text class="ftitle ftitle-in" x="26" y="234" dominant-baseline="central" font-size="15">Control plane</text><rect class="fpanel" x="1" y="405" width="947.4" height="176" rx="16"/><text class="ftitle ftitle-in" x="26" y="436" dominant-baseline="central" font-size="15">GPU fleet</text><rect class="fpanel" x="1" y="607" width="947.4" height="198" rx="16"/><text class="ftitle ftitle-in" x="26" y="638" dominant-baseline="central" font-size="15">State</text><path class="fe" d="M604.2 104H645.2"/><path class="fa " d="M653.2 104L645.2 108.3L645.2 99.7Z"/><path class="fe" d="M782.8 152V250"/><path class="fa " d="M782.8 258L778.5 250L787.1 250Z"/><path class="fe" d="M653.2 306H612.2"/><path class="fa " d="M604.2 306L612.3 301.7L612.3 310.3Z"/><path class="fe" d="M345.1 306H304.1"/><path class="fa " d="M296.1 306L304.2 301.7L304.2 310.3Z"/><path class="fe" d="M166.6 354V452"/><path class="fa " d="M166.6 460L162.2 452L170.9 452Z"/><rect class="fp" x="125.1" y="398.5" width="82.9" height="17"/><text class="fl " x="166.6" y="407" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="166.6" y="407">new tokens</tspan></text><path class="fe" d="M296.1 508H337.1"/><path class="fa " d="M345.1 508L337.1 512.3L337.1 503.7Z"/><rect class="fp" x="309.1" y="499.5" width="23" height="17"/><text class="fl " x="320.6" y="508" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="320.6" y="508">KV</tspan></text><path class="fe" d="M166.6 564V654"/><path class="fa " d="M166.6 662L162.2 654L170.9 654Z"/><path class="fa " d="M166.6 556L170.9 564.1L162.2 564.1Z"/><path class="fe" d="M474.7 556V654"/><path class="fa " d="M474.7 662L470.3 654L479 654Z"/><path class="fe" d="M474.7 758V774"/><path class="fe" d="M474.7 774H935.4V306H913.4"/><path class="fa " d="M912.4 306L920.4 301.7L920.4 310.3Z"/><rect class="fp" x="870.9" y="765.5" width="60.4" height="17"/><text class="fl " x="927.4" y="774" text-anchor="end" dominant-baseline="central" font-size="12"><tspan x="927.4" y="774">fan out</tspan></text><rect class="fn fn-peer" x="345.1" y="56" width="259.1" height="96" rx="8"/><text class="ft ft-card" x="361.1" y="83" dominant-baseline="central" font-size="14">1. Clients</text><svg class="fi" x="566.2" y="70" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
   <path d="M12 18h.01" />

@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import '@fontsource/caveat/latin-500.css';
 import Base from '../../layouts/Base.astro';
 import { getPosts } from '../../lib/posts';
 import { topicOf } from '../../lib/topics';
@@ -134,6 +135,7 @@ const jsonLd = {
   <script>
     import '../../scripts/labs';
     import '../../scripts/vm';
+    import '../../scripts/steps';
     // highlight the section currently in view
     const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
     if (links.size) {
