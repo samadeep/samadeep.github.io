@@ -75,4 +75,28 @@
 .chart-svg .caxis, .chart-svg .cgrid { stroke: var(--f-life); stroke-width: 1; fill: none; }
 .chart-svg .cline { fill: none; stroke: var(--f-muted); stroke-width: 2; stroke-linejoin: round; }
 .chart-svg .cpt { fill: var(--f-muted); } .chart-svg .cpt.hot { fill: var(--f-accent); }
+
+/* ```sketch fences (remark-fig.mjs): hand-drawn SVG in the pastel role palette, with a slight wobble from #fig-rough */
+.fig-svg.sketch { --sk-grey: #dee2e6; color: var(--f-ink); }
+[data-theme='dark'] .fig-svg.sketch { --sk-grey: #3a3d42; }
+.sketch .c, .sketch .a, .sketch .pch, .sketch .lav, .sketch .blu, .sketch .grn, .sketch .box, .sketch .e { stroke: var(--f-node); stroke-width: 1.8; filter: url(#fig-rough); }
+.sketch .c { fill: var(--sk-grey); } .sketch .a { fill: var(--f-main); } .sketch .pch { fill: var(--f-worker); }
+.sketch .lav { fill: var(--f-peer); } .sketch .blu { fill: var(--f-shared); } .sketch .grn { fill: var(--f-allow); }
+.sketch .box, .sketch .wht2 { fill: var(--f-box); } .sketch .wht2 { stroke: var(--f-node); stroke-width: 1.2; }
+.sketch .e { fill: var(--f-box); stroke-dasharray: 2 4; stroke-linecap: round; }
+.sketch .t { font-size: 13px; fill: var(--f-ink); } .sketch .tb { font-size: 15px; font-weight: 700; fill: var(--f-ink); }
+.sketch .ts { font-size: 11.5px; fill: var(--f-body); } .sketch .tm { font-size: 13px; font-weight: 500; fill: var(--f-ink); }
+.sketch .ta { fill: var(--f-lost); }
+.diagram .fig-svg.sketch .hand { font: 500 20px 'Caveat', cursive; fill: var(--f-lost); } /* beats .diagram .fig-svg text */
+.sketch .ln { stroke: var(--f-line); stroke-width: 1.8; fill: none; filter: url(#fig-rough); }
+.sketch .lm { stroke: var(--f-muted); stroke-width: 1.4; fill: none; }
+.sketch .la { stroke: var(--f-lost); stroke-width: 1.8; fill: none; filter: url(#fig-rough); }
+.sketch [data-step] { transition: opacity .25s; } .sketch [data-step].off { opacity: .1; }
+.steps-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 4px; }
+.steps-ctl button { font: inherit; font-size: .9rem; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border, #cdc8b2); background: transparent; color: inherit; cursor: pointer; }
+.steps-ctl button:focus-visible { outline: 2px solid var(--f-accent, #00aebb); outline-offset: 2px; }
+.steps-ctl button:disabled { opacity: .4; cursor: default; }
+.steps-ctl .n { opacity: .7; font-variant-numeric: tabular-nums; }
+.steps-ctl output { flex: 1 1 100%; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .sketch [data-step] { transition: none; } }
 </style><rect class="fpanel" x="1" y="45" width="695.5" height="328" rx="16"/><text class="ftitle" x="348.8" y="24" text-anchor="middle" dominant-baseline="central" font-size="22"><tspan x="348.8" y="24">one GPU's way out</tspan></text><path class="fe" d="M348.8 130V171"/><path class="fa " d="M348.8 179L344.4 171L353.1 171Z"/><rect class="fp" x="303.6" y="146" width="90.4" height="17"/><text class="fl " x="348.8" y="154.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="348.8" y="154.5">7x narrower</tspan></text><path class="fe" d="M122.3 239V280"/><path class="fa " d="M122.3 288L117.9 280L126.6 280Z"/><rect class="fp" x="77.1" y="255" width="90.4" height="17"/><text class="fl " x="122.3" y="263.5" text-anchor="middle" dominant-baseline="central" font-size="12"><tspan x="122.3" y="263.5">9x narrower</tspan></text><path class="fe" d="M218.5 318H244.5"/><path class="fa " d="M252.5 318L244.5 322.3L244.5 313.7Z"/><path class="fe" d="M445 318H471"/><path class="fa " d="M479 318L471 322.3L471 313.7Z"/><rect class="fn fn-main" x="26" y="70" width="645.5" height="60" rx="8"/><text class="ft" x="348.8" y="90.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="348.8" y="90.5">HBM3 memory</tspan><tspan x="348.8" y="109.5">3,350 GB/s</tspan></text><rect class="fn fn-worker" x="26" y="179" width="645.5" height="60" rx="8"/><text class="ft" x="348.8" y="199.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="348.8" y="199.5">NVLink, same server</tspan><tspan x="348.8" y="218.5">450 GB/s each way</tspan></text><rect class="fn fn-peer" x="26" y="288" width="192.5" height="60" rx="8"/><text class="ft" x="122.3" y="308.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="122.3" y="308.5">network port</tspan><tspan x="122.3" y="327.5">50 GB/s each way</tspan></text><rect class="fn fn-ask fn-accent" x="252.5" y="288" width="192.5" height="60" rx="8"/><text class="ft" x="348.8" y="308.5" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="348.8" y="308.5">switch</tspan><tspan x="348.8" y="327.5">packet or optical</tspan></text><rect class="fn fn-peer" x="479" y="297.5" width="192.5" height="41" rx="8"/><text class="ft" x="575.3" y="318" text-anchor="middle" dominant-baseline="central" font-size="14"><tspan x="575.3" y="318">any other server</tspan></text></svg>

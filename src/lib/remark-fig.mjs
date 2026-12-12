@@ -396,12 +396,29 @@ export function renderVariants(src, title, alt) {
   return { ...wide, narrow: stacked };
 }
 
+// ```sketch w="720" h="420" title="<the conclusion>" alt="..."  -> a hand-drawn figure: the fence body is raw SVG
+// (rects, paths, text) using the short classes in fig.css (.fig-svg.sketch): role fills a (main, pink), pch (work, peach),
+// lav (actors, lavender), blu (signals, blue), grn (success, green), c (neutral), e (absent, dashed), box (container);
+// text t / tb / ts / tm / hand (handwritten note); lines ln / lm (muted) / la (the point, red); markers #sk-ah, #sk-am, #sk-aa.
+// Shapes and lines get a slight hand-drawn wobble from one shared filter. Groups with data-step="text" become a
+// step-through (src/scripts/steps.ts). Numbered with the ```fig figures.
+const SKETCH_DEFS = `<defs><filter id="fig-rough" filterUnits="userSpaceOnUse" x="-50" y="-50" width="2000" height="2000"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>`
+  + ['ah:var(--f-line)', 'am:var(--f-muted)', 'aa:var(--f-lost)'].map((m) => { const [id, c] = m.split(':'); return `<marker id="sk-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" style="fill:${c}"/></marker>`; }).join('')
+  + '</defs>';
+
+function renderSketch(src, meta, alt, withDefs) {
+  const w = +(meta.w || 720), h = +(meta.h || 400);
+  const svg = `<svg class="fig-svg fig-pastel sketch" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${esc(alt)}">${withDefs ? SKETCH_DEFS : ''}${src}</svg>`;
+  return { w, svg, narrow: null };
+}
+
 export function remarkFig() {
   return (tree) => {
     let first = true; // only a post's first figure becomes its cover file
+    let sketchDefs = false; // the shared filter and markers go into the first sketch only (ids are page-wide)
     let n = 0;        // figures and charts are numbered per post: "Fig. 2." in the caption, #fig-2 to link from prose
     visit(tree, 'code', (node, index, parent) => {
-      if ((node.lang !== 'fig' && node.lang !== 'chart') || !parent) return;
+      if ((node.lang !== 'fig' && node.lang !== 'chart' && node.lang !== 'sketch') || !parent) return;
       const meta = Object.fromEntries([...(node.meta ?? '').matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
       const title = stripNumber(meta.title || 'Diagram');
       // alt="..." describes the whole picture for screen readers and search; the caption states the conclusion
@@ -409,6 +426,12 @@ export function remarkFig() {
       n += 1;
       if (node.lang === 'chart') {
         parent.children[index] = { type: 'html', value: figureHtml(n, renderChart(node.value, alt), meta).replace('class="diagram fig', 'class="diagram fig chart') };
+        return;
+      }
+      if (node.lang === 'sketch') {
+        const steps = node.value.includes('data-step=') ? ' has-steps' : '';
+        parent.children[index] = { type: 'html', value: figureHtml(n, renderSketch(node.value, meta, alt, !sketchDefs), meta).replace('class="diagram fig', `class="diagram fig sketch-fig${steps}`) };
+        sketchDefs = true;
         return;
       }
       const out = renderVariants(node.value, title, alt);
