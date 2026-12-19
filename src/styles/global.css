@@ -801,6 +801,25 @@ a.topic-link { text-decoration: none; } a.topic-link:hover { color: var(--trace)
 .lab-cliff .cl-fill { display: block; height: 100%; width: 0; background: #00aebb; transition: width .12s linear; }
 .lab-cliff .cl-num { text-align: right; }
 @media (max-width: 520px) { .lab-cliff .cl-row { grid-template-columns: 1fr; gap: .2rem; } .lab-cliff .cl-num { text-align: left; } }
+.lab-heartbeat .hb-val { min-width: 2.5rem; text-align: center; font-size: .8rem; font-weight: 600; }
+.lab-heartbeat .hb-cap { padding: .7rem .9rem 0; font-size: .72rem; color: var(--lab-dim); }
+.lab-heartbeat .hb-bytes { display: flex; flex-wrap: wrap; gap: 3px; padding: .35rem .9rem 0; }
+.lab-heartbeat .hb-b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.35rem; height: 1.6rem; padding: 0 2px; border-radius: 4px; border: 1px solid var(--lab-rule); font-size: .78rem; }
+.lab-heartbeat .hb-b.wide { min-width: 2.2rem; }
+.lab-heartbeat .hb-b.hdr { color: #7fb2f0; border-color: #2f6db5; }
+.lab-heartbeat .hb-b.pay { color: #031211; background: #00aebb; border-color: #00aebb; }
+.lab-heartbeat .hb-b.leak { color: #031211; background: #ff6b6b; border-color: #ff6b6b; }
+.lab-heartbeat .hb-b.idle { color: var(--lab-dim); opacity: .55; }
+.lab-heartbeat .hb-lanes { display: grid; gap: .4rem; padding: .8rem .9rem .9rem; }
+.lab-heartbeat .hb-lane { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .1rem .7rem; padding: .45rem .6rem; border-radius: 6px; border: 1px solid var(--lab-rule); font-size: .78rem; }
+.lab-heartbeat .hb-name { color: var(--lab-dim); grid-row: span 2; }
+.lab-heartbeat .hb-out { overflow-wrap: anywhere; font-weight: 600; }
+.lab-heartbeat .hb-note { color: var(--lab-dim); font-size: .72rem; overflow-wrap: anywhere; }
+.lab-heartbeat .hb-lane.ok .hb-out { color: #00aebb; }
+.lab-heartbeat .hb-lane.bad { border-color: #ff6b6b; } .lab-heartbeat .hb-lane.bad .hb-out { color: #ff6b6b; }
+.lab-heartbeat .hb-lane.warn .hb-out { color: #f5c16b; }
+.lab-heartbeat .hb-lane.calm .hb-out { color: var(--lab-ink); }
+@media (max-width: 520px) { .lab-heartbeat .hb-lane { grid-template-columns: 1fr; } .lab-heartbeat .hb-name { grid-row: auto; } }
 .lab-fastcopy .fc-svg { display: block; width: 100%; max-width: 760px; height: auto; margin: .6rem auto 0; }
 .lab-fastcopy .fc-svg text { font-family: var(--mono); }
 .lab-fastcopy .fc-lanes { max-width: 760px; margin: .5rem auto 0; padding: 0 .9rem; color: var(--lab-dim); font-size: .72rem; }
