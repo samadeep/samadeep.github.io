@@ -41,8 +41,8 @@ memcpy(bp, pl, payload);   /* copy that many bytes back */
 
 Nothing between those lines asks whether `payload` bytes actually arrived. The bug went in during December 2011, shipped in OpenSSL 1.0.1 on 14 March 2012, and was fixed in 1.0.1g on 7 April 2014, after Codenomicon and Neel Mehta of Google Security found it independently[^hb]. Each request could leak 64 KB, and the US CERT alert listed what came out: private keys, user names and passwords[^cert].
 
-```sketch w="720" h="200" title="The envelope said 40 and held 3, and the server believed the envelope" alt="A row of byte cells. Two blue header cells: type 1 and claimed length 40. Three green payload cells: H, A, T. Then pink cells holding the next bytes in memory: user=alice;p. A green bracket under the first five cells reads: arrived, 6 bytes. A red bracket from the payload to the end reads: copied back, 40 bytes. A handwritten note says: someone else's data."
-<text class="ts" x="20" y="30">type, length</text><text class="ts" x="104" y="30">payload</text><text class="ts" x="200" y="30">next in memory</text>
+```sketch w="720" h="200" title="The envelope said 40 and held 3, and the server believed the envelope" alt="A row of byte cells. Two blue header cells, labelled header,: type 1 and claimed length 40. Three green payload cells: H, A, T. Then pink cells holding the next bytes in memory: user=alice;p. A green bracket under the first five cells reads: arrived, 6 bytes. A red bracket from the payload to the end reads: copied back, 40 bytes. A handwritten note says: someone else's data."
+<text class="ts" x="20" y="30">header</text><text class="ts" x="104" y="30">payload</text><text class="ts" x="200" y="30">next in memory</text>
 <rect class="blu" x="20" y="42" width="36" height="44" rx="6"/><text class="tm" x="38" y="70" text-anchor="middle">1</text>
 <rect class="blu" x="60" y="42" width="36" height="44" rx="6"/><text class="tm" x="78" y="70" text-anchor="middle">40</text>
 <rect class="grn" x="100" y="42" width="28" height="44" rx="6"/><text class="tm" x="114" y="70" text-anchor="middle">H</text>
@@ -63,7 +63,7 @@ Nothing between those lines asks whether `payload` bytes actually arrived. The b
 <text class="ts" x="600" y="70">...</text>
 <path class="ln" d="M20 98 v8 h172 v-8"/><text class="t" x="106" y="126" text-anchor="middle">arrived: 6 bytes</text>
 <path class="la" d="M100 144 v8 h560 v-8"/><text class="t" x="380" y="174" text-anchor="middle">copied back: 40 bytes, from where HAT starts</text>
-<text class="hand" x="600" y="30">someone else's data</text>
+<text class="hand" x="430" y="28">someone else's data</text>
 ```
 
 A length that comes from outside is a claim, not a fact. Somebody has to compare it with what arrived, every single time. The fix was that one comparison[^green]:
