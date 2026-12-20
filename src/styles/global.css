@@ -801,6 +801,18 @@ a.topic-link { text-decoration: none; } a.topic-link:hover { color: var(--trace)
 .lab-cliff .cl-fill { display: block; height: 100%; width: 0; background: #00aebb; transition: width .12s linear; }
 .lab-cliff .cl-num { text-align: right; }
 @media (max-width: 520px) { .lab-cliff .cl-row { grid-template-columns: 1fr; gap: .2rem; } .lab-cliff .cl-num { text-align: left; } }
+/* growth lever lab (src/scripts/growth.ts) */
+.lab-growth .gr-val { min-width: 11.5rem; text-align: center; font-size: .75rem; }
+.lab-growth .lab-seg-l { min-width: 6.2rem; }
+.lab-growth .gr-cap { padding: .8rem .9rem .2rem; font-size: .75rem; color: var(--lab-dim); }
+.lab-growth .gr-orders { display: grid; gap: .35rem; padding: .2rem .9rem 0; }
+.lab-growth .gr-line { display: grid; grid-template-columns: 5.2rem 1fr; gap: .6rem; align-items: start; font-size: .75rem; color: var(--lab-dim); }
+.lab-growth .gr-dots { display: flex; flex-wrap: wrap; gap: 3px; min-height: 9px; padding-top: .3rem; }
+.lab-growth .gr-dots i { width: 9px; height: 9px; border-radius: 50%; background: #e8e4d3; }
+.lab-growth .gr-dots.back i { background: #00aebb; }
+.lab-growth .gr-dots i.new { animation: gr-pop .35s ease-out; }
+@keyframes gr-pop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .lab-growth .gr-dots i.new { animation: none; } }
 .lab-heartbeat .hb-val { min-width: 2.5rem; text-align: center; font-size: .8rem; font-weight: 600; }
 .lab-heartbeat .hb-cap { padding: .7rem .9rem 0; font-size: .72rem; color: var(--lab-dim); }
 .lab-heartbeat .hb-bytes { display: flex; flex-wrap: wrap; gap: 3px; padding: .35rem .9rem 0; }

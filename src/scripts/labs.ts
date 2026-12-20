@@ -189,5 +189,6 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   else if (el.dataset.lab === 'ocs') import('./ocs').then((m) => m.ocsLab(el));
   else if (el.dataset.lab === 'cliff') import('./cliff').then((m) => m.cliffLab(el));
   else if (el.dataset.lab === 'agentbox') import('./agentbox').then((m) => m.agentBoxLab(el));
+  else if (el.dataset.lab === 'growth') import('./growth').then((m) => m.growthLab(el));
   else if (el.dataset.lab === 'heartbeat') import('./heartbeat').then((m) => m.heartbeatLab(el));
 }
