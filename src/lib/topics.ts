@@ -6,6 +6,7 @@ export const TOPICS = [
   { slug: 'low-latency', icon: 'zap', hue: 65, name: 'Low latency', blurb: 'C++, trading engines and where the microseconds go.' },
   { slug: 'ai', icon: 'sparkles', hue: 350, name: 'AI & agents', blurb: 'Retrieval, agents and the infrastructure that keeps them honest.' },
   { slug: 'science', icon: 'atom', hue: 220, name: 'Science', blurb: 'Big results in physics and maths, rebuilt small enough to run in your browser.' },
+  { slug: 'business', icon: 'trending-up', hue: 130, name: 'Business', blurb: 'How companies grow, hire and run out of cash, worked through with real numbers.' },
 ] as const;
 
 export type TopicSlug = (typeof TOPICS)[number]['slug'];
