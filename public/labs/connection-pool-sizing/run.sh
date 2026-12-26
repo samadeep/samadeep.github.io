@@ -1,0 +1,3 @@
+#!/bin/bash
+# run.sh <raw-file> <clientcores> key=value ...
+cd "$(dirname "$0")"; mkdir -p raw; f=$1; cc=$2; shift 2; { echo "# $(date -u +%FT%TZ) client cores $cc $*"; taskset -c $cc java -Xmx3g -Dorg.slf4j.simpleLogger.defaultLogLevel=warn -cp "out:jars/*" ${MAIN:-PoolLab} "$@" 2> >(grep -v -e 'Picked up' -e SLF4J >&2); } 2>&1 | tee -a raw/$f

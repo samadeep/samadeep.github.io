@@ -1,0 +1,9 @@
+# 2026-12-28T15:52:30Z client cores 2,3 mode=open work=hold holdMs=50 rate=300 secs=6 reps=1 pools=4 sloMs=500
+hold open pool 4 rate 300 timeout 30000 | tps 289 | total mean 8455.70 p50 8416.74 p95 15906.61 p99 16574.12 max 16708.73 | wait mean 8403.48 p50 8364.74 p95 15854.30 p99 16522.14 max 16656.65 | db mean 52.21 p50 51.92 p95 54.35 p99 57.30 max 63.69 | dbcpu 4% steal 0.0% ctxsw/s 3540 | sessions: cpu 0.0 io 0.0 commit 0.1 lock 0.0 client 0.0 idle-in-tx 3.8 idle 0.1 | pending 639.8
+    sent 1734, answered 1734, within 500 ms: 43 (2%); failed fast 0 fail mean 0.00 p50 0.00 p95 0.00 p99 0.00 max 0.00
+# 2026-12-28T15:52:57Z client cores 2,3 mode=open work=hold holdMs=50 rate=300 secs=6 reps=1 pools=4 sloMs=500
+hold open pool 4 rate 300 timeout 30000 | tps 289 | total mean 8433.46 p50 8397.37 p95 15900.34 p99 16539.13 max 16713.69 | wait mean 8381.23 p50 8344.97 p95 15848.58 p99 16486.95 max 16661.68 | db mean 52.23 p50 51.92 p95 54.43 p99 58.15 max 66.97 | dbcpu 3% steal 0.1% ctxsw/s 3828 | sessions: cpu 0.0 io 0.0 commit 0.1 lock 0.0 client 0.0 idle-in-tx 3.9 idle 0.0 | pending 638.0
+    sent 1734, answered 1734, within 500 ms: 47 (3%); failed fast 0 fail mean 0.00 p50 0.00 p95 0.00 p99 0.00 max 0.00
+# 2026-12-28T15:53:24Z client cores 2,3 mode=open work=hold holdMs=50 rate=300 secs=6 reps=1 pools=4 sloMs=500
+hold open pool 4 rate 300 timeout 30000 | tps 289 | total mean 8427.39 p50 8390.84 p95 15904.51 p99 16574.58 max 17639.26 | wait mean 8375.16 p50 8339.03 p95 15851.89 p99 16522.58 max 17585.74 | db mean 52.23 p50 52.00 p95 54.10 p99 57.06 max 65.57 | dbcpu 4% steal 0.0% ctxsw/s 3757 | sessions: cpu 0.0 io 0.0 commit 0.1 lock 0.0 client 0.0 idle-in-tx 3.9 idle 0.1 | pending 637.4
+    sent 1734, answered 1734, within 500 ms: 48 (3%); failed fast 0 fail mean 0.00 p50 0.00 p95 0.00 p99 0.00 max 0.00

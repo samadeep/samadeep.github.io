@@ -1,0 +1,6 @@
+# 2026-12-28T15:59:20Z client cores 2,3 mode=find work=disk bigRows=6000000 bigReads=32 threads=50 reps=1 secs=4 warm=1
+   4 connections     78/s
+   8 connections    102/s  +31%
+  16 connections    104/s   +2%
+  32 connections    104/s   +2%
+keep 8

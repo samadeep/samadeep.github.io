@@ -1,0 +1,10 @@
+# 2026-12-26T01:23:01Z client cores 2,3 exp=nested
+nested threads 8 x 2 connections, pool 8 | ok 0 | took 3065 ms
+    ERR 1 x HikariPool-1 - Connection is not available, request timed out after 3000ms (total=8, active=8, idle=0, waiting=4)
+    ERR 1 x HikariPool-1 - Connection is not available, request timed out after 3001ms (total=8, active=8, idle=0, waiting=0)
+    ERR 1 x HikariPool-1 - Connection is not available, request timed out after 3002ms (total=8, active=8, idle=0, waiting=1)
+    ERR 1 x HikariPool-1 - Connection is not available, request timed out after 3002ms (total=8, active=8, idle=0, waiting=2)
+    ERR 1 x HikariPool-1 - Connection is not available, request timed out after 3002ms (total=8, active=8, idle=0, waiting=3)
+    ERR 3 x HikariPool-1 - Connection is not available, request timed out after 3001ms (total=8, active=8, idle=0, waiting=4)
+nested threads 8 x 2 connections, pool 9 | ok 8 | took 26 ms
+nested threads 8 x 2 connections, pool 16 | ok 8 | took 26 ms

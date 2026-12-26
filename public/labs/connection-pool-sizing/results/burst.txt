@@ -1,0 +1,26 @@
+# 2026-12-26T01:07:21Z client cores 2,3 mode=burst rows=100000 pools=1,2,4,20,100 reps=5 out=raw/burst
+burst n 100 pool 1 | total mean 748.87 p50 762.93 p95 1412.96 p99 1482.29 max 1482.29 | first done 18 ms last done 1482 ms
+burst n 100 pool 2 | total mean 415.45 p50 419.73 p95 758.64 p99 785.98 max 785.98 | first done 22 ms last done 786 ms
+burst n 100 pool 4 | total mean 431.56 p50 446.16 p95 759.37 p99 774.38 max 774.38 | first done 23 ms last done 774 ms
+burst n 100 pool 20 | total mean 492.43 p50 465.65 p95 828.99 p99 830.72 max 830.72 | first done 23 ms last done 831 ms
+burst n 100 pool 100 | total mean 741.14 p50 880.72 p95 932.84 p99 935.54 max 935.54 | first done 402 ms last done 936 ms
+burst n 100 pool 1 | total mean 723.50 p50 734.61 p95 1347.18 p99 1412.63 max 1412.63 | first done 15 ms last done 1413 ms
+burst n 100 pool 2 | total mean 376.26 p50 378.52 p95 697.41 p99 728.67 max 728.67 | first done 22 ms last done 729 ms
+burst n 100 pool 4 | total mean 415.50 p50 441.17 p95 741.01 p99 775.07 max 775.07 | first done 22 ms last done 775 ms
+burst n 100 pool 20 | total mean 497.51 p50 466.19 p95 845.39 p99 850.68 max 850.68 | first done 64 ms last done 851 ms
+burst n 100 pool 100 | total mean 709.06 p50 808.98 p95 909.43 p99 914.82 max 914.82 | first done 64 ms last done 915 ms
+burst n 100 pool 1 | total mean 798.82 p50 814.40 p95 1480.94 p99 1542.98 max 1542.98 | first done 23 ms last done 1543 ms
+burst n 100 pool 2 | total mean 454.22 p50 452.61 p95 838.29 p99 869.64 max 869.64 | first done 23 ms last done 870 ms
+burst n 100 pool 4 | total mean 379.57 p50 384.06 p95 692.54 p99 726.22 max 726.22 | first done 19 ms last done 726 ms
+burst n 100 pool 20 | total mean 656.70 p50 666.02 p95 1101.93 p99 1105.97 max 1105.97 | first done 67 ms last done 1106 ms
+burst n 100 pool 100 | total mean 633.54 p50 696.17 p95 807.16 p99 808.02 max 808.02 | first done 83 ms last done 808 ms
+burst n 100 pool 1 | total mean 737.97 p50 733.49 p95 1445.52 p99 1498.61 max 1498.61 | first done 15 ms last done 1499 ms
+burst n 100 pool 2 | total mean 417.45 p50 420.04 p95 786.00 p99 825.70 max 825.70 | first done 22 ms last done 826 ms
+burst n 100 pool 4 | total mean 506.90 p50 537.66 p95 905.91 p99 942.31 max 942.31 | first done 43 ms last done 942 ms
+burst n 100 pool 20 | total mean 545.25 p50 499.90 p95 929.83 p99 941.56 max 941.56 | first done 42 ms last done 942 ms
+burst n 100 pool 100 | total mean 670.18 p50 776.04 p95 835.72 p99 837.39 max 837.39 | first done 20 ms last done 837 ms
+burst n 100 pool 1 | total mean 676.71 p50 681.62 p95 1301.93 p99 1350.93 max 1350.93 | first done 15 ms last done 1351 ms
+burst n 100 pool 2 | total mean 385.93 p50 383.11 p95 705.31 p99 747.14 max 747.14 | first done 21 ms last done 747 ms
+burst n 100 pool 4 | total mean 362.31 p50 365.27 p95 664.85 p99 698.18 max 698.18 | first done 23 ms last done 698 ms
+burst n 100 pool 20 | total mean 469.51 p50 463.90 p95 778.55 p99 785.65 max 785.65 | first done 92 ms last done 786 ms
+burst n 100 pool 100 | total mean 727.14 p50 767.94 p95 826.14 p99 833.49 max 833.49 | first done 18 ms last done 833 ms

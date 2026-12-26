@@ -1,0 +1,4 @@
+== a SET leaks to the next client through transaction pooling (default_pool_size=1)
+client B before: work_mem = 4MB
+client A ran: set work_mem='64MB' and left
+client B after:  work_mem = 64MB

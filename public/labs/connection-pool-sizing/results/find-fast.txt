@@ -1,0 +1,26 @@
+# 2026-12-28T15:54:47Z client cores 2,3 mode=find work=disk bigRows=6000000 bigReads=32 threads=200 reps=1 secs=4 warm=1
+   4 connections    818/s
+   8 connections   1053/s  +29%
+  16 connections   1163/s  +10%
+  32 connections   1293/s  +11%
+  64 connections   1538/s  +19%
+ 128 connections   1550/s   +1%
+ 256 connections   1435/s   -7%
+keep 64
+# 2026-12-28T15:55:47Z client cores 2,3 mode=find work=disk bigRows=6000000 bigReads=32 threads=200 reps=2 secs=4 warm=1
+   4 connections    781/s
+   8 connections    887/s  +14%
+  16 connections   1033/s  +16%
+  32 connections   1307/s  +27%
+  64 connections   1436/s  +10%
+ 128 connections   1527/s  +17%
+ 256 connections   1430/s   -6%
+keep 128
+   4 connections    786/s
+   8 connections    865/s  +10%
+  16 connections   1046/s  +33%
+  32 connections   1178/s  +13%
+  64 connections   1434/s  +22%
+ 128 connections   1519/s   +6%
+ 256 connections   1390/s   -3%
+keep 64

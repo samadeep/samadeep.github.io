@@ -1,0 +1,14 @@
+# 2026-12-26T01:23:22Z client cores 2,3 exp=reports secs=8 reps=1 layouts=shared:4,shared:20,shared:100,split:4+1
+reports shared:4   | short: n 3872 total mean 1129.90 p50 1122.91 p95 1704.81 p99 1817.18 max 3787.54 | reports finished in window 17 total mean 2493.96 p50 2430.91 p95 3139.27 p99 3877.61 max 3877.61
+reports shared:20  | short: n 3872 total mean 3.59 p50 2.39 p95 9.65 p99 17.35 max 63.79 | reports finished in window 16 total mean 2545.08 p50 2531.80 p95 3133.70 p99 3779.29 max 3779.29
+reports shared:100 | short: n 3872 total mean 2.72 p50 1.44 p95 8.06 p99 12.70 max 22.72 | reports finished in window 16 total mean 2514.14 p50 2519.09 p95 3621.93 p99 3622.74 max 3622.74
+reports split:4+1  | short: n 3872 total mean 1.08 p50 0.92 p95 1.81 p99 2.64 max 12.88 | reports finished in window 10 total mean 4174.53 p50 4591.87 p95 4881.70 p99 4881.70 max 4881.70
+# 2026-12-26T01:37:07Z client cores 2,3 exp=reports secs=8 reps=2 layouts=shared:4,shared:20,shared:100,split:4+1
+reports shared:4   | short: n 3872 total mean 1815.18 p50 1819.04 p95 2505.87 p99 3146.14 max 4240.29 | reports finished in window 14 total mean 3328.44 p50 3626.38 p95 4777.96 p99 4777.96 max 4777.96
+reports shared:20  | short: n 3872 total mean 5.50 p50 4.55 p95 14.13 p99 23.56 max 38.84 | reports finished in window 8 total mean 4173.44 p50 3899.18 p95 5985.19 p99 5985.19 max 5985.19
+reports shared:100 | short: n 3872 total mean 5.41 p50 4.44 p95 13.11 p99 24.28 max 55.10 | reports finished in window 10 total mean 4044.18 p50 3906.17 p95 6748.86 p99 6748.86 max 6748.86
+reports split:4+1  | short: n 3872 total mean 2.07 p50 1.53 p95 4.40 p99 6.79 max 11.41 | reports finished in window 6 total mean 6018.86 p50 6108.69 p95 8432.79 p99 8432.79 max 8432.79
+reports shared:4   | short: n 3872 total mean 1863.67 p50 2019.32 p95 2645.83 p99 2675.56 max 4066.23 | reports finished in window 11 total mean 3787.26 p50 3891.42 p95 6505.89 p99 6505.89 max 6505.89
+reports shared:20  | short: n 3872 total mean 4.72 p50 3.87 p95 12.29 p99 18.49 max 32.47 | reports finished in window 10 total mean 3680.07 p50 4088.31 p95 5249.50 p99 5249.50 max 5249.50
+reports shared:100 | short: n 3872 total mean 6.23 p50 5.21 p95 14.78 p99 26.10 max 49.60 | reports finished in window 9 total mean 4391.47 p50 4664.67 p95 5643.16 p99 5643.16 max 5643.16
+reports split:4+1  | short: n 3872 total mean 1.97 p50 1.51 p95 3.97 p99 6.10 max 11.43 | reports finished in window 7 total mean 5933.08 p50 6280.43 p95 7070.28 p99 7070.28 max 7070.28
