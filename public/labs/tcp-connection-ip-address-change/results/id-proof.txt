@@ -1,0 +1,24 @@
+  0.2s phone    reads 'private line 1'
+  0.2s server   now sends to 10.0.1.2
+  0.7s phone    reads 'private line 2'
+  1.2s phone    reads 'private line 3'
+  1.7s phone    reads 'private line 4'
+  2.2s phone    reads 'private line 5'
+  2.7s phone    reads 'private line 6'
+  3.1s phone    says hello from its new address
+  3.1s server   now sends to 10.0.2.2
+  3.2s phone    reads 'private line 7'
+  3.7s phone    reads 'private line 8'
+  4.2s phone    reads 'private line 9'
+  4.7s phone    reads 'private line 10'
+  5.2s phone    reads 'private line 11'
+  5.7s phone    reads 'private line 12'
+  6.0s server   ignores 10.0.3.3 right ID, bad proof
+  6.0s server   ignores 10.0.3.3 right ID, good proof, already used
+  6.0s stranger sends the ID it overheard
+  6.2s phone    reads 'private line 13'
+  6.8s phone    reads 'private line 14'
+  7.3s phone    reads 'private line 15'
+  7.8s phone    reads 'private line 16'
+  8.3s phone    reads 'private line 17'
+  8.8s phone    reads 'private line 18'

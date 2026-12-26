@@ -918,3 +918,27 @@ a[data-footnote-backref] { text-decoration: none; margin-left: .25rem; }
   .prose aside.tldr { margin-bottom: 1.5rem; padding: .85rem .9rem .75rem; font-size: .9rem; line-height: 1.55; }
 }
 .prose .toc-inline { margin: 1.25em 0 1.5em; }
+
+/* change-of-network lab (src/scripts/netmove.ts) */
+.lab-netmove .lab-seg-l { width: auto; margin-right: .3rem; }
+.lab-netmove .nm-stage { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(3.5rem, 1fr) minmax(0, 11rem); gap: .7rem; align-items: stretch; padding: .9rem .9rem 0; font-size: .78rem; }
+.lab-netmove .nm-nets { display: grid; gap: .5rem; }
+.lab-netmove .nm-net, .lab-netmove .nm-server { display: grid; align-content: center; gap: .05rem; padding: .45rem .6rem; border: 1px dashed var(--lab-rule); border-radius: 8px; min-height: 4.4rem; box-sizing: border-box; }
+.lab-netmove .nm-net:not(.here) { opacity: .5; }
+.lab-netmove .nm-net.here, .lab-netmove .nm-server { border-style: solid; }
+.lab-netmove .nm-net.reads, .lab-netmove .nm-server.hit { border-color: #00aebb; }
+.lab-netmove .nm-net.reads .nm-who { color: #00aebb; }
+.lab-netmove .theft { border-color: #ff6b6b; } .lab-netmove .theft .nm-who { color: #ff6b6b; }
+.lab-netmove .nm-net b, .lab-netmove .nm-server b { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lab-netmove .nm-name, .lab-netmove .nm-who { color: var(--lab-dim); font-size: .72rem; min-height: 1.1em; }
+.lab-netmove .nm-wire { position: relative; --y: 25%; }
+.lab-netmove .nm-wire::before { content: ''; position: absolute; left: 0; right: 0; top: var(--y); border-top: 1px dashed var(--lab-rule); }
+.lab-netmove .nm-dot { position: absolute; left: 0; top: var(--y); width: .6rem; height: .6rem; margin-top: -.3rem; border-radius: 50%; background: var(--lab-ink); opacity: 0; }
+.lab-netmove .nm-dot.fly { animation: nm-fly .6s ease-in forwards; }
+@keyframes nm-fly { from { left: 0; opacity: 1; } 95% { opacity: 1; } to { left: calc(100% - .6rem); opacity: 0; } }
+.lab-netmove .nm-reply { position: absolute; left: 50%; top: var(--y); transform: translate(-50%, -50%); padding: 0 .35rem; background: var(--lab-bg); white-space: nowrap; font-weight: 600; opacity: 0; }
+.lab-netmove .nm-reply.on { opacity: 1; } .lab-netmove .nm-reply.good { color: #00aebb; } .lab-netmove .nm-reply.lost { color: #ff6b6b; }
+.lab-netmove .nm-say { padding: .8rem .9rem 0; min-height: 4.6rem; font-size: .85rem; box-sizing: border-box; }
+.lab-netmove .nm-say.ok b { color: #00aebb; } .lab-netmove .nm-say.bad b { color: #ff6b6b; } .lab-netmove .nm-say.mute b { color: #ffd166; }
+.lab-netmove .lab-actions { padding-bottom: .9rem; }
+@media (max-width: 560px) { .lab-netmove .nm-stage { grid-template-columns: minmax(0, 6.6rem) minmax(3.2rem, 1fr) minmax(0, 7.4rem); gap: .4rem; font-size: .74rem; } .lab-netmove .nm-net, .lab-netmove .nm-server { padding: .4rem .45rem; } .lab-netmove .nm-say { min-height: 6rem; } }

@@ -191,4 +191,5 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   else if (el.dataset.lab === 'agentbox') import('./agentbox').then((m) => m.agentBoxLab(el));
   else if (el.dataset.lab === 'growth') import('./growth').then((m) => m.growthLab(el));
   else if (el.dataset.lab === 'heartbeat') import('./heartbeat').then((m) => m.heartbeatLab(el));
+  else if (el.dataset.lab === 'netmove') import('./netmove').then((m) => m.netmoveLab(el));
 }
