@@ -1,0 +1,7 @@
+phone moved about 3 seconds in; both sides kept sending one line a second
+    0.0s phone established
+  941.6s phone recv: TimeoutError [Errno 110] Connection timed out (last byte read 939.6s earlier)
+  942.2s phone send: BrokenPipeError [Errno 32] Broken pipe
+    0.4s server established
+  930.9s server recv: OSError [Errno 113] No route to host (last byte read 928.5s earlier)
+  931.6s server send: BrokenPipeError [Errno 32] Broken pipe

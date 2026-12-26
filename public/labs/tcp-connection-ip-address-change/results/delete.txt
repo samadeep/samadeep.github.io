@@ -1,0 +1,32 @@
+== new address, checksum still made for the old one
+sent b'from the new network\n' from 10.0.2.2, checksum made for 10.0.1.2
+10.0.2.2.50484 > 10.0.9.9.7000: Flags [P.], cksum 0x21be (incorrect -> 0x20be), seq 3400704145:3400704166, ack 2733302450, win 501, length 21
+server counters: before [TcpOutRsts 0 TcpInCsumErrors 0 TcpExtTCPChallengeACK 0] after [TcpOutRsts 0 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0]
+server app: server app read b'line 1\n'
+== new address, checksum made for the new one
+sent b'from the new network\n' from 10.0.2.2, checksum made for 10.0.2.2
+10.0.2.2.50484 > 10.0.9.9.7000: Flags [P.], cksum 0x20be (correct), seq 3400704145:3400704166, ack 2733302450, win 501, length 21
+10.0.9.9.7000 > 10.0.2.2.50484: Flags [R], cksum 0x2aac (correct), seq 2733302450, win 0, length 0
+server counters: before [TcpOutRsts 0 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0] after [TcpOutRsts 1 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0]
+server app: server app read b'line 1\n'
+== a stranger's address, checksum made for it
+sent b'from a stranger\n' from 10.0.3.3, checksum made for 10.0.3.3
+10.0.3.3.50484 > 10.0.9.9.7000: Flags [P.], cksum 0xb819 (correct), seq 3400704145:3400704161, ack 2733302450, win 501, length 16
+10.0.9.9.7000 > 10.0.3.3.50484: Flags [R], cksum 0x29ab (correct), seq 2733302450, win 0, length 0
+server counters: before [TcpOutRsts 1 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0] after [TcpOutRsts 2 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0]
+server app: server app read b'line 1\n'
+== new address, pseudo header deleted (receiver never checks)
+sent b'from the new network\n' from 10.0.2.2, checksum made for 10.0.1.2, receiver told not to check
+10.0.2.2.50484 > 10.0.9.9.7000: Flags [P.], cksum 0x1e46 (incorrect -> 0x20be), seq 3400704145:3400704166, ack 2733302450, win 501, length 21
+10.0.9.9.7000 > 10.0.2.2.50484: Flags [R], cksum 0x2aac (correct), seq 2733302450, win 0, length 0
+server counters: before [TcpOutRsts 2 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0] after [TcpOutRsts 3 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0]
+server app: server app read b'line 1\n'
+== control: old address, same segment
+sent b'from the old network\n' from 10.0.1.2, checksum made for 10.0.1.2
+10.0.1.2.50484 > 10.0.9.9.7000: Flags [P.], cksum 0x1ad0 (correct), seq 3400704145:3400704166, ack 2733302450, win 501, length 21
+10.0.9.9.7000 > 10.0.1.2.50484: Flags [.], cksum 0x760d (correct), seq 2733302450, ack 3400704166, win 64, length 0
+server counters: before [TcpOutRsts 3 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0] after [TcpOutRsts 3 TcpInCsumErrors 1 TcpExtTCPChallengeACK 0]
+server app: server app read b'from the old network\n'
+
+State Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+ESTAB 0      0           10.0.9.9:7000     10.0.1.2:50484       

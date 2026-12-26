@@ -1,0 +1,27 @@
+moving, last line read:    3.5s phone read got line 8
+sent the phone's connection ID 0c6579899eacf039 twice: once forged, once copied whole
+server answered nothing
+   0.0s connected
+   0.0s phone read got line 1
+   0.5s phone read got line 2
+   1.0s phone read got line 3
+   1.5s phone read got line 4
+   2.0s phone read got line 5
+   2.5s phone read got line 6
+   3.0s phone read got line 7
+   3.5s phone read got line 8
+   4.0s phone read got line 9
+   4.5s phone read got line 10
+   5.0s phone read got line 11
+   5.5s phone read got line 12
+   6.0s phone read got line 13
+   6.5s phone read got line 14
+   7.0s phone read got line 15
+   7.5s phone read got line 16
+ 17 packets from 10.0.1.2  carry connection ID 0c6579899eacf039
+ 19 packets from 10.0.2.2  carry connection ID 0c6579899eacf039
+  2 packets from 10.0.3.3  carry connection ID 0c6579899eacf039
+server at 4.020s: packet_sent path_challenge
+server at 4.021s: packet_received path_response
+server at 5.871s: packet_dropped decryption_failure
+server at 5.871s: packet_dropped duplicate

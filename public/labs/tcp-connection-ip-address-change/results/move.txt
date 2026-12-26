@@ -1,0 +1,44 @@
+--- move
+lo               UNKNOWN        127.0.0.1/8 
+wifi@if2         DOWN           
+5g@if3           UP             10.0.2.2/24 
+--- phone ss
+State Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+ESTAB 0      317         10.0.1.2:50488     10.0.9.9:7000 timer:(persist,6.292ms,6)
+	 ts sack bbr wscale:10,10 rto:204 backoff:6 rtt:0.232/0.142 ato:40 mss:36 pmtu:68 rcvmss:536 advmss:1448 cwnd:16 bytes_sent:6567 bytes_acked:43 bytes_received:66 segs_out:216 segs_in:8 data_segs_out:208 data_segs_in:6 bbr:(bw:4721304bps,mrtt:0.061,pacing_gain:2.88672,cwnd_gain:2.88672) send 19862069bps lastsnd:480 lastrcv:20488 lastack:20488 pacing_rate 2691491472bps delivery_rate 4721304bps delivered:7 app_limited busy:19992ms rcv_space:14480 rcv_ssthresh:64088 notsent:317 minrtt:0.061 snd_wnd:65536
+--- server ss
+State Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+ESTAB 0      0           10.0.9.9:7000     10.0.1.2:50488
+	 ts sack bbr wscale:10,10 rto:204 rtt:0.057/0.031 ato:40 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:16 bytes_sent:66 bytes_acked:66 bytes_received:42 segs_out:7 segs_in:14 data_segs_out:6 data_segs_in:6 bbr:(bw:154453184bps,mrtt:0.027,pacing_gain:2.88672,cwnd_gain:2.88672) send 3251649123bps lastsnd:20492 lastrcv:20492 lastack:20492 pacing_rate 12261240272bps delivery_rate 154453328bps delivered:7 app_limited rcv_space:14480 rcv_ssthresh:64088 minrtt:0.027 snd_wnd:64512
+IpOutDiscards                   0                  0.0
+IpOutNoRoutes                   46                 0.0
+TcpRetransSegs                  0                  0.0
+   0.5s phone read got line 2
+   1.0s phone read got line 3
+   1.5s phone read got line 4
+   2.0s phone read got line 5
+   2.5s phone read got line 6
+   2.2s server read line 3
+   2.7s server read line 4
+   3.2s server read line 5
+   3.7s server read line 6
+1798259887.983857 r-wifi In  IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 34, win 63, options [nop,nop,TS val 3806101490 ecr 4105289815], length 0
+1798259887.983861 r-srv Out IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 34, win 63, options [nop,nop,TS val 3806101490 ecr 4105289815], length 0
+1798259888.483738 r-wifi In  IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [P.], seq 22:29, ack 34, win 63, options [nop,nop,TS val 3806101990 ecr 4105289815], length 7
+1798259888.483766 r-srv Out IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [P.], seq 22:29, ack 34, win 63, options [nop,nop,TS val 3806101990 ecr 4105289815], length 7
+1798259888.484108 r-srv In  IP 10.0.9.9.7000 > 10.0.1.2.50488: Flags [P.], seq 34:45, ack 29, win 64, options [nop,nop,TS val 4105290316 ecr 3806101990], length 11
+1798259888.484134 r-wifi Out IP 10.0.9.9.7000 > 10.0.1.2.50488: Flags [P.], seq 34:45, ack 29, win 64, options [nop,nop,TS val 4105290316 ecr 3806101990], length 11
+1798259888.484166 r-wifi In  IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 45, win 63, options [nop,nop,TS val 3806101991 ecr 4105290316], length 0
+1798259888.484170 r-srv Out IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 45, win 63, options [nop,nop,TS val 3806101991 ecr 4105290316], length 0
+1798259888.984076 r-wifi In  IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [P.], seq 29:36, ack 45, win 63, options [nop,nop,TS val 3806102491 ecr 4105290316], length 7
+1798259888.984106 r-srv Out IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [P.], seq 29:36, ack 45, win 63, options [nop,nop,TS val 3806102491 ecr 4105290316], length 7
+1798259888.984288 r-srv In  IP 10.0.9.9.7000 > 10.0.1.2.50488: Flags [P.], seq 45:56, ack 36, win 64, options [nop,nop,TS val 4105290816 ecr 3806102491], length 11
+1798259888.984313 r-wifi Out IP 10.0.9.9.7000 > 10.0.1.2.50488: Flags [P.], seq 45:56, ack 36, win 64, options [nop,nop,TS val 4105290816 ecr 3806102491], length 11
+1798259888.984338 r-wifi In  IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 56, win 63, options [nop,nop,TS val 3806102491 ecr 4105290816], length 0
+1798259888.984341 r-srv Out IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 56, win 63, options [nop,nop,TS val 3806102491 ecr 4105290816], length 0
+1798259889.484380 r-wifi In  IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [P.], seq 36:43, ack 56, win 63, options [nop,nop,TS val 3806102991 ecr 4105290816], length 7
+1798259889.484418 r-srv Out IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [P.], seq 36:43, ack 56, win 63, options [nop,nop,TS val 3806102991 ecr 4105290816], length 7
+1798259889.484680 r-srv In  IP 10.0.9.9.7000 > 10.0.1.2.50488: Flags [P.], seq 56:67, ack 43, win 64, options [nop,nop,TS val 4105291316 ecr 3806102991], length 11
+1798259889.484710 r-wifi Out IP 10.0.9.9.7000 > 10.0.1.2.50488: Flags [P.], seq 56:67, ack 43, win 64, options [nop,nop,TS val 4105291316 ecr 3806102991], length 11
+1798259889.484733 r-wifi In  IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 67, win 63, options [nop,nop,TS val 3806102991 ecr 4105291316], length 0
+1798259889.484737 r-srv Out IP 10.0.1.2.50488 > 10.0.9.9.7000: Flags [.], ack 67, win 63, options [nop,nop,TS val 3806102991 ecr 4105291316], length 0
