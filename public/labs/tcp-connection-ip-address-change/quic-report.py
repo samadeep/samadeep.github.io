@@ -1,4 +1,4 @@
-"""Read the capture and the server's log: which connection IDs came from which address, and what the server did."""
+"""Read the capture and the base's log: which connection IDs came from which address, and what the base did."""
 import collections, glob, json, re
 seen = collections.Counter()
 for b in re.split(r"\n(?=\d+\.\d+ IP )", open("raw/quic-dump.txt").read()):
@@ -10,4 +10,4 @@ for (ip, cid), n in seen.items(): print(f"{n:3} packets from {ip:9} carry connec
 ev = json.load(open(glob.glob("raw/qlog/*")[0]))["traces"][0]["events"]; t0 = ev[0]["time"]
 for e in ev:
     fr = [f["frame_type"] for f in e["data"].get("frames", []) if "path" in f["frame_type"]]
-    if fr or "dropped" in e["name"]: print(f"server at {(e['time']-t0)/1000:.3f}s: {e['name'].split(':')[1]} {' '.join(fr)}{e['data'].get('trigger', '')}")
+    if fr or "dropped" in e["name"]: print(f"base at {(e['time']-t0)/1000:.3f}s: {e['name'].split(':')[1]} {' '.join(fr)}{e['data'].get('trigger', '')}")

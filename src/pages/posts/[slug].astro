@@ -99,7 +99,7 @@ const jsonLd = {
 
         <div class="prose"><Content /></div>
         {/* Contents moves below the opening paragraph, so the story starts on the first phone screen (the rail covers wide screens) */}
-        <script is:inline>(()=>{const t=document.querySelector('.toc-inline');const p=[...document.querySelectorAll('.prose > p')].find((x)=>x.textContent.trim().length>40);if(t&&p)p.after(t);})();</script>
+        <script is:inline>(()=>{const t=document.querySelector('.toc-inline');const p=[...document.querySelectorAll('.prose > p')].find((x)=>x.textContent.trim().length>40);if(!t||!p)return;const n=p.nextElementSibling;(n&&n.matches('[data-lab]')?n:p).after(t);})();</script>
 
         {tags.length > 0 && (
           <ul class="post-tags" aria-label="Tags" data-pagefind-ignore>

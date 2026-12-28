@@ -1,196 +1,187 @@
 ---
-title: 'Why Your TCP Connection Dies When You Change Networks'
-description: 'What a TCP connection does when your IP address changes: the pseudo header Vint Cerf regrets, the 4-tuple, and how QUIC connection migration works.'
-standfirst: 'Vint Cerf regrets 12 bytes in TCP that tie every connection to an IP address. Here is what happens when you take them out.'
+title: 'The Plane That Broke TCP'
+description: 'Why a TCP connection dies when your IP address changes, the fix proposed in 1979, what happens when you run it, and how QUIC connection migration works.'
+standfirst: 'In 1979 a room in London wrote down a fix for connections that die when you move. It works, until an enemy sends one packet.'
 hook:
   stat: '1 packet'
-  caption: 'steals a connection that has a name and no proof'
+  caption: "is all the enemy needs to take the plane's orders"
 date: '2026-12-26'
 topic: systems
 series: under-the-hood
 tags: [tcp, quic, networking, connection-migration]
 ---
 
-The 12 bytes are on the switch below. Leave the Wi-Fi with them in, then deleted. Does your phone's connection survive?
+London, September 1979. You're helping to build the internet, and today's problem is a plane. It takes its orders by radio, and halfway through the flight its address will change. How do you keep it connected?
 
-<div data-lab="netmove" data-mode="delete"></div>
+<div data-lab="flight"></div>
 
-It dies both ways. With the bytes in, the server says nothing. With them gone, it hangs up on you.
+The plane is about to leave one ground network for another, and every plan on that list is real. One was already TCP's rule, and the other three were written down within a year by people worrying about exactly this plane. The outcomes are real too: each one comes from flying the plan on Linux.
 
-The switch comes from a podcast published on 21 December 2026. The host asked Vint Cerf, co-creator of TCP/IP, what he would change about the design. One thing, he said, was "a really big blunder"[^cerf]:
+If you picked "Forget the address", somebody in that room was thinking what you were thinking.
 
-> When we split the IP from TCP, I introduced a pseudo-header in the TCP protocol which bound the TCP to the IP addresses. That was a mistake.
+## The van that made it look solved
 
-A phone that joins another network gets another address, and its old connections break. Cerf wishes he had given each connection an identifier of its own, "independent of the underlying IP address space". So why doesn't deleting the thing he regrets save you?
+Two years earlier, on 22 November 1977, a silver van drove around the San Francisco Bay Area sending data by radio. The packets crossed three kinds of network and went by way of England and Sweden to reach a computer in Los Angeles[^van]. The van kept moving and the data kept flowing.
 
-## What the 12 bytes do
+Vint Cerf had designed the protocol underneath with Bob Kahn. Looking back in an interview in December 2026, he said the radio network's success fooled him[^cerf]. He thought "we had solved the mobility problem because you could move around in the packet radio net and everything worked".
 
-Every TCP packet carries a checksum, a sum the receiver redoes to spot damage. Before adding up the packet, TCP adds in 12 bytes that it never sends: both IP addresses, the protocol number, the length and a zero. That's the pseudo header. The 1981 standard says it "gives the TCP protection against misrouted segments"[^rfc793].
+But the van never left its own radio network, so its address never changed.
 
-If the sums disagree, the receiver drops the packet without a word. That explains the silence.
+## Then a major mentioned planes
 
-For the hang-up, here is the switch run for real on Linux. A phone at 10.0.1.2 opens a connection, then moves to 10.0.2.2. Its next packet is made by hand and sent four ways, with the same ports and sequence numbers each time.
+Major L. Druffel worked with Cerf at DARPA, the defence research agency paying for all this. The major had a different vehicle in mind: aircraft carrying radios that reach 200 to 300 miles, talking to stations on the ground.
 
-| Sent from | Checksum for | Server says |
-|---|---|---|
-| new address | old address | nothing |
-| new address | new address | reset |
-| new address | not checked | reset |
-| old address | old address | accepted |
+A plane that fast flies out of one ground network and into the next. On 31 August 1979 Cerf put the problem in a four-page memo. Give each ground network its own addresses, he wrote, and the design "rapidly unravels into a classical can of worms, since the internet address of the airborne packet radio would need to change as it moves from one net to the next"[^ien110].
 
-A reset is TCP for "I have no such connection". Row three is the blunder deleted: the server's kernel was told to skip the check, and the reset came anyway. So the pseudo header decides how your connection dies, and has no say in whether it does.
+Here's the worm. The base keeps a list of its open calls, and it finds each one by four numbers: an address and a port for either end.
 
-## The server finds you by address
-
-A busy server holds thousands of connections. For each packet that arrives, it has to work out whose it is, and it does that with four numbers: your address, your port, its address and its port.
-
-```fig title="The server looks for a row with your new address, and there isn't one" alt="Two panels. On Wi-Fi: a packet from 10.0.1.2 port 42000 matches the server's table row 10.0.1.2 port 42000, your connection. On 5G: the same phone's packet comes from 10.0.2.2 port 42000, the table still holds only the 10.0.1.2 row, and the arrow between them is marked lost: no match, reset."
-panel on Wi-Fi
+```fig title="The base looks for a call from the new address, and there isn't one" alt="Two panels. Over net A: a packet from the plane at 10.0.1.2 port 42000 matches the base's list, 10.0.1.2 port 42000 is the plane. Over net B: the same plane's packet comes from 10.0.2.2 port 42000, the list still holds only 10.0.1.2, and the arrow between them is marked lost: no match."
+panel over net A
 row
 p1: peer "packet from\n10.0.1.2:42000"
 row
-t1: box "server's table\n10.0.1.2:42000 = you" accent
+t1: box "base's list\n10.0.1.2:42000 = plane" accent
 p1 -> t1 "match"
-panel on 5G
+panel over net B
 row
 p2: peer "packet from\n10.0.2.2:42000"
 row
-t2: box "server's table\n10.0.1.2:42000 = you"
+t2: box "base's list\n10.0.1.2:42000 = plane"
 p2 -> t2 "no match" lost
 ```
 
-That habit is older than the pseudo header. The 1974 spec that Cerf wrote with Yogen Dalal and Carl Sunshine, when TCP and IP were still one protocol, says a connection "is uniquely identified by the &lt;local socket, foreign socket&gt; address pair", and a socket there includes the machine's address[^rfc675]. The pseudo header copied a decision that had already been made.
+Same plane, same call, new address. The base has never heard of it, so it hangs up.
 
-It looked thrifty, too. The addresses travel in the IP header anyway, so TCP could lean on them and skip an identifier of its own. "I was patting myself on the back for having saved bits," Cerf says.
+TCP leans on the address in a second place. It mixes both addresses into the checksum that guards every packet, and Cerf now calls that choice "a really big blunder". You'd think deleting it would save the plane. It doesn't: with the base's kernel told to skip that check, the base still looks at its list, finds nobody, and hangs up.
 
-John Day, who wrote *Patterns in Network Architecture*, made this argument in 2023: delete the pseudo header and "the checksum would not fail but the situation would be worse"[^day]. Row three agrees with him about the checksum. For "worse", wait for the stranger.
+## What the room wrote down
 
-## Tell the server one thing
+Ten days after the memo, the internet group met at University College London. Cerf put the flying radio on the table, and Jon Postel's notes record this[^ien121]:
 
-Cerf puts the rest of the problem in plain words: "the other guy doesn't know that you changed your IP address". He really doesn't. With ordinary programs at both ends, still sending, each side took more than 15 minutes to give up on the other.
+> Another proposal is to drop the requirement that connection be identified by the total address. By using only the pair of ports to identify a connection one could accept as a continuation of a conversation messages from a different host if it had the same pair of ports (and the expected sequence number).
 
-So tell the other guy.
+In other words: stop asking where the caller is, and ask which call this is. The notes don't say whose idea it was, and they record no decision.
 
-Here both machines get one fact, as a pair of firewall rules each: 10.0.1.2 now lives at 10.0.2.2. Packets travel under the new address, and each TCP keeps seeing the old one. The phone moved at 3 seconds, and the rules went in about four seconds later.
-
-```text
-   2.5s phone read got line 6
-   7.5s phone read got line 7
-   7.5s phone read got line 8
-   7.6s phone read got line 9 | got line 10 | got line 11 | ... | got line 16
-   8.0s phone read got line 17
-```
-
-The same connection carries on, and everything written during the gap arrives. TCP wasn't changed, and the pseudo header is still there, adding up correctly, because both ends agree on the old address.
-
-Carl Sunshine and Jon Postel proposed keeping a table like this for mobile machines in March 1980[^ien135]. It works, with one catch: whoever can write in the table decides where your packets go.
-
-## Give the connection a name
-
-Cerf's own fix needs no table of moves. Each connection gets an ID, every packet carries it, and the server answers whichever address last used it. As a toy it fits in a page of Python, and here it is to play with. Pick **ID**, leave the Wi-Fi, then let the stranger try.
-
-<div data-lab="netmove" data-mode="name"></div>
-
-The move works. Then this happens, trimmed from the real run:
+So let's fly it, 47 years late. The TCP in this run is the one that ships with Linux. A few firewall rules in front of the base ignore the address and remember where each call was last heard from.
 
 ```text
-  3.1s phone    says hello from its new address
-  3.1s server   now sends to 10.0.2.2
-  5.7s phone    reads 'private line 12'
-  6.0s server   now sends to 10.0.3.3
-  6.0s stranger sends the ID it overheard
-  6.2s stranger reads 'private line 13'
+  2.8s plane  reads order 6
+  3.0s plane  crosses into net B
+  3.5s plane  checks in: still here
+  3.5s plane  reads order 7
+  3.8s plane  reads order 8
 ```
 
-One packet from someone who overheard the ID, and the rest of your stream goes to them. TCP never had this hole, because its replies go to the address in the table and nowhere else.
+It works. The same connection carries on and not one order is lost.
 
-**The address was the connection's name, and it was also the server's evidence that the connection was yours.** It was weak evidence, since anyone can write a false address on a packet. But take it out and something has to replace it.
-
-## A name and a proof
-
-The toy's second version signs each hello with a key that only the phone and the server hold. The phone's move still works. The stranger gets this:
+Before you read on: this is radio, so anyone in range has heard every packet. You're the enemy. What do you send?
 
 ```text
-  6.0s server   ignores 10.0.3.3 right ID, bad proof
-  6.0s server   ignores 10.0.3.3 right ID, good proof, already used
+  4.8s plane  reads order 10
+  5.1s enemy  sends one packet from 10.0.3.3
+  5.3s enemy  reads order 11
+  5.8s enemy  reads order 12
+  6.3s enemy  reads order 13
 ```
 
-The second line is the stranger replaying the phone's real packet, byte for byte. A counter under the signature catches it.
+One packet, with the port numbers and the sequence number you overheard. To the base it looks like the plane crossing into yet another network. The orders now go to you, and the plane hears nothing.
 
-QUIC, the protocol under HTTP/3, does both halves properly: a connection ID, plus encryption that both ends set up at the start[^rfc9000]. Here is the same move over aioquic, a Python QUIC library, with nothing in the program about moving. Not one line was lost.
+**The address was the name of the call, and it was also the only evidence of who was calling.** It was weak evidence, because anyone can write a false address on a packet. But under the old rule the base only ever answers the address on its list, and the enemy's packet gets hung up on. The London plan threw out the evidence along with the name.
 
-```fig title="Same ID, new address: the server believes the one who holds the keys" alt="Two panels. You, after the move: a packet from 10.0.2.2 with ID 0c65, sealed with your keys, reaches the server, which can open it and carries on. A stranger: a packet from 10.0.3.3 with the same ID 0c65 but no keys, and the arrow to the server is marked lost, because the server can't open it and drops it."
-panel you, after the move
+## Two more plans, two prices
+
+Carl Sunshine and Jon Postel tried next, in March 1980. Give the plane a permanent address, let it report each move to a directory, and have the base look it up[^ien135]. TCP never notices a thing.
+
+In the run, four orders arrive in a lump after the crossing, while the base finds out where the plane went. The enemy doesn't even need to overhear anything. It tells the directory "the plane is here", and the orders follow. The memo doesn't say how the directory would know who was reporting.
+
+Radia Perlman saw a different hole. A plane crosses so quickly, Perlman wrote in June 1980, that by the time the base gets its answer "the airplane PR has very likely changed nets"[^ien146]. So don't look. Send every packet to both ground networks and let one copy miss.
+
+It's the best of the four. With the plane zigzagging between networks every second, all 20 orders got through, the slowest about a second late. The price is the radio: 27 packets left the base and 54 went on the air. Perlman's memo says the plan assumes "there are only 2 ground nets".
+
+| Plan | Crossing | Enemy | Price |
+|---|---|---|---|
+| Leave TCP alone | cut off | hung up on | the plane |
+| Forget the address | fine | takes the call | the orders |
+| Ask a directory | a pause | takes the call | someone to check reports |
+| Send to both nets | fine | hung up on | twice the radio traffic |
+
+## What shipped
+
+In September 1981 TCP became a standard. A connection is still found by both addresses and both ports, and the checksum still has the addresses mixed in[^rfc793]. The London proposal isn't in it.
+
+What it lacked was a lock. If the plane and the base shared a secret, the base could check who was calling without caring from where. Sharing secrets between machines that have never met was the hard part: in those years, Cerf says, "there were no good ways of doing key distribution that scaled very well".
+
+The planes did fly. Cerf had packet radios put in Strategic Air Command aircraft, in 1982 as he remembers it, to stitch together a network that had been broken into pieces on purpose[^sac]. Barbara Denny, who worked on those experiments, says the plane "functioned as a repeater", passing other people's packets along[^denny]. That's a different job from being the one on the call.
+
+## The plane is in your pocket
+
+Walk out of your front door with a download running. Your phone leaves the Wi-Fi, joins the mobile network and gets a new address. You're the plane, and most of the internet still plays by the 1981 rule.
+
+QUIC, the protocol under HTTP/3, finally has both halves[^rfc9000]. Every connection has a name of its own, and every packet is locked with a key the two ends agree at the start. Cerf's version of what it says when you move: "I've changed my IP address, but I'm the same guy."
+
+```fig title="The name says which call, the lock says who is calling" alt="Two panels. The plane, over net B: a packet from the new address 10.0.2.2 with call name f35d and locked with the shared key reaches the base, which unlocks it and carries on. The enemy: a packet from 10.0.3.3 with the same call name f35d but no key, and the arrow to the base is marked lost, because the base can't unlock it and drops it."
+panel the plane, over net B
 row
-p1: peer "from 10.0.2.2\nID 0c65, your keys"
+p1: peer "from 10.0.2.2\ncall f35d, locked"
 row
-s1: box "server opens it\nand carries on" accent
+s1: box "base unlocks it\nand carries on" accent
 p1 -> s1
-panel a stranger
+panel the enemy
 row
-p2: peer "from 10.0.3.3\nID 0c65, no keys"
+p2: peer "from 10.0.3.3\ncall f35d, no key"
 row
-s2: box "server can't open it\nand drops it"
+s2: box "base can't unlock it\nand drops it"
 p2 -> s2 lost
 ```
 
-The server doesn't take the new address on trust either. It sends a challenge there and waits for the answer, as the QUIC standard requires. In this run the answer took a millisecond, and the stranger's forged packet was dropped because it wouldn't decrypt.
+On the same flight, with a QUIC library in place of TCP, all 16 lines arrived on time. The enemy sent two packets carrying the right name. The forged one wouldn't unlock, and the copied one had been used already, so the base ignored both.
 
-Could TCP have had this from the start? The ID, yes. The proof is harder. Cerf says in the same interview that in those years "there were no good ways of doing key distribution that scaled very well". David Reed, who also worked on the split, remembers a complete encryption design that was "blocked by NSA from being deployed"[^reed]. By either account no proof shipped, and an ID without one hands your connection to whoever overhears it.
+That's the button you were missing in London. Try it.
 
-## Does it work outside the lab?
+<div data-lab="flight" data-all></div>
 
-About half the time. In May 2024 two researchers opened QUIC connections to servers across the internet, then switched to a new source port as if they had moved. Among IPv4 servers reached by name, 52% of the connections survived, and Cloudflare's and Google's didn't seem to support it[^wild].
+It isn't everywhere yet. In May 2024 two researchers opened QUIC connections to servers across the internet and then pretended to move. Among servers reached by name over IPv4, 52% of the connections survived[^wild].
 
-The scan couldn't say why the rest failed. The authors list load balancers among the suspects: a box in front of the servers that still picks one by your address brings the old problem back.
+Somebody in London had half the answer in September 1979: ask which call this is, not where it's coming from. The other half was being able to prove it.
 
-TCP got the fix too. Multipath TCP gives a connection a token, and a new address has to sign for it[^rfc8684]. In the same lab it survives the move with a 0.9 second gap, but both ends have to speak it.
-
-## The plane
-
-In the interview Cerf explains how he missed it. Radios could already move around inside one packet radio network, so mobility looked solved. "I had not thought about the possibility that you would move from one mobile radio network to a different one," he says.
-
-The split was on paper by June 1978[^index]. On 31 August 1979 Cerf wrote a four-page memo about aircraft carrying packet radios[^ien110]. A plane flies out of reach of one ground network and into another, and its address "would need to change as it moves from one net to the next". Treating each ground network as separate, he writes, "rapidly unravels into a classical can of worms".
-
-The same memo spells out that a TCP connection is identified by addresses and ports. For machines attached to two networks, it says recovery belongs in "mechanisms above the TCP/internet layer, not within them". The standard that fixed TCP in place came two years later, with the four numbers still in it.
-
-QUIC became a standard in 2021, and it lives where the memo pointed: above the internet layer, in the application.
-
-Your phone is the plane. Walk out of the house tonight with a download running, and somewhere a server has a row in a table for it. If the row says where you were, the download is over. If it says who you are, it carries on.
+So the next time you leave home with something still loading, watch it. If it carries on, the plane made it across. If it stalls, somewhere a server is still looking for you at your old address.
 
 <details>
-<summary>Run it yourself, and what this doesn't show</summary>
+<summary>Fly it yourself, and what this doesn't show</summary>
 
 The lab needs Linux and root. It runs inside throwaway network namespaces and leaves your own network alone.
 
 ```zsh
 git clone --depth 1 https://github.com/samadeep/samadeep.github.io
 cd samadeep.github.io/public/labs/tcp-connection-ip-address-change
-sudo ./lab.sh delete        # the table, plus one packet from the stranger
-sudo ./lab.sh tell          # two firewall rules at each end
-sudo ./lab.sh id            # the toy with an ID; add --proof for the signed one
-sudo ./lab.sh quic          # needs: pip install aioquic
-sudo ./lab.sh mptcp
-sudo ./lab.sh giveup        # who notices the move, and when: about 16 minutes
+sudo ./lab.sh ports --today     # leave TCP alone
+sudo ./lab.sh ports             # London, 1979, with the enemy listening
+sudo ./lab.sh lookup --enemy    # the directory; --zigzag crosses every second
+sudo ./lab.sh both --zigzag     # a copy to both nets; --enemy lets it try
+sudo ./lab.sh quic              # needs: pip install aioquic
+sudo ./lab.sh delete            # the checksum, with and without the addresses
 ```
 
-- **The hand-made packets.** An ordinary Linux program never gets as far as row one. Its connection stays tied to the old address, and in a 20 second run after the move not one packet left the phone.
-- **The lab network** is one machine with no loss and almost no delay. Real handovers take longer, and no real phone was tested.
-- **The toy** starts with its key already shared. Sharing a key safely is most of the work, and QUIC uses TLS for it.
-- **An attacker on the path** can still move a QUIC connection for a moment by forwarding a genuine packet before the original arrives. The standard describes this and how the server recovers.
-- **Both ends moving at once** breaks all of these. Cerf says so in the interview, and the 1980 proposal needed a shared directory for that case.
-- **The 1974 to 1980 documents** were read as text. The 1978 specs exist only as scans, so the split's date comes from the index of notes, not from reading them.
+- **The plans are reconstructions.** The 1979 proposal is two sentences in meeting notes, and the 1980 ones are memos. The firewall rules follow what the words say and leave out details the authors might have added. Mine match on ports alone and leave the sequence number to TCP, and the enemy sends the right one.
+- **The game squeezes each run** into 12 orders. The raw output is in the lab's `results` folder.
+- **The directory's delay** of 1.5 seconds was picked for the lab, not taken from the memo.
+- **No radio was used.** Everything is one machine with no loss and almost no delay.
+- **Under any plan without a key,** an enemy who forges the plane's address as well can slip a line of its own into the call. The base's answers still go to the plane.
+- **With QUIC,** an attacker sitting on the path can move a connection for a moment by delivering a genuine packet first. The standard describes this and how the server recovers.
+- **TCP has a version of the fix.** In Multipath TCP a new address has to sign for the connection[^rfc8684]. On the same flight it survived with a 0.9 second gap, but both ends have to speak it.
+- **The interview** was read as a transcript, and the dates of the aircraft tests come from people's memories: Cerf says 1982, Denny the mid 1980s.
 
 </details>
 
-[^cerf]: Ryan Peterman, [Internet Co-Creator: What He'd Change, Agent Swarms, Interplanetary Networks](https://www.developing.dev/p/e080-vint-cerf), The Peterman Pod, 21 December 2026. The blunder is at 06:26, key distribution at 00:47.
-[^rfc793]: Jon Postel (ed.), [Transmission Control Protocol, RFC 793](https://www.rfc-editor.org/rfc/rfc793), September 1981, section 3.1 on the checksum, 2.7 on what identifies a connection.
-[^rfc675]: Vint Cerf, Yogen Dalal and Carl Sunshine, [Specification of Internet Transmission Control Program, RFC 675](https://www.rfc-editor.org/rfc/rfc675), December 1974, sections 1 and 2.2.
-[^day]: John Day, [Why removing the TCP pseudo-header doesn't help mobility](https://pouzinsociety.org/why-removing-the-tcp-pseudo-header-doesnt-help-mobility-by-john-day/), Pouzin Society, 2023.
+[^van]: Marc Weber, [Born in a Van: Happy 40th Birthday to the Internet!](https://computerhistory.org/blog/born-in-a-van-happy-40th-birthday-to-the-internet/), Computer History Museum, 22 November 2017.
+[^cerf]: Ryan Peterman, [Internet Co-Creator: What He'd Change, Agent Swarms, Interplanetary Networks](https://www.developing.dev/p/e080-vint-cerf), The Peterman Pod, 21 December 2026. Mobility is at 07:02, the blunder at 06:26, key distribution at 00:47.
+[^ien110]: Vint Cerf, [Internet Addressing and Naming in a Tactical Environment, IEN 110](https://www.rfc-editor.org/ien/ien110.txt), 31 August 1979.
+[^ien121]: Jon Postel, [Internet Meeting Notes, 10 to 13 September 1979, IEN 121](https://www.rfc-editor.org/ien/ien121.txt), 25 October 1979, section XIII.
 [^ien135]: Carl Sunshine and Jon Postel, [Addressing Mobile Hosts in the ARPA Internet Environment, IEN 135](https://www.rfc-editor.org/ien/ien135.txt), March 1980.
-[^rfc9000]: Jana Iyengar and Martin Thomson (eds.), [QUIC: A UDP-Based Multiplexed and Secure Transport, RFC 9000](https://www.rfc-editor.org/rfc/rfc9000), May 2021, sections 5.1, 8.2 and 9.
-[^reed]: David P. Reed, [purpose of pseudo header in TCP checksum](https://www.postel.org/pipermail/end2end-interest/2005-February/004616.html), end2end-interest mailing list, 15 February 2005.
+[^ien146]: Radia Perlman, [Flying Packet Radios and Network Partitions, IEN 146](https://www.rfc-editor.org/ien/ien146.txt), June 1980, sections X and XI.
+[^rfc793]: Jon Postel (ed.), [Transmission Control Protocol, RFC 793](https://www.rfc-editor.org/rfc/rfc793), September 1981, sections 2.7 and 3.1.
+[^sac]: Vint Cerf, quoted in [an internet-history list thread](https://elists.isoc.org/pipermail/internet-history/2019-February/005049.html), February 2019.
+[^denny]: Barbara Denny, quoted in [an internet-history list thread on the reconstitution protocol](https://elists.isoc.org/pipermail/internet-history/2025-August/010771.html), August 2025.
+[^rfc9000]: Jana Iyengar and Martin Thomson (eds.), [QUIC: A UDP-Based Multiplexed and Secure Transport, RFC 9000](https://www.rfc-editor.org/rfc/rfc9000), May 2021, sections 5.1 and 9.
 [^wild]: Aurélien Buchet and Cristel Pelsser, [An Analysis of QUIC Connection Migration in the Wild](https://arxiv.org/abs/2410.06066), ACM SIGCOMM Computer Communication Review, 2025. 119,779 of 230,889 successful IPv4 handshakes with a server name.
 [^rfc8684]: Alan Ford et al., [TCP Extensions for Multipath Operation with Multiple Addresses, RFC 8684](https://www.rfc-editor.org/rfc/rfc8684), March 2020, section 3.2.
-[^index]: [Internet Experiment Note index](https://www.rfc-editor.org/ien/ien-index.html), RFC Editor. IEN 40 and 41, the separate TCP and IP version 4 specs, are dated June 1978.
-[^ien110]: Vint Cerf, [Internet Addressing and Naming in a Tactical Environment, IEN 110](https://www.rfc-editor.org/ien/ien110.txt), 31 August 1979.

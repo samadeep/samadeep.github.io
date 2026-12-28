@@ -1,7 +1,7 @@
-"""inject.py: send the phone's next TCP segment by hand and watch what the server does with it.
+"""inject.py: send the plane's next TCP segment by hand and watch what the base does with it.
 
 usage: inject.py <from-ip> <pseudo-header-ip> <src-port> <seq> <ack> <tsval> <tsecr> <text> [--unchecked]
-  from-ip            source address in the IP header (where the phone is now)
+  from-ip            source address in the IP header (where the plane is now)
   pseudo-header-ip   source address fed into the TCP checksum (where the sender's TCP thinks it is)
   --unchecked        hand the packet over marked "checksum already dealt with", so the receiving
                      kernel never looks at the pseudo header. This is TCP with the blunder deleted.
@@ -20,8 +20,8 @@ c = ~csum(ph + tcp(0)) & 0xffff
 if unchecked: c = csum(ph)                      # partial sum only; the kernel is told not to verify
 ip = struct.pack("!BBHHHBBH", 0x45, 0, 20 + len(tcp(0)), 1, 0x4000, 64, 6, 0) + A(src) + A(dst)
 ip = ip[:10] + struct.pack("!H", ~csum(ip) & 0xffff) + ip[12:]
-dev = "r-srv"; mac = lambda m: bytes.fromhex(m.replace(":", ""))
-smac = mac(open(f"/sys/class/net/{dev}/address").read().strip()); dmac = mac(open("raw/server-mac").read().strip())
+dev = "r-base"; mac = lambda m: bytes.fromhex(m.replace(":", ""))
+smac = mac(open(f"/sys/class/net/{dev}/address").read().strip()); dmac = mac(open("raw/base-mac").read().strip())
 frame = dmac + smac + b"\x08\x00" + ip + tcp(c)
 s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW); s.bind((dev, 0))
 if unchecked:
