@@ -1,0 +1,13 @@
+  0.3s base   connection from 10.0.1.2 port 42000
+  0.3s plane  reads order 1
+  0.8s plane  reads order 2
+  1.3s plane  reads order 3
+  1.8s plane  reads order 4
+  2.3s plane  reads order 5
+  2.8s plane  reads order 6
+  3.0s plane  crosses into net B
+  3.5s plane  checks in: still here
+  3.5s plane  recv: ConnectionResetError [Errno 104] Connection reset by peer
+  5.1s enemy  gets a reset
+  5.1s enemy  sends one packet from 10.0.3.3
+  8.8s base   sent 17 orders

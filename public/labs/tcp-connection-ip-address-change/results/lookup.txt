@@ -1,0 +1,22 @@
+  0.3s base   connection from 10.0.7.7 port 42000
+  0.3s plane  reads order 1
+  0.8s plane  reads order 2
+  1.3s plane  reads order 3
+  1.8s plane  reads order 4
+  2.0s plane  crosses into net B
+  3.5s base   learns the plane is in net B
+  4.0s plane  checks in: still here
+  4.0s plane  reads order 5 | order 6 | order 7 | order 8
+  4.3s plane  reads order 9
+  4.8s plane  reads order 10
+  5.3s plane  reads order 11
+  5.8s plane  reads order 12
+  6.3s plane  reads order 13
+  6.8s plane  reads order 14
+  7.3s plane  reads order 15
+  7.8s plane  reads order 16
+  8.3s plane  reads order 17
+  8.8s plane  reads order 18
+  9.3s plane  reads order 19
+  9.8s plane  reads order 20
+ 10.3s base   sent 20 orders

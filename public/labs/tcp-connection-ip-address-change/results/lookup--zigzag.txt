@@ -1,0 +1,29 @@
+  0.3s base   connection from 10.0.7.7 port 42000
+  0.3s plane  reads order 1
+  0.8s plane  reads order 2
+  1.3s plane  reads order 3
+  1.8s plane  reads order 4
+  2.0s plane  crosses into net B
+  3.0s plane  crosses into net A
+  3.5s base   learns the plane is in net B
+  3.6s plane  reads order 5
+  4.0s plane  crosses into net B
+  4.1s plane  checks in: still here
+  4.5s base   learns the plane is in net A
+  4.6s plane  reads order 6 | order 7 | order 8 | order 9
+  5.1s plane  crosses into net A
+  5.6s base   learns the plane is in net B
+  5.8s plane  reads order 10 | order 11
+  6.1s plane  crosses into net B
+  6.6s base   learns the plane is in net A
+  6.9s plane  reads order 12 | order 13
+  7.1s plane  crosses into net A
+  7.6s base   learns the plane is in net B
+  7.9s plane  reads order 14 | order 15
+  8.1s plane  crosses into net B
+  8.6s base   learns the plane is in net A
+  8.8s plane  reads order 16 | order 17
+  9.6s base   learns the plane is in net B
+  9.8s plane  reads order 18 | order 19 | order 20
+ 10.3s base   sent 20 orders
+ 10.3s plane  recv: ConnectionResetError [Errno 104] Connection reset by peer
