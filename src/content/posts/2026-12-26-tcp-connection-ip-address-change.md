@@ -41,7 +41,9 @@ Here's the worm. The base keeps a list of its open calls, and it finds each one 
 ```loop scene="lost" title="Same plane, same call, new address: the base finds nobody and hangs up" alt="An animation. A plane at 10.0.1.2 reads orders 1 to 3 over net A. It crosses into net B and becomes 10.0.2.2. Order 4 goes to the empty spot in net A. The plane checks in, the base finds no 10.0.2.2 on its list, answers no such call, and the line is cut."
 ```
 
-TCP leans on the address in a second place. It mixes both addresses into the checksum that guards every packet, and Cerf now calls that choice "a really big blunder". You'd think deleting it would save the plane. It doesn't: with the base's kernel told to skip that check, the base still looks at its list, finds nobody, and hangs up.
+TCP leans on the address in a second place. It mixes both addresses into the checksum that guards every packet, and Cerf now calls that choice "a really big blunder".
+
+You'd think deleting it would save the plane. It doesn't: with the base's kernel told to skip that check, the base still looks at its list, finds nobody, and hangs up.
 
 ## What the room wrote down
 
@@ -79,11 +81,17 @@ Carl Sunshine and Jon Postel tried next, in March 1980. Give the plane a permane
 ```loop scene="directory" title="Ask a directory: the base aims at the last place it was told about" alt="An animation. The plane crosses into net B and reports to a directory. Until the base hears about it, orders 4 and 5 go to the empty spot in net A, then arrive together. Later the enemy tells the directory it is the plane, and orders 7 and 8 go to the enemy."
 ```
 
-In the run, four orders arrive in a lump after the crossing, while the base finds out where the plane went. The enemy doesn't even need to overhear anything. It tells the directory "the plane is here", and the orders follow. The memo doesn't say how the directory would know who was reporting.
+In the run, four orders arrive in a lump after the crossing, while the base finds out where the plane went.
 
-Radia Perlman saw a different hole. A plane crosses so quickly, Perlman wrote in June 1980, that by the time the base gets its answer "the airplane PR has very likely changed nets"[^ien146]. So don't look. Send every packet to both ground networks and let one copy miss.
+The enemy doesn't even need to overhear anything. It tells the directory "the plane is here", and the orders follow. The memo doesn't say how the directory would know who was reporting.
 
-It's the best of the four. With the plane zigzagging between networks every second, all 20 orders got through, the slowest about a second late. The price is the radio: 27 packets left the base and 54 went on the air. Perlman's memo says the plan assumes "there are only 2 ground nets".
+Radia Perlman saw a different hole. A plane crosses so quickly, Perlman wrote in June 1980, that by the time the base gets its answer "the airplane PR has very likely changed nets"[^ien146].
+
+So don't look. Send every packet to both ground networks and let one copy miss.
+
+It's the best of the four. With the plane zigzagging between networks every second, all 20 orders got through, the slowest about a second late.
+
+The price is the radio: 27 packets left the base and 54 went on the air. Perlman's memo says the plan assumes "there are only 2 ground nets".
 
 ```loop scene="both" title="Send to both nets: one copy always lands, and you pay for two" alt="An animation. The plane swings between net A and net B. Every order leaves the gateway as two copies, one to each net. One reaches the plane and the other fades where nobody is. Eight orders cost sixteen packets. The enemy calls and is hung up on."
 ```
@@ -94,7 +102,9 @@ In September 1981 TCP became a standard. A connection is still found by both add
 
 What it lacked was a lock. If the plane and the base shared a secret, the base could check who was calling without caring from where. Sharing secrets between machines that have never met was the hard part: in those years, Cerf says, "there were no good ways of doing key distribution that scaled very well".
 
-The planes did fly. Cerf had packet radios put in Strategic Air Command aircraft, in 1982 as he remembers it, to stitch together a network that had been broken into pieces on purpose[^sac]. Barbara Denny, who worked on those experiments, says the plane "functioned as a repeater", passing other people's packets along[^denny]. That's a different job from being the one on the call.
+The planes did fly. Cerf had packet radios put in Strategic Air Command aircraft, in 1982 as he remembers it, to stitch together a network that had been broken into pieces on purpose[^sac]. Barbara Denny, who worked on those experiments, says the plane "functioned as a repeater", passing other people's packets along[^denny].
+
+That's a different job from being the one on the call.
 
 ## The plane is in your pocket
 

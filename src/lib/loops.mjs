@@ -10,7 +10,7 @@ const seg = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3
 const mix = (a, b, k) => a + (b - a) * k;
 const text = (x, y, s, cls = '', anchor = 'middle') => `<text x="${r(x)}" y="${r(y)}" class="lp-t ${cls}" text-anchor="${anchor}">${s}</text>`;
 const box = (x, y, w, h, cls = '') => `<rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" class="lp-b ${cls}"/>`;
-const chip = (x, y, s, cls = '', o = 1) => { const w = 9 + 6.7 * String(s).length; return `<g opacity="${r(o)}">${box(x - w / 2, y - 9, w, 18, `chip ${cls}`)}${text(x, y + 4, s, `chip ${cls}`)}</g>`; };
+const chip = (at, y, s, cls = '', o = 1) => { const w = 9 + 6.7 * String(s).length, x = Math.max(w / 2 + 1, Math.min(399 - w / 2, at)); return `<g opacity="${r(o)}">${box(x - w / 2, y - 9, w, 18, `chip ${cls}`)}${text(x, y + 4, s, `chip ${cls}`)}</g>`; };
 const line = (x1, y1, x2, y2, cls = '') => `<line x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}" class="lp-l ${cls}"/>`;
 
 const GY = 124; // the ground
@@ -35,17 +35,17 @@ const tagged = (p, s, cls, dir) => plane(...p, dir) + chip(p[0], p[1] + 24, s, c
 
 const van = { len: 9, poster: 3.4, h: 252, draw(t) {
   const k = t < 8 ? t / 8 : 1, x = 48 + 300 * (k < 0.5 ? seg(k, 0, 0.5) : 1 - seg(k, 0.5, 1)), masts = [70, 200, 330];
-  const near = masts.reduce((a, m) => (Math.abs(m - x) < Math.abs(a - x) ? m : a)), n = Math.floor(t / 0.9), u = (t % 0.9) / 0.9;
+  const near = masts.reduce((a, m) => (Math.abs(m - x) < Math.abs(a - x) ? m : a)), n = Math.min(9, Math.floor(t / 0.9 + 1e-6)), u = (t % 0.9) / 0.9;
   const p = u < 0.5 ? [mix(x, near, u * 2), mix(150, 72, u * 2)] : [mix(near, 200, u * 2 - 1), mix(72, 38, u * 2 - 1)];
   return `<path d="M10 172 A190 158 0 0 1 390 172 Z" class="lp-net on"/>` + text(16, 18, 'one radio network', 'dim', 'start')
     + masts.map((m) => `<path d="M${m - 26} 100 L${m} 76 L${m + 26} 100" class="lp-l"/>` + line(m, 78, m, 64, m === near ? 'teal' : '')).join('')
     + line(x, 156, near, 66, 'teal') + line(near, 66, 200, 40, 'teal') + box(168, 30, 64, 18, 'solid') + text(200, 43, 'gateway')
     + (t < 8.1 ? `<circle cx="${r(p[0])}" cy="${r(p[1])}" r="4" class="lp-dot teal"/>` : '')
     + line(0, 172, 400, 172, 'soft') + `<path transform="translate(${r(x)} 172) scale(${k < 0.5 ? 1 : -1} 1)" class="lp-plane" d="M-17 -5 V-19 H9 L17 -11 V-5 Z M-12 -5 a4 4 0 1 0 8 0 Z M5 -5 a4 4 0 1 0 8 0 Z"/>`
-    + chip(x, 188, 'same address', 'teal') + text(200, 218, `packets through: ${n + 1}`) + status('The van moves. Its network, and its address, don\'t.', 'dim');
+    + chip(x, 188, 'same address', 'teal') + text(200, 218, `packets through: ${n}`) + status('The van moves. Its network, and its address, don\'t.', 'dim');
 } };
 
-const lost = { len: 10, poster: 6.2, h: 252, draw(t) {
+const lost = { len: 9.2, poster: 6.2, h: 252, draw(t) {
   const p = course(t), inA = p[0] < 200, from = [200, 134], dead = t > 6.9;
   const rows = [['10.0.1.2:42000', 'the plane', t < 5.4 ? 'teal' : '']]; if (t > 5.4) rows.push(['10.0.2.2:42000', 'nobody', 'red']);
   const f = Array.from({ length: 8 }, (_, i) => (i < 3 ? (t > [1.1, 2, 2.9][i] ? 'teal' : '') : t > 7 ? 'gone' : ''));
@@ -59,7 +59,7 @@ const lost = { len: 10, poster: 6.2, h: 252, draw(t) {
 const london = { len: 12, poster: 9.9, h: 252, draw(t) {
   const p = course(t), inA = p[0] < 200, from = [200, 134], took = t > 7.7, e = seg(t, 6.6, 7);
   const last = took ? ['port 42000', '10.0.3.3', 'red'] : t > 4.9 ? ['port 42000', '10.0.2.2', 'teal'] : ['port 42000', '10.0.1.2', 'teal'];
-  const S = [0.4, 1.3, 2.2, 5, 5.7, 6.4, 8.1, 9], f = S.map((s, i) => (t > s + 0.7 ? (i > 5 ? 'red' : 'teal') : i === 3 && t > 4 ? 'gone' : ''));
+  const S = [0.4, 1.3, 2.2, 4.95, 5.55, 6.15, 8.1, 9], f = S.map((s, i) => (t > s + 0.7 ? (i > 5 ? 'red' : 'teal') : i === 3 && t > 4 ? 'gone' : ''));
   const link = took ? line(...from, ...ENEMY, 'red') : line(...from, p[0], p[1] + 34, inA || t > 4.9 ? 'teal' : 'dash');
   return nets(inA) + link + tagged(p, inA ? '10.0.1.2' : '10.0.2.2', took ? '' : 'teal') + enemy(e)
     + S.map((s, i) => fly(t, s, from, i > 5 ? ENEMY : under(course(s + 0.7)), i + 1, i > 5 ? 'red' : 'teal')).join('')
@@ -72,7 +72,7 @@ const directory = { len: 12.5, poster: 5.6, h: 252, draw(t) {
   const p = course(t), inA = p[0] < 200, from = [104, 134], dir = [296, 134], took = t > 8.5, e = seg(t, 6.8, 7.2);
   const row = t > 7.8 ? ['the plane', 'over here', 'red'] : t > 5 ? ['the plane', 'net B', 'teal'] : ['the plane', 'net A', 'teal'];
   const aim = took ? ['send to', 'the enemy', 'red'] : t > 5.6 ? ['send to', 'net B', 'teal'] : ['send to', 'net A', inA ? 'teal' : ''];
-  const S = [0.4, 1.3, 2.2, 5.7, 5.85, 6.7, 8.7, 9.6], f = S.map((s, i) => (t > s + 0.7 ? (i > 5 ? 'red' : 'teal') : (i === 3 && t > 3.9) || (i === 4 && t > 4.8) ? 'gone' : ''));
+  const S = [0.4, 1.3, 2.2, 5.7, 5.85, 6.35, 8.7, 9.6], f = S.map((s, i) => (t > s + 0.7 ? (i > 5 ? 'red' : 'teal') : (i === 3 && t > 3.9) || (i === 4 && t > 4.8) ? 'gone' : ''));
   const link = took ? line(...from, ...ENEMY, 'red') : t > 5.6 || inA ? line(...from, p[0], p[1] + 34, 'teal') : line(...from, ...A, 'dash');
   return nets(inA) + link + tagged(p, '10.0.7.7', took ? '' : 'teal') + enemy(e)
     + S.map((s, i) => fly(t, s, from, i > 5 ? ENEMY : under(course(s + 0.7)), i + 1, i > 5 ? 'red' : 'teal')).join('')
@@ -129,7 +129,8 @@ export const replay = { len: TO - FROM + 2.4, poster: TO - FROM, w: 720, h: TOP 
       + text(right, y + 14, `<tspan class="teal">${teal} plane</tspan>  <tspan class="${red ? 'red' : 'dim'}">${red} enemy</tspan>`, '', 'end');
   });
   const foot = TOP + LANE * flights.runs.length;
-  s += line(X(0), 20, X(0), foot, 'dash') + text(X(0), 13, small ? 'crosses' : 'the plane crosses') + line(X(now), 20, X(now), foot, 'head');
+  flights.runs.forEach((_, k) => { const y = TOP + LANE * k; s += line(X(0), y + 20, X(0), y + 69, 'dash') + line(X(now), y + 20, X(now), y + 69, 'head'); }); // in the lanes only, so no line runs through a name
+  s += text(X(0), 13, small ? 'crosses' : 'the plane crosses');
   for (let q = -1; q <= 5; q++) s += text(X(q), foot + 18, q === 0 ? '0 s' : q > 0 ? `+${q}` : q, 'dim');
   return s;
 } };
