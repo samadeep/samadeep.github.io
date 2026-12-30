@@ -1,8 +1,7 @@
 // <div data-lab="flight"></div>              -> pick a plan, fly the plane from net A to net B, then let the enemy try
-// <div data-lab="flight" data-all></div>     -> the same, with the plan nobody could build in 1979 as a fifth button
 //
 // Every fate below is one that a real run printed (public/labs/tcp-connection-ip-address-change/results/):
-// ports--today, ports, lookup and lookup--enemy, both and both--enemy, quic. The game squeezes each run into 12 orders.
+// ports--today, ports, lookup and lookup--enemy, both and both--enemy. The game squeezes each run into 12 orders.
 const h = (tag: string, attrs: Record<string, string> = {}, text = '') => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
@@ -23,20 +22,17 @@ const PLANS: Plan[] = [
   { name: 'Send to both nets', who: 'Radia Perlman, June 1980', cross: 'ok', held: 0,
     flew: ['Nothing lost.', 'The plane keeps one address and every order goes out over both nets, so one copy always lands.'],
     enemy: { fate: 'ok', say: ['Safe.', 'The base hangs up on the enemy. The price: two radio packets for every one, and a third net would make it three.'] } },
-  { name: 'Name the call, and lock it', who: 'QUIC, 2021', cross: 'ok', held: 0,
-    flew: ['Nothing lost.', "The packets carry the call's name and are locked with a key both ends agreed at the start. The base moves over to the new address."],
-    enemy: { fate: 'ok', say: ['Safe.', "The enemy has the name and not the key, so the base can't unlock its packet and throws it away. One packet per order."] } },
 ];
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag: string, a: Record<string, string>, t = '') => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (t) e.textContent = t; return e; };
 
 export function flightLab(root: HTMLElement) {
-  const all = root.dataset.all !== undefined, plans = all ? PLANS : PLANS.slice(0, 4);
+  const plans = PLANS;
   root.classList.add('lab', 'lab-flight');
   root.setAttribute('data-pagefind-ignore', '');
   root.innerHTML = '';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pick = all ? 4 : -1, step: 'ready' | 'busy' | 'crossed' | 'done' = 'ready', timer = 0;
+  let pick = -1, step: 'ready' | 'busy' | 'crossed' | 'done' = 'ready', timer = 0;
   const score = plans.map(() => ({ cross: '', enemy: '' }));
 
   const bar = h('div', { class: 'lab-bar' });

@@ -3,7 +3,7 @@ import asyncio, os, ssl, sys, time
 from aioquic.asyncio import connect, serve
 from aioquic.quic.configuration import QuicConfiguration
 from aioquic.quic.logger import QuicFileLogger
-T0 = time.time()
+T0 = float(os.environ.get("T0", time.time()))
 def say(*a): print(f"{time.time()-T0:6.1f}s", *a, flush=True)
 async def base():
     cfg = QuicConfiguration(is_client=False, alpn_protocols=["lines"], quic_logger=QuicFileLogger("raw/qlog")); cfg.load_cert_chain("cert.pem", "key.pem")

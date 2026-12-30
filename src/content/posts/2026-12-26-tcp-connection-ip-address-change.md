@@ -27,6 +27,9 @@ Vint Cerf had designed the protocol underneath with Bob Kahn. Looking back in an
 
 But the van never left its own radio network, so its address never changed.
 
+```loop scene="van" title="The van moves, and nothing about its address does" alt="An animation. A van drives left and right under one radio network. Its packets hop over the nearest of three hilltop relays to a gateway, and the label under the van always reads: same address."
+```
+
 ## Then a major mentioned planes
 
 Major L. Druffel worked with Cerf at DARPA, the defence research agency paying for all this. The major had a different vehicle in mind: aircraft carrying radios that reach 200 to 300 miles, talking to stations on the ground.
@@ -35,22 +38,8 @@ A plane that fast flies out of one ground network and into the next. On 31 Augus
 
 Here's the worm. The base keeps a list of its open calls, and it finds each one by four numbers: an address and a port for either end.
 
-```fig title="The base looks for a call from the new address, and there isn't one" alt="Two panels. Over net A: a packet from the plane at 10.0.1.2 port 42000 matches the base's list, 10.0.1.2 port 42000 is the plane. Over net B: the same plane's packet comes from 10.0.2.2 port 42000, the list still holds only 10.0.1.2, and the arrow between them is marked lost: no match."
-panel over net A
-row
-p1: peer "packet from\n10.0.1.2:42000"
-row
-t1: box "base's list\n10.0.1.2:42000 = plane" accent
-p1 -> t1 "match"
-panel over net B
-row
-p2: peer "packet from\n10.0.2.2:42000"
-row
-t2: box "base's list\n10.0.1.2:42000 = plane"
-p2 -> t2 "no match" lost
+```loop scene="lost" title="Same plane, same call, new address: the base finds nobody and hangs up" alt="An animation. A plane at 10.0.1.2 reads orders 1 to 3 over net A. It crosses into net B and becomes 10.0.2.2. Order 4 goes to the empty spot in net A. The plane checks in, the base finds no 10.0.2.2 on its list, answers no such call, and the line is cut."
 ```
-
-Same plane, same call, new address. The base has never heard of it, so it hangs up.
 
 TCP leans on the address in a second place. It mixes both addresses into the checksum that guards every packet, and Cerf now calls that choice "a really big blunder". You'd think deleting it would save the plane. It doesn't: with the base's kernel told to skip that check, the base still looks at its list, finds nobody, and hangs up.
 
@@ -76,12 +65,7 @@ It works. The same connection carries on and not one order is lost.
 
 Before you read on: this is radio, so anyone in range has heard every packet. You're the enemy. What do you send?
 
-```text
-  4.8s plane  reads order 10
-  5.1s enemy  sends one packet from 10.0.3.3
-  5.3s enemy  reads order 11
-  5.8s enemy  reads order 12
-  6.3s enemy  reads order 13
+```loop scene="london" title="The London plan: the call follows whoever spoke last" alt="An animation. The base's list says port 42000 was last heard from 10.0.1.2. The plane crosses into net B, checks in, and the list changes to 10.0.2.2, so orders keep arriving. Then an enemy sends one packet with port 42000, the list changes to 10.0.3.3, and orders 7 and 8 go to the enemy."
 ```
 
 One packet, with the port numbers and the sequence number you overheard. To the base it looks like the plane crossing into yet another network. The orders now go to you, and the plane hears nothing.
@@ -92,18 +76,17 @@ One packet, with the port numbers and the sequence number you overheard. To the 
 
 Carl Sunshine and Jon Postel tried next, in March 1980. Give the plane a permanent address, let it report each move to a directory, and have the base look it up[^ien135]. TCP never notices a thing.
 
+```loop scene="directory" title="Ask a directory: the base aims at the last place it was told about" alt="An animation. The plane crosses into net B and reports to a directory. Until the base hears about it, orders 4 and 5 go to the empty spot in net A, then arrive together. Later the enemy tells the directory it is the plane, and orders 7 and 8 go to the enemy."
+```
+
 In the run, four orders arrive in a lump after the crossing, while the base finds out where the plane went. The enemy doesn't even need to overhear anything. It tells the directory "the plane is here", and the orders follow. The memo doesn't say how the directory would know who was reporting.
 
 Radia Perlman saw a different hole. A plane crosses so quickly, Perlman wrote in June 1980, that by the time the base gets its answer "the airplane PR has very likely changed nets"[^ien146]. So don't look. Send every packet to both ground networks and let one copy miss.
 
 It's the best of the four. With the plane zigzagging between networks every second, all 20 orders got through, the slowest about a second late. The price is the radio: 27 packets left the base and 54 went on the air. Perlman's memo says the plan assumes "there are only 2 ground nets".
 
-| Plan | Crossing | Enemy | Price |
-|---|---|---|---|
-| Leave TCP alone | cut off | hung up on | the plane |
-| Forget the address | fine | takes the call | the orders |
-| Ask a directory | a pause | takes the call | someone to check reports |
-| Send to both nets | fine | hung up on | twice the radio traffic |
+```loop scene="both" title="Send to both nets: one copy always lands, and you pay for two" alt="An animation. The plane swings between net A and net B. Every order leaves the gateway as two copies, one to each net. One reaches the plane and the other fades where nobody is. Eight orders cost sixteen packets. The enemy calls and is hung up on."
+```
 
 ## What shipped
 
@@ -119,26 +102,15 @@ Walk out of your front door with a download running. Your phone leaves the Wi-Fi
 
 QUIC, the protocol under HTTP/3, finally has both halves[^rfc9000]. Every connection has a name of its own, and every packet is locked with a key the two ends agree at the start. Cerf's version of what it says when you move: "I've changed my IP address, but I'm the same guy."
 
-```fig title="The name says which call, the lock says who is calling" alt="Two panels. The plane, over net B: a packet from the new address 10.0.2.2 with call name f35d and locked with the shared key reaches the base, which unlocks it and carries on. The enemy: a packet from 10.0.3.3 with the same call name f35d but no key, and the arrow to the base is marked lost, because the base can't unlock it and drops it."
-panel the plane, over net B
-row
-p1: peer "from 10.0.2.2\ncall f35d, locked"
-row
-s1: box "base unlocks it\nand carries on" accent
-p1 -> s1
-panel the enemy
-row
-p2: peer "from 10.0.3.3\ncall f35d, no key"
-row
-s2: box "base can't unlock it\nand drops it"
-p2 -> s2 lost
+```loop scene="quic" title="The name says which call, the lock says who is calling" alt="An animation. The base's list holds a call by name and a key. The plane crosses into net B, its address changes, its name and key do not, and no order is late. The enemy sends the right name without the key, the base drops the packet, and orders 7 and 8 still reach the plane."
 ```
 
-On the same flight, with a QUIC library in place of TCP, all 16 lines arrived on time. The enemy sent two packets carrying the right name. The forged one wouldn't unlock, and the copied one had been used already, so the base ignored both.
+On the same flight, with a QUIC library in place of TCP, all 19 lines arrived on time. The enemy sent two packets carrying the right name. The forged one wouldn't unlock, and the copied one had been used already, so the base ignored both.
 
-That's the button you were missing in London. Try it.
+That's the plan nobody in London could pick. Here are all five flights, drawn from what the runs printed, with every clock set to zero as the plane crosses.
 
-<div data-lab="flight" data-all></div>
+```loop scene="replay" title="Five recorded flights on one clock: only the last is on time, safe and sent once" sub="Each line is one order, from the base up to the plane or down to the enemy. A short grey mark is an order nobody read. A red triangle is the enemy's try." alt="A replay of five recorded runs against time. Each order is a line from the base up to the plane or down to the enemy. Leave TCP alone: 3 orders read, then nothing after the crossing. Forget the address: orders carry on until the enemy tries 2.1 seconds after the crossing and takes the rest. Ask a directory: four orders arrive together 2 seconds late, and the enemy takes the rest from 4 seconds. Send to both nets and QUIC: every order reaches the plane and the enemy gets none."
+```
 
 It isn't everywhere yet. In May 2024 two researchers opened QUIC connections to servers across the internet and then pretended to move. Among servers reached by name over IPv4, 52% of the connections survived[^wild].
 
@@ -163,7 +135,7 @@ sudo ./lab.sh delete            # the checksum, with and without the addresses
 ```
 
 - **The plans are reconstructions.** The 1979 proposal is two sentences in meeting notes, and the 1980 ones are memos. The firewall rules follow what the words say and leave out details the authors might have added. Mine match on ports alone and leave the sequence number to TCP, and the enemy sends the right one.
-- **The game squeezes each run** into 12 orders. The raw output is in the lab's `results` folder.
+- **The game and the short loops are simplified** to 12 and 8 orders. The five-flight replay is the real data, each run lined up on its own crossing. Its raw output is in the lab's `results` folder, and `flights.py` turns it into the figure.
 - **The directory's delay** of 1.5 seconds was picked for the lab, not taken from the memo.
 - **No radio was used.** Everything is one machine with no loss and almost no delay.
 - **Under any plan without a key,** an enemy who forges the plane's address as well can slip a line of its own into the call. The base's answers still go to the plane.
