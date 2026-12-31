@@ -102,6 +102,7 @@ This file is the project's memory, and it must keep getting better with every in
 
 ### Rule log
 
+- 2026-12-31: he asked for better titles and writing, and liked "Who's holding your request for 44 milliseconds?" for its question and its feel. The proof post is told as a whodunit with a question for a title. Loops can live in one file per post (`src/lib/loops-proof.mjs`), sharing `src/lib/loop-kit.mjs`.
 - 2026-12-30: he sent Letta's swarm post as the gold standard for animated figures. Added the ```loop fence and rebuilt the TCP post's figures as six loops and a replay of five recorded flights.
 - 2026-12-28: the TCP post explained Vint Cerf's "blunder" precisely and he found nothing to get involved in. Rebuilt around the 1979 plane that the interview only mentions: old meeting notes held a proposed fix, running it on Linux gave the turn (it works, then an enemy takes the call), and the opening became a game. Added the rule above. On phones, Contents now sits after an opening widget instead of pushing it off the first screen.
 - 2026-12-20: first `business` post, from a podcast transcript. He asked for insights, not just a write-up of the episode: a post built on someone else's talk tests its claims with a model or outside evidence and says where the advice runs out, rather than recapping it.

@@ -3,15 +3,8 @@
 // src/scripts/loops.ts can play, pause and scrub the rest. Same stage, same colours in every scene:
 //   grey = waiting or missed, teal = reached the plane, red = the enemy, or a call that broke.
 import flights from '../data/flights.json' with { type: 'json' };
-
-const r = (n) => Math.round(n * 10) / 10;
-const clamp = (x) => Math.max(0, Math.min(1, x));
-const seg = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
-const mix = (a, b, k) => a + (b - a) * k;
-const text = (x, y, s, cls = '', anchor = 'middle') => `<text x="${r(x)}" y="${r(y)}" class="lp-t ${cls}" text-anchor="${anchor}">${s}</text>`;
-const box = (x, y, w, h, cls = '') => `<rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" class="lp-b ${cls}"/>`;
-const chip = (at, y, s, cls = '', o = 1) => { const w = 9 + 6.7 * String(s).length, x = Math.max(w / 2 + 1, Math.min(399 - w / 2, at)); return `<g opacity="${r(o)}">${box(x - w / 2, y - 9, w, 18, `chip ${cls}`)}${text(x, y + 4, s, `chip ${cls}`)}</g>`; };
-const line = (x1, y1, x2, y2, cls = '') => `<line x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}" class="lp-l ${cls}"/>`;
+import { r, clamp, seg, mix, text, box, chip, line, status, at, cross } from './loop-kit.mjs';
+import { proofScenes } from './loops-proof.mjs';
 
 const GY = 124; // the ground
 const A = [108, 58], B = [292, 58], ENEMY = [374, 98];
@@ -24,11 +17,8 @@ const list = (x, w, title, rows) => box(x, 142, w, 56) + text(x + 9, 157, title,
   + rows.map(([a, b, cls = ''], i) => text(x + 9, 173 + 16 * i, a, cls, 'start') + text(x + w - 9, 173 + 16 * i, b, cls, 'end')).join('');
 // the eight orders of every loop, and who read each one
 const strip = (fates) => fates.map((f, i) => box(77 + 31 * i, 210, 27, 18, `chip ${f}`) + text(90.5 + 31 * i, 223, i + 1, `chip ${f}`)).join('');
-const status = (s, cls = '') => text(200, 247, s, cls);
-const at = (steps, t) => { let s = steps[0]; for (const x of steps) if (t >= x[0]) s = x; return s; };
 // an order leaves the base at s, flies for d, and lands (or fades where nobody is)
 const fly = (t, s, from, to, label, cls, d = 0.7) => { const k = seg(t, s, s + d); return t < s || t > s + d + 0.12 ? '' : chip(mix(from[0], to[0], k), mix(from[1], to[1], k), label, cls, t > s + d ? 0.4 : 1); };
-const cross = (x, y) => `<path d="M${r(x - 6)} ${r(y - 6)}l12 12m0 -12l-12 12" class="lp-l red thick"/>`;
 const course = (t, len = 7) => [42 + 296 * clamp(t / len), 58 - 10 * Math.sin(Math.PI * clamp(t / len))]; // over the border at len * 0.53
 const under = (p) => [p[0], p[1] + 40]; // where an order lands: just below the address
 const tagged = (p, s, cls, dir) => plane(...p, dir) + chip(p[0], p[1] + 24, s, cls);
@@ -135,5 +125,5 @@ export const replay = { len: TO - FROM + 2.4, poster: TO - FROM, w: 720, h: TOP 
   return s;
 } };
 
-export const scenes = { van, lost, london, directory, both, quic, replay };
+export const scenes = { van, lost, london, directory, both, quic, replay, ...proofScenes };
 export const frame = (name, t, w) => scenes[name].draw(t, w);

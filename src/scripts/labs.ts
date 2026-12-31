@@ -192,4 +192,5 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   else if (el.dataset.lab === 'growth') import('./growth').then((m) => m.growthLab(el));
   else if (el.dataset.lab === 'heartbeat') import('./heartbeat').then((m) => m.heartbeatLab(el));
   else if (el.dataset.lab === 'flight') import('./flight').then((m) => m.flightLab(el));
+  else if (el.dataset.lab === 'proved') import('./proved').then((m) => m.provedLab(el));
 }

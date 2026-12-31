@@ -1,0 +1,15 @@
+{
+  "fits": 1073741824,
+  "breaks": 1073741825,
+  "mid": -1073741824,
+  "sum": -2147483648,
+  "apart": { "low": 1123462400, "high": 1436312486, "old": -867596205, "new": 1279887443 },
+  "checks": [
+    { "name": "A million random tests", "short": "Random tests", "to": 1000, "says": "0 wrong", "seconds": 25 },
+    { "name": "Every array up to 8 items", "short": "Every small array", "to": 8, "says": "no failure", "seconds": 11 },
+    { "name": "Proof, school numbers", "short": "Proof, school numbers", "to": "every size", "says": "Proved", "seconds": 40 },
+    { "name": "Proof, Java numbers", "short": "Proof, Java numbers", "to": "stuck", "says": "Not proved", "seconds": 50 },
+    { "name": "Old line against new line", "short": "Old against new", "to": "breaks", "says": "differs here", "seconds": 0.05 },
+    { "name": "Java, for real", "short": "Java, for real", "to": "breaks", "says": "crash", "seconds": null }
+  ]
+}
