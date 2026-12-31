@@ -1,5 +1,6 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import './fig.css';
+@import './loop.css';
 
 /* ---------- tokens ---------- */
 :root {
@@ -918,6 +919,39 @@ a[data-footnote-backref] { text-decoration: none; margin-left: .25rem; }
   .prose aside.tldr { margin-bottom: 1.5rem; padding: .85rem .9rem .75rem; font-size: .9rem; line-height: 1.55; }
 }
 .prose .toc-inline { margin: 1.25em 0 1.5em; }
+
+/* looping figures (src/scripts/loops.ts) */
+figure.fig.loop-fig .fig-scroll { max-width: 520px !important; --fig-min: 0px !important; overflow: visible; } figure.fig.loop-fig.loop-wide .fig-scroll { max-width: 860px !important; }
+figure.fig.loop-fig svg.loop { width: 100%; min-width: 0; }
+.loop-ctl { display: flex; align-items: center; gap: .8rem; max-width: 520px; margin: .5rem auto 0; font: 400 .78rem var(--mono); color: var(--ink-3); } .loop-fig.loop-wide .loop-ctl { max-width: 860px; }
+.loop-ctl button { font: 500 .78rem var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: .2rem .6rem; min-width: 4.6rem; cursor: pointer; } .loop-ctl button:hover { border-color: var(--trace); color: var(--trace); }
+.loop-ctl input { flex: 1; min-width: 0; height: 1.4rem; margin: 0; appearance: none; background: linear-gradient(var(--rule), var(--rule)) center / 100% 3px no-repeat; cursor: pointer; }
+.loop-ctl input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--trace-fill); } .loop-ctl input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--trace-fill); }
+
+/* plane-and-two-nets game (src/scripts/flight.ts) */
+.lab-flight .fl-plans { display: grid; gap: .3rem; padding: .7rem .9rem 0; }
+.lab-flight .fl-plans button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .6rem; text-align: left; font: 400 .82rem/1.4 var(--mono); color: var(--lab-ink); background: none; border: 1px solid var(--lab-rule); border-radius: 7px; padding: .35rem .65rem; cursor: pointer; }
+.lab-flight .fl-plans button:hover { border-color: #00aebb; } .lab-flight .fl-plans button[aria-checked='true'] { border-color: #00aebb; background: #00aebb1f; }
+.lab-flight .fl-plans b { font-weight: 600; } .lab-flight .fl-who { grid-column: 1; color: var(--lab-dim); font-size: .72rem; }
+.lab-flight .fl-mark { grid-column: 2; grid-row: 1 / span 2; display: grid; align-content: center; font-size: .72rem; text-align: right; }
+.lab-flight .ok { color: #00aebb; } .lab-flight .bad, .lab-flight .theft { color: #ff6b6b; } .lab-flight .lost { color: var(--lab-dim); }
+.lab-flight .fl-sky { display: block; width: 100%; max-width: 560px; margin: .5rem auto 0; }
+.lab-flight .fl-net { fill: #00aebb14; stroke: #00aebb66; stroke-dasharray: 3 3; } .lab-flight .fl-net.b { fill: #e8e4d30d; stroke: #e8e4d355; }
+.lab-flight .fl-ground { stroke: var(--lab-rule); } .lab-flight .fl-t { fill: var(--lab-dim); font: 400 10px var(--mono); }
+.lab-flight .fl-base { fill: var(--lab-ink); } .lab-flight .fl-plane path { fill: var(--lab-ink); }
+.lab-flight .fl-link { stroke-width: 1.5; } .lab-flight .fl-link.on { stroke: #00aebb; } .lab-flight .fl-link.off { stroke: var(--lab-dim); stroke-dasharray: 2 5; } .lab-flight .fl-link.theft { stroke: #ff6b6b; }
+.lab-flight .fl-enemy { visibility: hidden; } .lab-flight .fl-enemy.on { visibility: visible; } .lab-flight .fl-enemy path { fill: none; stroke: #ff6b6b; } .lab-flight .fl-enemy circle { fill: #ff6b6b; } .lab-flight .fl-enemy .fl-t { fill: #ff6b6b; }
+.lab-flight .fl-orders { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .25rem; max-width: 560px; margin: .3rem auto 0; padding: 0 .9rem; }
+.lab-flight .fl-orders i { font: 600 .72rem/1.7 var(--mono); text-align: center; color: var(--lab-dim); border: 1px solid var(--lab-rule); border-radius: 4px; }
+.lab-flight .fl-orders .ok { color: #031211; background: #00aebb; border-color: #00aebb; } .lab-flight .fl-orders .late { color: #00aebb; border: 1px dashed #00aebb; }
+.lab-flight .fl-orders .lost { text-decoration: line-through; border-style: dashed; } .lab-flight .fl-orders .theft { color: #031211; background: #ff6b6b; border-color: #ff6b6b; }
+.lab-flight .fl-key { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1rem; padding: .3rem .9rem 0; font-size: .7rem; }
+.lab-flight .fl-key span::before { content: ''; display: inline-block; width: .6em; height: .6em; margin-right: .4em; border: 1px solid currentColor; border-radius: 2px; } .lab-flight .fl-key .ok::before, .lab-flight .fl-key .theft::before { background: currentColor; }
+.lab-flight .fl-say { padding: .6rem .9rem 0; min-height: 4rem; font-size: .84rem; box-sizing: border-box; }
+.lab-flight .fl-say.ok b { color: #00aebb; } .lab-flight .fl-say.bad b { color: #ff6b6b; }
+.lab-flight .lab-actions { padding-bottom: .9rem; }
+@media (max-width: 560px) { .lab-flight .fl-plans { gap: .25rem; padding-top: .55rem; } .lab-flight .fl-plans button { padding: .25rem .55rem; font-size: .8rem; } .lab-flight .fl-say { min-height: 6.6rem; } .lab-flight .fl-orders { gap: .15rem; } }
+@media (min-width: 900px) { .lab-flight .fl-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* connection pool lab (src/scripts/pool.ts) */
 .lab-pool .pl-knob { display: grid; grid-template-columns: auto minmax(8rem, 1fr) 13.5rem; gap: .8rem; align-items: center; padding: .9rem .9rem 0; font-size: .8rem; }

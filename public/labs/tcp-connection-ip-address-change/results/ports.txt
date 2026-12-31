@@ -1,0 +1,21 @@
+  0.3s base   connection from 10.0.1.2 port 42000
+  0.3s plane  reads order 1
+  0.8s plane  reads order 2
+  1.3s plane  reads order 3
+  1.8s plane  reads order 4
+  2.3s plane  reads order 5
+  2.8s plane  reads order 6
+  3.0s plane  crosses into net B
+  3.5s plane  checks in: still here
+  3.5s plane  reads order 7
+  3.8s plane  reads order 8
+  4.3s plane  reads order 9
+  4.8s plane  reads order 10
+  5.1s enemy  sends one packet from 10.0.3.3
+  5.3s enemy  reads order 11
+  5.8s enemy  reads order 12
+  6.3s enemy  reads order 13
+  6.8s enemy  reads order 14
+  7.3s enemy  reads order 15
+  7.8s enemy  reads order 16
+  8.8s base   sent 17 orders

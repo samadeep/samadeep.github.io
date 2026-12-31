@@ -21,6 +21,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { visit } from 'unist-util-visit';
 import { renderChart } from './chart.mjs';
+import { scenes as loops } from './loops.mjs';
 
 const require = createRequire(import.meta.url);
 const fontkit = require('fontkit');
@@ -360,10 +361,11 @@ export function renderFig(src, title, alt = title) {
 
 // standalone copy for post covers (light colours baked in)
 const COVER_CSS = readFileSync(join(process.cwd(), 'src', 'styles', 'fig.css'), 'utf8');
+const LOOP_CSS = readFileSync(join(process.cwd(), 'src', 'styles', 'loop.css'), 'utf8'); // only in covers made from a ```loop
 export const figCover = (src) => `/diagrams/fig-${createHash('sha1').update(src).digest('hex').slice(0, 12)}.svg`;
 export function firstFig(body = '') {
-  const m = body.match(/^```fig[^\n]*\n([\s\S]*?)\n```/m);
-  return m ? figCover(m[1]) : undefined;
+  const m = body.match(/^```(?:fig[^\n]*\n([\s\S]*?)\n|loop[^\n]*scene="(\w+)"[^\n]*\n)```/m);
+  return m ? figCover(m[1] ?? `loop:${m[2]}`) : undefined;
 }
 
 // a caption title is the figure's conclusion; authors sometimes type their own "Fig 1." in front of it
@@ -416,13 +418,21 @@ function renderSketch(src, meta, alt, withDefs) {
   return { w, svg: small ? defs + draw(wide, w, h) : `<svg class="fig-svg fig-pastel sketch" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${esc(alt)}">${withDefs ? SKETCH_DEFS : ''}${src}</svg>`, narrow: small ? { w: +nw, svg: draw(small, +nw, +nh) } : null };
 }
 
+// ```loop scene="london" title="<the conclusion>" alt="..." with an empty body -> a looping figure (src/lib/loops.mjs).
+// The build prints the scene's poster frame; src/scripts/loops.ts plays it while it is on screen.
+function renderLoop(name, alt) {
+  const sc = loops[name]; if (!sc) throw new Error(`loop: no scene called "${name}" in src/lib/loops.mjs`);
+  const w = sc.w ?? 400;
+  return { w, svg: `<svg class="fig-svg loop" xmlns="http://www.w3.org/2000/svg" data-loop="${name}" viewBox="0 0 ${w} ${sc.h}" width="${w}" height="${sc.h}" role="img" aria-label="${esc(alt)}">${sc.draw(sc.poster)}</svg>`, narrow: null };
+}
+
 export function remarkFig() {
   return (tree) => {
     let first = true; // only a post's first figure becomes its cover file
     let sketchDefs = false; // the shared filter and markers go into the first sketch only (ids are page-wide)
     let n = 0;        // figures and charts are numbered per post: "Fig. 2." in the caption, #fig-2 to link from prose
     visit(tree, 'code', (node, index, parent) => {
-      if ((node.lang !== 'fig' && node.lang !== 'chart' && node.lang !== 'sketch') || !parent) return;
+      if ((node.lang !== 'fig' && node.lang !== 'chart' && node.lang !== 'sketch' && node.lang !== 'loop') || !parent) return;
       const meta = Object.fromEntries([...(node.meta ?? '').matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
       const title = stripNumber(meta.title || 'Diagram');
       // alt="..." describes the whole picture for screen readers and search; the caption states the conclusion
@@ -438,11 +448,11 @@ export function remarkFig() {
         sketchDefs = true;
         return;
       }
-      const out = renderVariants(node.value, title, alt);
+      const isLoop = node.lang === 'loop', out = isLoop ? renderLoop(meta.scene, alt) : renderVariants(node.value, title, alt);
       mkdirSync(OUT, { recursive: true });
-      if (first) writeFileSync(join(process.cwd(), 'public', figCover(node.value)), out.svg.replace('<svg ', `<svg style="font-family:'Aptos Mono','JetBrains Mono',ui-monospace,monospace" `).replace(/(<svg[^>]*>)/, `$1<style>${COVER_CSS}</style>`));
+      if (first) writeFileSync(join(process.cwd(), 'public', figCover(isLoop ? `loop:${meta.scene}` : node.value)), out.svg.replace('<svg ', `<svg style="font-family:'Aptos Mono','JetBrains Mono',ui-monospace,monospace" `).replace(/(<svg[^>]*>)/, `$1<style>${COVER_CSS}${isLoop ? LOOP_CSS : ''}</style>`));
       first = false;
-      parent.children[index] = { type: 'html', value: figureHtml(n, out, meta) };
+      parent.children[index] = { type: 'html', value: isLoop ? figureHtml(n, out, meta).replace('class="diagram fig', `class="diagram fig loop-fig${loops[meta.scene].wide ? ' loop-wide' : ''}`) : figureHtml(n, out, meta) };
     });
   };
 }

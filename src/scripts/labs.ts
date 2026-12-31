@@ -191,6 +191,7 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   else if (el.dataset.lab === 'agentbox') import('./agentbox').then((m) => m.agentBoxLab(el));
   else if (el.dataset.lab === 'growth') import('./growth').then((m) => m.growthLab(el));
   else if (el.dataset.lab === 'heartbeat') import('./heartbeat').then((m) => m.heartbeatLab(el));
+  else if (el.dataset.lab === 'flight') import('./flight').then((m) => m.flightLab(el));
   else if (el.dataset.lab === 'pool') import('./pool').then((m) => m.poolLab(el));
   else if (el.dataset.lab === 'knob') import('./knob').then((m) => m.knobLab(el));
 }

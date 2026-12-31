@@ -1,0 +1,31 @@
+   3.1s plane crosses into net B
+   5.1s enemy tries
+sent the plane's connection ID 884134b6a1747c0d twice: once forged, once copied whole
+base answered nothing
+   0.5s connected
+   0.5s plane read got line 1
+   1.0s plane read got line 2
+   1.5s plane read got line 3
+   2.0s plane read got line 4
+   2.5s plane read got line 5
+   3.0s plane read got line 6
+   3.5s plane read got line 7
+   4.0s plane read got line 8
+   4.5s plane read got line 9
+   5.0s plane read got line 10
+   5.5s plane read got line 11
+   6.0s plane read got line 12
+   6.5s plane read got line 13
+   7.0s plane read got line 14
+   7.5s plane read got line 15
+   8.0s plane read got line 16
+   8.5s plane read got line 17
+   9.0s plane read got line 18
+   9.5s plane read got line 19
+ 13 packets from 10.0.1.2  carry connection ID 884134b6a1747c0d
+ 29 packets from 10.0.2.2  carry connection ID 884134b6a1747c0d
+  2 packets from 10.0.3.3  carry connection ID 884134b6a1747c0d
+base at 3.045s: packet_sent path_challenge
+base at 3.046s: packet_received path_response
+base at 4.692s: packet_dropped decryption_failure
+base at 4.693s: packet_dropped duplicate

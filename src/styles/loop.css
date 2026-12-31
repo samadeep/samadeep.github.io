@@ -1,0 +1,16 @@
+/* ```loop figures (src/lib/loops.mjs): one stage, three colours. Grey waits or misses, teal reaches the plane, red is
+   the enemy or a call that broke. */
+.fig-svg.loop { font-size: 12px; }
+.fig-svg .lp-t { fill: var(--f-ink); font-size: 12px; } .fig-svg .lp-t.dim { fill: var(--f-body); } .fig-svg .lp-t.b { font-weight: 600; }
+.fig-svg .lp-t.teal, .fig-svg .lp-t .teal { fill: var(--f-accent-ink); } .fig-svg .lp-t.red, .fig-svg .lp-t .red { fill: var(--f-lost); } .fig-svg .lp-t .dim { fill: var(--f-body); }
+.fig-svg .lp-t.chip { font-size: 11px; } .fig-svg .lp-t.chip.gone { fill: var(--f-muted); }
+.fig-svg .lp-b { fill: var(--f-panel); stroke: var(--f-node); stroke-width: 1; } .fig-svg .lp-b.solid { fill: var(--f-box); }
+.fig-svg .lp-b.chip.teal { fill: color-mix(in srgb, var(--f-accent) 24%, var(--f-panel)); stroke: var(--f-accent); }
+.fig-svg .lp-b.chip.red { fill: color-mix(in srgb, var(--f-lost) 20%, var(--f-panel)); stroke: var(--f-lost); }
+.fig-svg .lp-b.chip.gone { stroke: var(--f-muted); stroke-dasharray: 3 2; }
+.fig-svg .lp-l { fill: none; stroke: var(--f-node); stroke-width: 1.4; } .fig-svg .lp-l.soft { stroke: var(--f-panel-edge); stroke-width: 1.2; } .fig-svg .lp-l.ghost { stroke: var(--f-panel-edge); stroke-width: 1; stroke-dasharray: 1 4; }
+.fig-svg .lp-l.dash { stroke-dasharray: 2 5; } .fig-svg .lp-l.teal { stroke: var(--f-accent); } .fig-svg .lp-l.red { stroke: var(--f-lost); } .fig-svg .lp-l.gone { stroke: var(--f-muted); }
+.fig-svg .lp-l.thick { stroke-width: 2.4; } .fig-svg .lp-l.head { stroke: var(--f-ink); stroke-width: 1.4; }
+.fig-svg .lp-net { fill: none; stroke: var(--f-node); stroke-dasharray: 3 3; } .fig-svg .lp-net.on { fill: var(--f-accent-soft); stroke: var(--f-accent); stroke-dasharray: none; }
+.fig-svg .lp-plane { fill: var(--f-ink); } .fig-svg .lp-dot.teal { fill: var(--f-accent); } .fig-svg .lp-dot.red { fill: var(--f-lost); }
+.fig-svg .lp-ghost { opacity: .16; }
