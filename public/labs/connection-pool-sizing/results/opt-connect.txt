@@ -1,0 +1,2 @@
+# 2026-12-26T01:23:15Z client cores 2,3 exp=connect user=postgres
+connect + select 1 + close: p50 3.01 ms p99 4.03 ms | borrow + select 1 + return: p50 0.037 ms p99 0.070 ms

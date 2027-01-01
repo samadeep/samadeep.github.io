@@ -1,0 +1,8 @@
+readers 1 iops 9 mean_ms 106.139 p99_ms 304.087
+readers 2 iops 19 mean_ms 102.067 p99_ms 354.419
+readers 4 iops 45 mean_ms 88.591 p99_ms 320.864
+readers 8 iops 120 mean_ms 63.225 p99_ms 337.641
+readers 16 iops 348 mean_ms 45.432 p99_ms 263.193
+readers 32 iops 647 mean_ms 47.680 p99_ms 158.335
+readers 64 iops 855 mean_ms 70.798 p99_ms 1551.892
+readers 128 iops 16241 mean_ms 7.840 p99_ms 177.209

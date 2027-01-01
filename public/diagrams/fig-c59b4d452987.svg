@@ -74,6 +74,7 @@
 .chart-svg .cb { fill: var(--f-bar); } .chart-svg .cb.hot { fill: var(--f-accent); }
 .chart-svg .caxis, .chart-svg .cgrid { stroke: var(--f-life); stroke-width: 1; fill: none; }
 .chart-svg .cline { fill: none; stroke: var(--f-muted); stroke-width: 2; stroke-linejoin: round; }
+.chart-svg .cline.hot { stroke: var(--f-accent); stroke-width: 2.6; }
 .chart-svg .cpt { fill: var(--f-muted); } .chart-svg .cpt.hot { fill: var(--f-accent); }
 
 /* ```sketch fences (remark-fig.mjs): hand-drawn SVG in the pastel role palette, with a slight wobble from #fig-rough */
