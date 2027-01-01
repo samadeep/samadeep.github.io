@@ -5,7 +5,7 @@ standfirst: 'A courthouse sped up its website by taking away almost half its dat
 hook:
   stat: '16 → 100 → 6'
   caption: 'the best pool size for one query, as only the disk changed'
-date: '2026-12-26'
+date: '2027-01-01'
 topic: systems
 series: system-design
 tags: [postgres, connection-pool, hikaricp, pgbouncer]
@@ -17,27 +17,39 @@ Do you turn it up or down?
 
 Kevin Grittner had that choice at the Wisconsin courts, and turned it down to 35[^aug2013]. Telling the story in another email, with slightly different numbers, Grittner wrote that it "improved performance significantly"[^sep2012].
 
-Now the odd part. Grittner is also the source of the rule people quote in interviews: twice your cores, plus your disks[^jan2010]. That server had 16 cores and 40 drives, so the rule says **72**. Its own author went the other way.
+Now the odd part. Grittner is also the source of the rule people quote in interviews: twice your cores, plus your disks[^jan2010]. That server had 16 cores and 40 drives, so the rule says **72**.
 
-So we have two puzzles. Why would fewer connections be faster? And why did the rule's author ignore the rule? They turn out to have the same answer.
+Its own author went the other way.
+
+So we have two puzzles. Why would fewer connections be faster? And why did the rule's author ignore the rule?
+
+They turn out to have the same answer.
 
 ## Why would fewer be faster?
 
-Start with a puzzle Grittner used to post. A hundred requests arrive at the same instant, and each needs one second of your only CPU. Do you let them all in, or one at a time? Pick one, then drag the slider to both ends.
+Start with a puzzle Grittner used to post. A hundred requests arrive at the same instant, and each needs one second of your only CPU.
+
+Do you let them all in, or one at a time? Pick one, then drag the slider to both ends.
 
 <div data-lab="pool"></div>
 
-All at once, the average person waits 100 seconds. One at a time, it's 50.5, and the last person waits 100 either way. Nobody's work got faster. They just stopped slicing one CPU into a hundred pieces.
+All at once, the average person waits 100 seconds. One at a time, it's 50.5, and the last person waits 100 either way.
+
+Nobody's work got faster. They just stopped slicing one CPU into a hundred pieces.
 
 It holds on a real database too. I sent 100 identical queries at once to Postgres on two cores, and the average answer took 709 ms through a pool of 100 and 416 ms through a pool of 4. The last one finished at about the same time.
 
-That's the first thing worth keeping: a pool doesn't create waiting or remove it. It decides *where* people wait. In the hallway they cost nothing. Inside, they take turns on the same CPU and hold everyone else up.
+That's the first thing worth keeping: a pool doesn't create waiting or remove it. It decides *where* people wait.
+
+In the hallway they cost nothing. Inside, they take turns on the same CPU and hold everyone else up.
 
 By that logic the best pool is one connection per core. So why does anyone run more?
 
 ## Two clerks and an archive
 
-Let's give the server a courthouse of its own. Two clerks stand at a counter: those are your CPU cores. Every open file on the counter is a connection. When a clerk needs a page that isn't there, the file goes down to the archive, which is the disk, and comes back later.
+Let's give the server a courthouse of its own. Two clerks stand at a counter: those are your CPU cores. Every open file on the counter is a connection.
+
+When a clerk needs a page that isn't there, the file goes down to the archive, which is the disk, and comes back later.
 
 Figure 1 is a real moment from one of my runs, with 20 connections and a disk that takes a millisecond per read. Start in the hallway.
 
@@ -82,7 +94,9 @@ Figure 1 is a real moment from one of my runs, with 20 connections and a disk th
 <text class="t" x="170" y="444" text-anchor="middle">the archive (disk): 19 files here</text>
 ```
 
-Look at the counter. There's a crowd in the hallway and two clerks with almost nothing to do, because 19 of the 20 files are downstairs. A file in the archive takes up a slot but no clerk. This pool is far too small, and the CPU graph would tell you the database is bored.
+Look at the counter. There's a crowd in the hallway and two clerks with almost nothing to do, because 19 of the 20 files are downstairs. A file in the archive takes up a slot but no clerk.
+
+This pool is far too small, and the CPU graph would tell you the database is bored.
 
 I raised that pool to 100. It went from 431 queries a second to 1,383, with the clerks busy all the time. So whether one more connection helps comes down to one thing.
 
@@ -90,7 +104,9 @@ I raised that pool to 100. It went from 431 queries a second to 1,383, with the 
 
 ## Your turn on the knob
 
-Here is one query on the same two cores, over four kinds of storage. The formula says 5: twice two cores, plus one disk. Every number behind this was measured, and a size stays hidden until you run it. Try to find the best pool for each disk in as few runs as you can.
+Here is one query on the same two cores, over four kinds of storage. The formula says 5: twice two cores, plus one disk.
+
+Every number behind this was measured, and a size stays hidden until you run it. Try to find the best pool for each disk in as few runs as you can.
 
 <div data-lab="knob"></div>
 
@@ -135,7 +151,9 @@ disks = 3
 
 Forty drives counted as three. The full name of that term is `effective_spindle_count`, and the server was "heavily cached"[^sep2012]: most files were already on the counter, so few connections were ever waiting on a drive. Count the six extra connections that handled replication, and it's still only nine.
 
-So the author hadn't ignored the rule. The word *effective* carries all of it, and it can't be read off a spec sheet. When someone asked about SSDs in 2011, Grittner said it means "how many resources are reads typically waiting on", and added, "Perhaps a better name for that could be chosen"[^aug2011]. The Postgres wiki still says nobody has checked the formula on SSDs[^wiki].
+So the author hadn't ignored the rule. The word *effective* carries all of it, and it can't be read off a spec sheet.
+
+When someone asked about SSDs in 2011, Grittner said it means "how many resources are reads typically waiting on", and added, "Perhaps a better name for that could be chosen"[^aug2011]. The Postgres wiki still says nobody has checked the formula on SSDs[^wiki].
 
 I can add one data point, and it's an awkward one.
 
@@ -156,7 +174,9 @@ Now 100 won, and 16 gave up 26% of what it could do. Nothing in the code had cha
 
 If I'd set `maximumPoolSize` to 16 on the 26th and written "tested" beside it, I'd have been wrong by the 28th. A pool size is a measurement of your storage and your cache on one particular day.
 
-So keep the method, not the number. Start at twice your cores and keep doubling while throughput climbs by at least 10%. The first time I ran that, it stopped at 4 with the cores mostly idle, because one noisy step looked flat. It needs two flat steps in a row before it gives up, and it compares each step with the last one that paid. Here it is on the slower day, where 8 fell just short, so 16 is measured against 4:
+So keep the method, not the number. Start at twice your cores and keep doubling while throughput climbs by at least 10%.
+
+The first time I ran that, it stopped at 4 with the cores mostly idle, because one noisy step looked flat. It needs two flat steps in a row before it gives up, and it compares each step with the last one that paid. Here it is on the slower day, where 8 fell just short, so 16 is measured against 4:
 
 ```text
    4 connections    786/s
@@ -173,7 +193,9 @@ Two more runs kept 64 and 128. The slow disk kept 128, the rationed one 8, and m
 
 ## Three full pools
 
-Your alert fires: every connection is in use and threads are queueing. All three of these pools look like that, and one dot is ten waiting threads. Which one would you make bigger? Pick before you read on.
+Your alert fires: every connection is in use and threads are queueing. All three of these pools look like that, and one dot is ten waiting threads.
+
+Which one would you make bigger? Pick before you read on.
 
 ```sketch w="720" h="268" title="Same alert, three causes: every connection is taken and threads are queueing" alt="Three panels, each with a crowd of waiting threads above a pool of four connections, all in use. Pool A: 132 threads waiting, cores 100 percent busy. Pool B: 394 waiting, all four connections waiting on disk, cores 9 percent busy. Pool C: 634 waiting, all four idle in transaction, cores 3 percent busy."
 <text class="tb" x="118" y="28" text-anchor="middle">pool A</text><circle class="c" cx="52" cy="50" r="3.9"/><circle class="c" cx="63" cy="50" r="3.9"/><circle class="c" cx="74" cy="50" r="3.9"/><circle class="c" cx="85" cy="50" r="3.9"/><circle class="c" cx="96" cy="50" r="3.9"/><circle class="c" cx="107" cy="50" r="3.9"/><circle class="c" cx="118" cy="50" r="3.9"/><circle class="c" cx="129" cy="50" r="3.9"/><circle class="c" cx="140" cy="50" r="3.9"/><circle class="c" cx="151" cy="50" r="3.9"/><circle class="c" cx="162" cy="50" r="3.9"/><circle class="c" cx="173" cy="50" r="3.9"/><circle class="c" cx="184" cy="50" r="3.9"/><text class="t" x="118" y="124" text-anchor="middle">132 threads waiting</text><path class="ln" d="M118 134 V152" marker-end="url(#sk-ah)"/><rect class="box" x="44" y="158" width="148" height="52" rx="8"/><rect class="grn" x="58" y="171" width="26" height="26" rx="3"/><rect class="grn" x="90" y="171" width="26" height="26" rx="3"/><rect class="grn" x="122" y="171" width="26" height="26" rx="3"/><rect class="grn" x="154" y="171" width="26" height="26" rx="3"/><text class="t" x="118" y="234" text-anchor="middle">cores 100% busy</text><text class="ts" x="118" y="254" text-anchor="middle">4 of 4 in use</text>
@@ -206,7 +228,11 @@ group by 1, 2;
 
 `active` with `IO` is pool B. `idle in transaction` is pool C.
 
-The courthouse had a fourth case covered: giant reports. Two or three of those can fill a small pool, so its lowest priority queue, for "very long-running reports", got "only a single connection"[^sep2012]. I tried that against 500 quick queries a second. In one shared pool of 4, the slowest 1% took 2.7 seconds or more. With a separate pool of 1 for the reports, that fell to 6 ms.
+The courthouse had a fourth case covered: giant reports. Two or three of those can fill a small pool, so its lowest priority queue, for "very long-running reports", got "only a single connection"[^sep2012].
+
+I tried that against 500 quick queries a second. In one shared pool of 4, the slowest 1% took 2.7 seconds or more.
+
+With a separate pool of 1 for the reports, that fell to 6 ms.
 
 ## Ten departments, one counter
 
@@ -286,7 +312,9 @@ You've measured, and your database wants 20. You set `maximumPoolSize` to 20 and
 
 On the left, I started the pods one after another, the way a rolling deploy does. The first few took every slot, and five of the ten never came up. The number you measured belongs to the *database*, so divide it by the pods you'll have in the middle of a deploy, when old and new run side by side.
 
-If that leaves each pod with one or two, put a single counter in front. PgBouncer can lend out a real connection for one transaction at a time[^pgbconf], so 200 client connections ran on 8. The catch is anything that outlives a transaction. I ran `SET work_mem` as one client, and the next client got my setting.
+If that leaves each pod with one or two, put a single counter in front. PgBouncer can lend out a real connection for one transaction at a time[^pgbconf], so 200 client connections ran on 8.
+
+The catch is anything that outlives a transaction. I ran `SET work_mem` as one client, and the next client got my setting.
 
 <details>
 <summary>The settings around the pool, each one run</summary>
@@ -317,9 +345,13 @@ HikariCP's page says SSDs should push you closer to the core count, because they
 
 ## Back at the courthouse
 
-So: 65 connections, a server that's nearly full, one knob. You now know what to look at before touching it. The server was "approaching saturation"[^aug2013] and heavily cached, so the last 30 connections had little to wait for downstairs. Most likely they were waiting for a clerk, *at* the counter, in everyone's way.
+So: 65 connections, a server that's nearly full, one knob.
 
-In 2011 Grittner thought it "nearly inevitable that PostgreSQL will eventually add some sort of admission policy"[^apr2011], a guard at its own door. Postgres 19 came out in November 2026, and its connection settings still don't include one[^maxconn]. Until they do, your pool is the guard, and the best instruction for it is in the 2013 email, right after the 65 and the 35: "your ideal pool size can only be determined through testing"[^aug2013].
+You now know what to look at before touching it. The server was "approaching saturation"[^aug2013] and heavily cached, so the last 30 connections had little to wait for downstairs. Most likely they were waiting for a clerk, *at* the counter, in everyone's way.
+
+In 2011 Grittner thought it "nearly inevitable that PostgreSQL will eventually add some sort of admission policy"[^apr2011], a guard at its own door. Postgres 19 came out in November 2026, and its connection settings still don't include one[^maxconn].
+
+Until they do, your pool is the guard, and the best instruction for it is in the 2013 email, right after the 65 and the 35: "your ideal pool size can only be determined through testing"[^aug2013].
 
 ## Try it
 
