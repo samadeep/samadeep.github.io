@@ -1,0 +1,33 @@
+# 2026-12-26T01:25:24Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=30000
+cpu open pool 4 rate 4000 timeout 30000 | tps 3962 | total mean 1579.41 p50 1623.23 p95 2639.89 p99 2709.29 max 4718.00 | wait mean 1577.94 p50 1621.87 p95 2638.52 p99 2708.06 max 4717.28 | db mean 1.46 p50 1.34 p95 2.32 p99 4.94 max 30.02 | dbcpu 91% steal 0.2% ctxsw/s 30057 | sessions: cpu 1.1 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.8 | pending 4300.2
+    sent 23769, answered 23769, within 1000 ms: 5557 (23%); failed fast 0 fail mean 0.00 p50 0.00 p95 0.00 p99 0.00 max 0.00
+# 2026-12-26T01:25:37Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=1000
+cpu open pool 4 rate 4000 timeout 1000 | tps 3055 | total mean 845.92 p50 1000.56 p95 1002.44 p99 1005.51 max 1018.73 | wait mean 844.39 p50 999.35 p95 1000.37 p99 1002.51 max 1016.84 | db mean 1.53 p50 1.34 p95 2.89 p99 5.59 max 22.84 | dbcpu 88% steal 0.3% ctxsw/s 30631 | sessions: cpu 1.6 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.4 | pending 2949.8
+    ERR 5442 x SQLTransientConnectionException: HikariPool-2 - Connection is not available, request timed out after Nms
+    sent 23769, answered 18327, within 1000 ms: 7197 (30%); failed fast 5442 fail mean 1000.85 p50 1000.20 p95 1003.88 p99 1010.42 max 1027.86
+# 2026-12-26T01:25:48Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=250
+cpu open pool 4 rate 4000 timeout 250 | tps 2847 | total mean 245.00 p50 250.94 p95 252.62 p99 255.27 max 267.54 | wait mean 243.54 p50 249.68 p95 250.36 p99 252.57 max 265.58 | db mean 1.46 p50 1.31 p95 2.38 p99 5.15 max 19.59 | dbcpu 92% steal 0.1% ctxsw/s 34291 | sessions: cpu 1.4 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.6 | pending 926.8
+    ERR 6685 x SQLTransientConnectionException: HikariPool-2 - Connection is not available, request timed out after Nms
+    sent 23769, answered 17084, within 1000 ms: 17084 (72%); failed fast 6685 fail mean 250.58 p50 250.14 p95 252.88 p99 254.93 max 272.72
+# 2026-12-26T01:39:03Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=30000
+cpu open pool 4 rate 4000 timeout 30000 | tps 3962 | total mean 2390.98 p50 2481.05 p95 4007.90 p99 4101.31 max 7192.41 | wait mean 2389.29 p50 2478.94 p95 4006.63 p99 4100.00 max 7190.38 | db mean 1.69 p50 1.47 p95 3.30 p99 5.37 max 25.43 | dbcpu 89% steal 0.4% ctxsw/s 27046 | sessions: cpu 1.3 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.7 | pending 5600.3
+    sent 23769, answered 23769, within 1000 ms: 3669 (15%); failed fast 0 fail mean 0.00 p50 0.00 p95 0.00 p99 0.00 max 0.00
+# 2026-12-26T01:39:18Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=1000
+cpu open pool 4 rate 4000 timeout 1000 | tps 2551 | total mean 882.22 p50 1001.02 p95 1003.98 p99 1007.26 max 1019.10 | wait mean 880.40 p50 999.69 p95 1001.20 p99 1004.11 max 1011.00 | db mean 1.82 p50 1.52 p95 3.76 p99 6.51 max 29.45 | dbcpu 86% steal 0.6% ctxsw/s 27704 | sessions: cpu 1.2 io 0.0 commit 0.0 lock 0.0 client 0.1 idle-in-tx 0.0 idle 2.7 | pending 3085.3
+    ERR 8463 x SQLTransientConnectionException: HikariPool-2 - Connection is not available, request timed out after Nms
+    sent 23769, answered 15306, within 1000 ms: 4271 (18%); failed fast 8463 fail mean 1001.00 p50 1000.23 p95 1004.14 p99 1007.89 max 1019.15
+# 2026-12-26T01:39:29Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=250
+cpu open pool 4 rate 4000 timeout 250 | tps 2234 | total mean 244.05 p50 251.36 p95 253.97 p99 256.52 max 270.58 | wait mean 242.19 p50 249.82 p95 250.86 p99 254.05 max 264.24 | db mean 1.86 p50 1.54 p95 3.50 p99 5.98 max 33.45 | dbcpu 91% steal 0.4% ctxsw/s 31066 | sessions: cpu 1.1 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.9 | pending 926.1
+    ERR 10366 x SQLTransientConnectionException: HikariPool-2 - Connection is not available, request timed out after Nms
+    sent 23769, answered 13403, within 1000 ms: 13403 (56%); failed fast 10366 fail mean 250.66 p50 250.15 p95 252.98 p99 258.15 max 290.55
+# 2026-12-26T01:39:40Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=30000
+cpu open pool 4 rate 4000 timeout 30000 | tps 3962 | total mean 2461.48 p50 2669.50 p95 3860.67 p99 3955.18 max 6751.06 | wait mean 2459.81 p50 2667.43 p95 3859.12 p99 3953.97 max 6750.37 | db mean 1.67 p50 1.44 p95 3.30 p99 5.27 max 25.23 | dbcpu 91% steal 0.5% ctxsw/s 26316 | sessions: cpu 1.2 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.8 | pending 5772.0
+    sent 23769, answered 23769, within 1000 ms: 3350 (14%); failed fast 0 fail mean 0.00 p50 0.00 p95 0.00 p99 0.00 max 0.00
+# 2026-12-26T01:39:54Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=1000
+cpu open pool 4 rate 4000 timeout 1000 | tps 2601 | total mean 867.90 p50 1000.99 p95 1003.43 p99 1006.78 max 1035.20 | wait mean 866.12 p50 999.64 p95 1000.92 p99 1003.98 max 1010.26 | db mean 1.78 p50 1.50 p95 3.39 p99 6.19 max 35.57 | dbcpu 88% steal 0.3% ctxsw/s 28580 | sessions: cpu 1.2 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.8 | pending 3050.6
+    ERR 8164 x SQLTransientConnectionException: HikariPool-2 - Connection is not available, request timed out after Nms
+    sent 23769, answered 15605, within 1000 ms: 4825 (20%); failed fast 8164 fail mean 1000.94 p50 1000.20 p95 1004.62 p99 1009.71 max 1025.51
+# 2026-12-26T01:40:06Z client cores 2,3 mode=open work=cpu rate=4000 secs=6 reps=1 pools=4 sloMs=1000 connectionTimeout=250
+cpu open pool 4 rate 4000 timeout 250 | tps 2430 | total mean 242.13 p50 251.22 p95 253.95 p99 256.85 max 279.27 | wait mean 240.41 p50 249.79 p95 251.11 p99 254.09 max 262.53 | db mean 1.71 p50 1.43 p95 3.41 p99 5.63 max 29.84 | dbcpu 89% steal 0.9% ctxsw/s 31042 | sessions: cpu 1.2 io 0.0 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 2.8 | pending 920.3
+    ERR 9191 x SQLTransientConnectionException: HikariPool-2 - Connection is not available, request timed out after Nms
+    sent 23769, answered 14578, within 1000 ms: 14578 (61%); failed fast 9191 fail mean 250.71 p50 250.17 p95 253.26 p99 256.57 max 273.50

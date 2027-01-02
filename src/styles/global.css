@@ -952,3 +952,31 @@ figure.fig.loop-fig svg.loop { width: 100%; min-width: 0; }
 .lab-flight .lab-actions { padding-bottom: .9rem; }
 @media (max-width: 560px) { .lab-flight .fl-plans { gap: .25rem; padding-top: .55rem; } .lab-flight .fl-plans button { padding: .25rem .55rem; font-size: .8rem; } .lab-flight .fl-say { min-height: 6.6rem; } .lab-flight .fl-orders { gap: .15rem; } }
 @media (min-width: 900px) { .lab-flight .fl-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* connection pool lab (src/scripts/pool.ts) */
+.lab-pool .pl-knob { display: grid; grid-template-columns: auto minmax(8rem, 1fr) 13.5rem; gap: .8rem; align-items: center; padding: .9rem .9rem 0; font-size: .8rem; }
+.lab-pool .pl-knob input { width: 100%; accent-color: #00aebb; min-height: 28px; }
+.lab-pool .pl-l { color: var(--lab-dim); }
+.lab-pool .pl-val { font-weight: 600; }
+.lab-pool .pl-cap { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; padding: .6rem .9rem .4rem; font-size: .72rem; color: var(--lab-dim); }
+.lab-pool .pl-key::before { content: ''; display: inline-block; width: .8rem; height: .55rem; margin-right: .45rem; border-radius: 2px; background: #24403d; }
+.lab-pool .pl-key.run::before { background: #00aebb; }
+.lab-pool .pl-svg { display: block; width: calc(100% - 1.8rem); height: 240px; margin: 0 .9rem; }
+.lab-pool .pl-axis { display: flex; justify-content: space-between; padding: .25rem .9rem 0; font-size: .72rem; color: var(--lab-dim); }
+.lab-pool .pl-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; padding: .7rem .9rem 0; }
+.lab-pool .pl-num { display: grid; gap: .1rem; font-size: .72rem; color: var(--lab-dim); }
+.lab-pool .pl-num b { font-size: 1.15rem; color: var(--lab-ink); font-variant-numeric: tabular-nums; }
+.lab-pool .pl-num.hot b { color: #ffd166; }
+.lab-pool .lab-actions { padding-bottom: .9rem; }
+@media (max-width: 560px) { .lab-pool .pl-knob { grid-template-columns: auto 1fr; } .lab-pool .pl-knob input { grid-column: 1 / -1; grid-row: 2; } .lab-pool .pl-svg { height: 200px; } }
+/* find the best pool size (src/scripts/knob.ts) */
+.lab-knob .kn-svg { display: block; width: calc(100% - 1.8rem); max-width: 720px; height: 230px; margin: .6rem auto 0; }
+.lab-knob .kn-svg text { font-family: var(--mono); }
+.lab-knob .pl-knob { display: grid; grid-template-columns: auto minmax(8rem, 1fr) 9.5rem; gap: .8rem; align-items: center; padding: .9rem .9rem 0; font-size: .8rem; }
+.lab-knob .pl-knob input { width: 100%; accent-color: #00aebb; min-height: 28px; }
+.lab-knob .pl-l { color: var(--lab-dim); }
+.lab-knob .pl-val { font-weight: 600; }
+.lab-knob .kn-say { margin: .5rem .9rem 0; min-height: 2.6em; font-size: .85rem; line-height: 1.5; }
+.lab-knob .lab-actions { padding-bottom: .9rem; }
+.lab-knob .lab-seg button { min-height: 34px; }
+@media (max-width: 560px) { .lab-knob .pl-knob { grid-template-columns: auto 1fr; } .lab-knob .pl-knob input { grid-column: 1 / -1; grid-row: 2; } }

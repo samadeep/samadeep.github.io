@@ -1,0 +1,26 @@
+# 2026-12-26T01:23:06Z client cores 2,3 exp=killed
+killed, last used 50 ms earlier: next request FAILED: FATAL: terminating connection due to administrator command in 15.6 ms
+killed, last used 2050 ms earlier: next request ok in 7.6 ms
+[main] WARN com.zaxxer.hikari.pool.ProxyConnection - HikariPool-1 - Connection org.postgresql.jdbc.PgConnection@42eca56e marked as broken because of SQLSTATE(57P01), ErrorCode(0)
+org.postgresql.util.PSQLException: FATAL: terminating connection due to administrator command
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:3050)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2709)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:467)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.execute(PgPreparedStatement.java:183)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at PoolLab.q(PoolLab.java:40)
+	at Options.killed(Options.java:65)
+	at Options.main(Options.java:76)
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@28ac3dc3 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@32eebfca (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@4e718207 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@1d371b2d (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@543c6f6d (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@13eb8acf (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@51c8530f (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@7403c468 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+[main] WARN com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@43738a82 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.

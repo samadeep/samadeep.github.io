@@ -1,0 +1,10 @@
+# 2026-12-28T15:54:08Z client cores 2,3 mode=find work=cpu threads=200 reps=2 secs=3 warm=1
+   4 connections   2697/s
+   8 connections   2293/s  -15%
+  16 connections   2527/s   -6%
+keep 4
+   4 connections   2403/s
+   8 connections   2669/s  +11%
+  16 connections   2344/s  -12%
+  32 connections   2538/s   -5%
+keep 8

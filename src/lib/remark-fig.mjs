@@ -408,10 +408,14 @@ const SKETCH_DEFS = `<defs><filter id="fig-rough" filterUnits="userSpaceOnUse" x
   + ['ah:var(--f-line)', 'am:var(--f-muted)', 'aa:var(--f-lost)'].map((m) => { const [id, c] = m.split(':'); return `<marker id="sk-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" style="fill:${c}"/></marker>`; }).join('')
   + '</defs>';
 
+// A line `<!-- narrow W H -->` inside the fence starts a second drawing for phones (shown under 720px, like the fig twin).
 function renderSketch(src, meta, alt, withDefs) {
   const w = +(meta.w || 720), h = +(meta.h || 400);
-  const svg = `<svg class="fig-svg fig-pastel sketch" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${esc(alt)}">${withDefs ? SKETCH_DEFS : ''}${src}</svg>`;
-  return { w, svg, narrow: null };
+  const [wide, nw, nh, small] = src.split(/^<!-- narrow (\d+) (\d+) -->$/m);
+  // the shared filter and markers get their own hidden svg: ids inside a display:none drawing would vanish with it
+  const defs = withDefs ? `<svg class="fig-svg fig-pastel" width="0" height="0" aria-hidden="true" style="position:absolute;display:block!important">${SKETCH_DEFS}</svg>` : '';
+  const draw = (body, W, H) => `<svg class="fig-svg fig-pastel sketch" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${esc(alt)}">${body}</svg>`;
+  return { w, svg: small ? defs + draw(wide, w, h) : `<svg class="fig-svg fig-pastel sketch" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${esc(alt)}">${withDefs ? SKETCH_DEFS : ''}${src}</svg>`, narrow: small ? { w: +nw, svg: draw(small, +nw, +nh) } : null };
 }
 
 // ```loop scene="london" title="<the conclusion>" alt="..." with an empty body -> a looping figure (src/lib/loops.mjs).

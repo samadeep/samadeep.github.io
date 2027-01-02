@@ -8,6 +8,13 @@
 //   "Fixed" 1.523e-8
 //   ```
 //
+// `curves` compares several lines on a log x axis, and marks each line's best point:
+//
+//   curves
+//   x connections in the pool
+//   accent "slow storage"
+//   curve "local SSD" 1:20 5:63 16:100 100:80        # x:y pairs, y on a 0 to max scale
+//
 // Bars run sideways, so long labels and phones both fit. A line chart takes "x label" value rows in order.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -16,16 +23,23 @@ const F = { label: 14, value: 13, tick: 12 };
 const textW = (s, size) => String(s).length * size * 0.6 * 1.04; // mono: every glyph is 0.6em wide
 
 function parse(src) {
-  const c = { kind: 'bar', unit: '', accent: null, rows: [] };
+  const c = { kind: 'bar', unit: '', accent: null, rows: [], x: '', curves: [] };
   for (const raw of src.split('\n')) {
     const line = raw.replace(/\s+#.*$/, '').trim();
     if (!line || line.startsWith('#')) continue;
     let m;
-    if (line === 'bar' || line === 'line') c.kind = line;
+    if (line === 'bar' || line === 'line' || line === 'curves') c.kind = line;
+    else if ((m = line.match(/^x\s+(.+)$/))) c.x = m[1];
+    else if ((m = line.match(/^curve\s+"([^"]*)"\s+(.+)$/))) c.curves.push({ label: m[1], pts: m[2].trim().split(/\s+/).map((p) => p.split(':').map(Number)) });
     else if ((m = line.match(/^unit\s+(.+)$/))) c.unit = m[1].replace(/^"|"$/g, '');
     else if ((m = line.match(/^accent\s+"([^"]*)"$/))) c.accent = m[1];
     else if ((m = line.match(/^"([^"]*)"\s+(-?[\d.]+(?:e-?\d+)?)$/i))) c.rows.push({ label: m[1], v: Number(m[2]) });
     else throw new Error(`chart: can't read line: ${line}`);
+  }
+  if (c.kind === 'curves') {
+    if (!c.curves.length || c.curves.some((k) => k.pts.some((p) => p.length !== 2 || p.some(Number.isNaN) || p[0] <= 0))) throw new Error('chart: curves need x:y pairs with x > 0');
+    if (c.accent && !c.curves.some((k) => k.label === c.accent)) throw new Error(`chart: accent "${c.accent}" is not a curve label`);
+    return c;
   }
   if (!c.rows.length) throw new Error('chart: no rows');
   if (c.accent && !c.rows.some((r) => r.label === c.accent)) throw new Error(`chart: accent "${c.accent}" is not a row label`);
@@ -83,8 +97,33 @@ function line(c, W) {
   return { w: W, h: H, body: s };
 }
 
+// several lines on one log x axis; each gets a dash pattern, a key above the plot and its best x written on the peak
+const DASH = ['', '7 5', '2 5', '12 4 2 4'];
+function curves(c, W) {
+  const keyH = 22 * c.curves.length, left = PAD + 44, right = W - PAD - 14, topY = PAD + keyH + 26, base = topY + (W < 500 ? 190 : 230), H = base + 52;
+  const xs = c.curves.flatMap((k) => k.pts.map((p) => p[0])), lo = Math.log(Math.min(...xs)), hi = Math.log(Math.max(...xs));
+  const max = niceMax(Math.max(...c.curves.flatMap((k) => k.pts.map((p) => p[1]))));
+  const X = (v) => left + ((Math.log(v) - lo) / (hi - lo)) * (right - left), Y = (v) => base - (v / max) * (base - topY);
+  let s = '';
+  for (let k = 0; k <= 4; k++) {
+    const v = (max * k) / 4;
+    s += `<path class="cgrid" d="M${r1(left)} ${r1(Y(v))}H${r1(right)}"/><text class="ct" x="${r1(left - 8)}" y="${r1(Y(v))}" text-anchor="end" dominant-baseline="central" font-size="${F.tick}">${esc(fmt(v) + (c.unit === '%' ? '%' : ''))}</text>`;
+  }
+  for (const v of [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].filter((v) => Math.log(v) >= lo - 1e-9 && Math.log(v) <= hi + 1e-9))
+    s += `<text class="ct" x="${r1(X(v))}" y="${r1(base + 18)}" text-anchor="middle" dominant-baseline="central" font-size="${F.tick}">${v}</text>`;
+  if (c.x) s += `<text class="ct" x="${r1((left + right) / 2)}" y="${r1(base + 40)}" text-anchor="middle" dominant-baseline="central" font-size="${F.tick}">${esc(c.x)}</text>`;
+  c.curves.forEach((k, i) => {
+    const hot = k.label === c.accent, y = PAD + i * 22, dash = hot ? '' : ` stroke-dasharray="${DASH[(i % 3) + 1]}"`;
+    s += `<path class="cline${hot ? ' hot' : ''}"${dash} d="M${PAD} ${y}h34"/><text class="cl${hot ? ' hot' : ''}" x="${PAD + 44}" y="${y}" dominant-baseline="central" font-size="${F.value}">${esc(k.label)}</text>`;
+    s += `<polyline class="cline${hot ? ' hot' : ''}"${dash} points="${k.pts.map((p) => `${r1(X(p[0]))},${r1(Y(p[1]))}`).join(' ')}"/>`;
+    const best = k.pts.reduce((a, b) => (b[1] > a[1] ? b : a));
+    s += `<circle class="cpt${hot ? ' hot' : ''}" cx="${r1(X(best[0]))}" cy="${r1(Y(best[1]))}" r="5"/><text class="cv${hot ? ' hot' : ''}" x="${r1(X(best[0]))}" y="${r1(Y(best[1]) - 14)}" text-anchor="middle" font-size="${F.value}">${best[0]}</text>`;
+  });
+  return { w: W, h: H, body: s };
+}
+
 function draw(c, W, alt, cls) {
-  const { w, h, body } = c.kind === 'line' ? line(c, W) : bars(c, W);
+  const { w, h, body } = c.kind === 'curves' ? curves(c, W) : c.kind === 'line' ? line(c, W) : bars(c, W);
   return { w, h, svg: `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(alt)}">${body}</svg>` };
 }
 

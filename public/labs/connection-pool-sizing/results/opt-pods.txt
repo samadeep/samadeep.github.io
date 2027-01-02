@@ -1,0 +1,21 @@
+# 2026-12-26T01:26:00Z client cores 2,3 exp=pods layouts=10x20 secs=6 url=jdbc:postgresql://127.0.0.1:5416/postgres
+pods 10 x pool 20 | pods that failed to start 0  | app-side connections 97 of 200 wanted | Postgres backends 97
+    tps 2846 total mean 50.26 p50 46.65 p95 92.98 p99 108.53 max 646.60 db mean 34.09 p50 31.76 p95 72.63 p99 88.63 max 601.46
+# 2026-12-26T01:26:12Z client cores 2,3 exp=pods layouts=10x20 secs=6 url=jdbc:postgresql://127.0.0.1:6432/postgres
+pods 10 x pool 20 | pods that failed to start 0  | app-side connections 200 of 200 wanted | Postgres backends 4
+    tps 3043 total mean 45.42 p50 45.19 p95 51.25 p99 54.25 max 101.41 db mean 45.39 p50 45.19 p95 51.23 p99 54.17 max 74.14
+# 2026-12-26T01:26:31Z client cores 2,3 exp=pods layouts=10x20 podGapMs=700 secs=5 url=jdbc:postgresql://127.0.0.1:5416/postgres
+pods 10 x pool 20 | pods that failed to start 5 FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute | app-side connections 89 of 200 wanted | Postgres backends 97
+    tps 2911 total mean 48.53 p50 38.49 p95 113.54 p99 154.31 max 287.52 db mean 30.51 p50 17.10 p95 93.27 p99 107.54 max 151.77
+# 2026-12-26T01:27:10Z client cores 2,3 exp=pods layouts=10x20 secs=5 url=jdbc:postgresql://127.0.0.1:6432/postgres
+pods 10 x pool 20 | pods that failed to start 0  | app-side connections 200 of 200 wanted | Postgres backends 8
+    tps 3033 total mean 45.60 p50 45.56 p95 50.18 p99 52.17 max 100.58 db mean 45.57 p50 45.55 p95 50.16 p99 52.14 max 60.72
+# 2026-12-26T01:27:19Z client cores 2,3 exp=pods layouts=10x20 secs=5 url=jdbc:postgresql://127.0.0.1:5416/postgres
+pods 10 x pool 20 | pods that failed to start 0  | app-side connections 89 of 200 wanted | Postgres backends 97
+    tps 2805 total mean 51.24 p50 46.28 p95 108.08 p99 138.18 max 204.04 db mean 31.67 p50 24.47 p95 82.37 p99 105.80 max 163.61
+# 2026-12-26T01:27:30Z client cores 2,3 exp=pods layouts=10x20 secs=5 url=jdbc:postgresql://127.0.0.1:6432/postgres
+pods 10 x pool 20 | pods that failed to start 0  | app-side connections 200 of 200 wanted | Postgres backends 8
+    tps 3031 total mean 45.74 p50 45.78 p95 50.27 p99 52.13 max 97.74 db mean 45.69 p50 45.77 p95 50.24 p99 52.03 max 55.69
+# 2026-12-26T01:27:39Z client cores 2,3 exp=pods layouts=10x20 secs=5 url=jdbc:postgresql://127.0.0.1:5416/postgres
+pods 10 x pool 20 | pods that failed to start 0  | app-side connections 89 of 200 wanted | Postgres backends 97
+    tps 2700 total mean 54.20 p50 48.81 p95 108.26 p99 158.41 max 255.14 db mean 33.03 p50 26.10 p95 81.16 p99 124.17 max 150.55

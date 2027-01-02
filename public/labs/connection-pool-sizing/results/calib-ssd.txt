@@ -1,0 +1,7 @@
+# 2026-12-28T15:41:01Z client cores 2,3 work=disk bigRows=6000000 bigReads=32 pools=1 threads=50 reps=3 secs=6 warm=2 exact=1
+disk pool 1 threads 50 | tps 289 | total mean 153.01 p50 152.03 p95 194.49 p99 282.84 max 507.51 | wait mean 149.61 p50 148.70 p95 190.72 p99 279.80 max 503.61 | db mean 3.41 p50 3.18 p95 5.22 p99 6.85 max 13.12 | dbcpu 15% steal 0.2% ctxsw/s 22388 | sessions: cpu 0.0 io 0.9 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 0.1 | pending 42.6
+    exact: dbcpu 15.31% of 2 cores, cpu per request 1.038 ms
+disk pool 1 threads 50 | tps 335 | total mean 129.61 p50 128.55 p95 165.20 p99 260.46 max 423.54 | wait mean 126.66 p50 125.58 p95 162.10 p99 257.84 max 418.96 | db mean 2.95 p50 2.75 p95 4.51 p99 6.01 max 10.60 | dbcpu 16% steal 0.1% ctxsw/s 24259 | sessions: cpu 0.1 io 0.8 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 0.1 | pending 42.0
+    exact: dbcpu 15.61% of 2 cores, cpu per request 0.911 ms
+disk pool 1 threads 50 | tps 297 | total mean 147.31 p50 148.15 p95 186.83 p99 285.29 max 437.19 | wait mean 143.99 p50 144.65 p95 183.34 p99 279.74 max 432.26 | db mean 3.32 p50 3.08 p95 5.37 p99 6.74 max 12.32 | dbcpu 16% steal 0.3% ctxsw/s 21817 | sessions: cpu 0.1 io 0.8 commit 0.0 lock 0.0 client 0.0 idle-in-tx 0.0 idle 0.1 | pending 43.2
+    exact: dbcpu 16.23% of 2 cores, cpu per request 1.065 ms
