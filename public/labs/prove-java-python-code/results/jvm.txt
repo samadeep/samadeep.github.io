@@ -1,0 +1,8 @@
+n=1000 before=999 after=999
+n=1000000000 before=999999999 after=999999999
+n=1073741824 before=1073741823 after=1073741823
+n=1073741825 before=java.lang.ArrayIndexOutOfBoundsException: Index -1073741824 out of bounds for length 1073741825 after=1073741824
+n=1500000000 before=java.lang.ArrayIndexOutOfBoundsException: Index -1022483648 out of bounds for length 1500000000 after=1499999999
+1,000 items: found the last one at 999
+1,073,741,825 items: found the last one at 1,073,741,824
+1,099,511,627,776 items: found the last one at 1,099,511,627,775

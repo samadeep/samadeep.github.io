@@ -1,0 +1,12 @@
+before-school: open: 0 Proved 
+   42.49 s
+before-java: open: 7 Not proved 
+   56.67 s
+after-java: open: 0 Proved 
+   49.08 s
+shift-java: open: 6 Not proved 
+   56.55 s
+weak-java: open: 0 Proved 
+   15.08 s
+never-java: open: 1 Not proved 
+   14.92 s
